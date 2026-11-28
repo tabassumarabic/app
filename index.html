@@ -1304,7 +1304,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     var keyingi = function(){ VZ.i++; if (VZ.i < VZ.d.savollar.length) vzSavol(); else vzTopshir(); };
     VZ.javob.push({ i: q.i, j: j });
     if (VZ.imt){ VZ.belgi.push("now"); setTimeout(keyingi, 350); return; }
-    var ok = j === q.togri;
+    var ok = j === q.togri || (q.togrilar || []).indexOf(j) >= 0;   // bir nechta to'g'ri tartib bo'lishi mumkin
     VZ.belgi.push(ok ? "ok" : "no");
     $("gap-q").classList.add(ok ? "ok" : "no"); $("gap-tek").hidden = true;
     document.querySelectorAll("#vz [data-gb], #vz [data-gq]").forEach(function(x){ x.disabled = true; });
