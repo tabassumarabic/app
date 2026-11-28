@@ -122,6 +122,54 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
 .oq-t{width:100%;border-collapse:collapse;font-size:14px}
 .oq-t td{padding:7px 6px;border-top:1px solid var(--line)}
 .oq-t td:last-child{text-align:right;white-space:nowrap}
+
+/* ===== dars o'yini (ball jadvali) ===== */
+.do-boshq{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.do-boshq select{background:#2A3164;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:900;min-width:180px}
+.do-jam{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.do-j{border-radius:22px;padding:14px;text-align:center;color:#fff}
+.do-j.j0{background:#17795E}.do-j.j1{background:#C0563B}
+.do-j.yut{outline:4px solid var(--brand);outline-offset:3px}
+.do-j input{background:transparent;border:0;color:#fff;font-size:24px;font-weight:900;text-align:center;width:100%;outline:none}
+.do-ball{font-size:96px;font-weight:900;line-height:1;margin:6px 0;font-variant-numeric:tabular-nums}
+.do-ball.pop{animation:dopop .35s}@keyframes dopop{50%{transform:scale(1.25)}}
+.do-tug{display:flex;gap:8px;justify-content:center}
+.do-tug button{border:0;border-radius:12px;background:#fff;font-weight:900;font-size:20px;padding:6px 18px;cursor:pointer}
+.do-j.j0 .do-tug button{color:#17795E}.do-j.j1 .do-tug button{color:#C0563B}
+.do-az{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.do-az span{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border-radius:99px;padding:4px 4px 4px 12px;font-size:15px;cursor:pointer;user-select:none}
+.do-az span b{background:#fff;color:#1B1640;border-radius:99px;min-width:26px;padding:1px 7px;font-size:14px;font-variant-numeric:tabular-nums}
+.do-az span i{font-style:normal;background:rgba(0,0,0,.25);border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:14px}
+.do-az span.tan{background:#fff;color:#1B1640}.do-az span.tan b{background:var(--brand)}
+.do-past{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.do-nav{font-size:44px;font-weight:900;text-align:center;min-height:60px;margin:6px 0}
+.do-vaqt{font-size:64px;font-weight:900;text-align:center;font-variant-numeric:tabular-nums;margin:2px 0}
+.do-vaqt.oz{color:var(--red)}
+.do-tg{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.do-tahr{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px;max-height:300px;overflow:auto;margin:8px 0}
+.do-tahr label{display:flex;gap:8px;align-items:center;background:#2A3164;border-radius:10px;padding:7px 10px;cursor:pointer}
+.do-tahr input{width:18px;height:18px;accent-color:var(--brand)}
+#d-tahr input[type=text],#d-tahr textarea{width:100%;background:#2A3164;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+#d-tahr textarea{height:80px}
+.do-yak{text-align:center;padding:30px 10px;position:relative;z-index:1}
+.do-yak h2{font-size:42px;margin:6px 0}.do-yak .em{font-size:80px}
+.do-yak .yul{display:inline-block;margin-top:18px;background:var(--card);border:2px solid var(--brand);border-radius:20px;padding:14px 28px}
+.do-yak .yul b{display:block;font-size:34px;color:var(--brand)}
+#d-konf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media(max-width:700px){.do-jam,.do-past{grid-template-columns:1fr}.do-ball{font-size:72px}}
+
+/* ===== guruhlar (kunlik vazifa kalendari) ===== */
+.gr-k{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:16px}
+.gr-k h3{margin:0;font-size:20px}.gr-k .kurs{display:inline-block;background:#2A3164;border-radius:99px;padding:2px 10px;font-size:13px;margin-left:6px}
+.gr-bugun{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.gr-bugun>div{background:#2A3164;border-radius:14px;padding:10px 12px}.gr-bugun small{display:block;color:var(--soft);font-size:12px}
+.gr-bugun b{font-size:16px}.gr-pauza{color:var(--red);font-weight:900}
+.gr-tug{display:flex;gap:8px;flex-wrap:wrap}
+.gr-az{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.gr-az span{background:#2A3164;border-radius:99px;padding:3px 10px;font-size:13px}.gr-az span.ok{background:#1F5A3A}
+#gr-tahr input,#gr-tahr select{width:100%;background:#2A3164;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-top:4px}
+#gr-tahr .do-tahr{max-height:320px}
+@media(max-width:700px){.gr-bugun{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -148,6 +196,8 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
       <a href="#karvon" data-b="karvon">🐪 Karvon</a>
       <a href="#ovozlar" data-b="ovozlar">🎙 Ovozlar</a>
       <a href="#arizalar" data-b="arizalar">📨 Arizalar</a>
+      <a href="#guruhlar" data-b="guruhlar">📚 Guruhlar</a>
+      <a href="#dars" data-b="dars">🏆 Dars o'yini</a>
       <a href="../imtihon/ustoz.html" target="_blank" rel="noopener" data-b="imtihon">📝 Imtihon sayti ↗</a>
     </nav>
   </header>
@@ -199,6 +249,60 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
       <div class="card"><div id="arizalar"><p class="bosh">Yuklanmoqda…</p></div></div>
     </section>
 
+    <section data-s="guruhlar" hidden>
+      <div class="top" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div><h1>📚 Guruhlar</h1><p>Uy vazifalari har kuni 00:00 da o'zi ochiladi. Dars o'tmay qolsa — pauza yoki surish.</p></div>
+        <button class="btn" type="button" id="gr-yangi" style="margin-left:auto">➕ Yangi guruh</button></div>
+      <div class="card" id="gr-tahr" hidden>
+        <div class="head"><h3 id="gr-sar">Yangi guruh</h3></div>
+        <label for="gr-nom" class="bosh">Guruh nomi</label><input id="gr-nom" placeholder="Masalan: A0 guruh">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+          <div><label for="gr-kurs" class="bosh">Kurs</label><select id="gr-kurs"><option value="A0g">A0 · grammatika (21-darsdan)</option><option value="A2">A2</option></select></div>
+          <div><label for="gr-bosh" class="bosh">Boshlanish sanasi</label><input id="gr-bosh" type="date"></div></div>
+        <p class="bosh" style="margin:12px 0 0">O'quvchilarni belgilang:</p>
+        <input id="gr-qid" placeholder="🔍 Qidirish" style="margin-top:6px">
+        <div class="do-tahr" id="gr-ro"></div>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+          <button class="btn" type="button" id="gr-saqla">Saqlash</button><button class="btn alt" type="button" id="gr-bekor">Bekor qilish</button>
+          <button class="del" type="button" id="gr-ochir" style="margin-left:auto">Guruhni o'chirish</button></div>
+      </div>
+      <div id="gr-royxat"><p class="bosh">Yuklanmoqda…</p></div>
+    </section>
+
+    <section data-s="dars" hidden>
+      <div class="top"><h1>🏆 Dars o'yini</h1><p>Onlayn darsda ekranni ko'rsating: jamoalar, shaxsiy ball, navbat, taymer. Guruhlar va ballar shu kompyuterda saqlanadi.</p></div>
+      <div class="card"><div class="do-boshq">
+        <select id="d-guruh" aria-label="Guruh"></select>
+        <button class="btn sm alt" type="button" id="d-yangig">➕ Yangi guruh</button>
+        <button class="btn sm alt" type="button" id="d-tahrb">✏️ Tahrirlash</button>
+        <span style="flex:1"></span>
+        <button class="btn sm alt" type="button" id="d-bol">🔀 Jamoalarga bo'l</button>
+        <button class="btn sm alt" type="button" id="d-nol">🆕 Yangi dars</button>
+        <button class="btn sm alt" type="button" id="d-ovoz" aria-label="Ovoz">🔊</button>
+        <button class="btn sm" type="button" id="d-yakun">🏁 Darsni yakunlash</button>
+      </div></div>
+      <div class="card" id="d-tahr" hidden>
+        <div class="head"><h3 id="d-tahr-sar">Yangi guruh</h3></div>
+        <label for="d-gnom" class="bosh">Guruh nomi</label><input type="text" id="d-gnom" placeholder="Masalan: A0 guruh">
+        <p class="bosh" style="margin:12px 0 0">Ilovadagi o'quvchilardan belgilang:</p>
+        <input type="text" id="d-gqid" placeholder="🔍 Qidirish" style="margin-top:6px">
+        <div class="do-tahr" id="d-gro"></div>
+        <label for="d-gqosh" class="bosh">Ilovada yo'q o'quvchilar (har qatorga bitta ism)</label><textarea id="d-gqosh"></textarea>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+          <button class="btn" type="button" id="d-gsaqla">Saqlash</button><button class="btn alt" type="button" id="d-gbekor">Bekor qilish</button>
+          <button class="del" type="button" id="d-gochir" style="margin-left:auto">Guruhni o'chirish</button></div>
+      </div>
+      <div class="do-jam" id="d-jam"></div>
+      <div class="do-past">
+        <div class="card"><div class="head"><h3>🎯 Kimning navbati?</h3></div>
+          <div class="do-nav" id="d-nav">—</div><p class="bosh" id="d-navq" style="text-align:center;margin:0 0 8px"></p>
+          <div class="do-tg"><button class="btn" type="button" id="d-tanla">👆 Tanla</button></div></div>
+        <div class="card"><div class="head"><h3>⏱ Taymer</h3></div>
+          <div class="do-vaqt" id="d-vaqt">0:30</div>
+          <div class="do-tg"><button class="btn sm alt" type="button" data-t="30">30 s</button><button class="btn sm alt" type="button" data-t="60">1 daq</button><button class="btn sm alt" type="button" data-t="180">3 daq</button><button class="btn sm alt" type="button" data-t="300">5 daq</button>
+            <button class="btn sm" type="button" id="d-tbosh">▶ Boshlash</button></div></div>
+      </div>
+    </section>
+
     <section data-s="ruxsatsiz" hidden><div class="card"><h3>Bu panelga ruxsat yo'q</h3><p class="bosh">Bu panel direktor uchun.</p></div></section>
   </main>
 </div>
@@ -214,13 +318,14 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
   <div class="top-h"><b style="font-size:18px">👤 O'quvchi ishi</b><button class="x" type="button" id="oq-yop">✕</button></div>
   <div id="oq"></div>
 </div></div>
+<div class="olay" id="o-yakun" hidden><canvas id="d-konf"></canvas><div class="top-h" style="position:relative;z-index:2"><button class="x" type="button" id="d-yyop">✕</button></div><div class="do-yak" id="d-yak"></div></div>
 <div class="toast" id="toast" hidden></div>
 
 <script>
 (function(){
   "use strict";
   var SUPA = "https://qubrgtzfjmpyojaltfnf.supabase.co", KEY = "sb_publishable_32_AlXAqmxrZ0pr9UjFZJQ_XiNjsCy_", KALIT = "tb_platforma_panel";
-  var BOLIMLAR = { direktor: ["foydalanuvchilar", "karvon", "ovozlar", "arizalar", "imtihon"], administrator: ["foydalanuvchilar", "karvon", "arizalar", "imtihon"], ustoz: ["karvon", "ovozlar", "imtihon"] };
+  var BOLIMLAR = { direktor: ["foydalanuvchilar", "guruhlar", "karvon", "ovozlar", "arizalar", "dars", "imtihon"], administrator: ["foydalanuvchilar", "guruhlar", "karvon", "arizalar", "dars", "imtihon"], ustoz: ["guruhlar", "karvon", "ovozlar", "dars", "imtihon"] };
   var token = null, men = null, ruxsat = [];
   try { token = localStorage.getItem(KALIT); } catch(e){}
   function $(id){ return document.getElementById(id); }
@@ -484,7 +589,8 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
   }
   function chizKarvon(){
     var d = KV, h = '<div class="head"><h3>' + (d.sinov ? "🧪 Sinov poygasi" : "🐪 Yakshanba poygasi") + ' · ' + kvSoat(d.boshlanish) + '</h3></div>', holat;
-    if (d.holat === "tugadi") holat = "🏁 Poyga tugadi";
+    if (d.toxtatilgan && !d.sinov) holat = "🛑 Karvon vaqtincha TO'XTATILGAN — yakshanba poygasi o'tmaydi, eslatma yuborilmaydi";
+    else if (d.holat === "tugadi") holat = "🏁 Poyga tugadi";
     else if (d.pauza) holat = "⏸ To'xtatilgan — o'quvchilar kutyapti";
     else if (d.holat === "oyin") holat = "▶️ O'yin ketyapti: " + (d.savol || "–") + " / 45 savol · tugashiga " + kvVaqt((d.jami_sek || 0) - d.sekund);
     else if (d.sekund < 0) holat = "⏳ Boshlanishiga " + kvVaqt(-d.sekund) + (d.sinov ? "" : (d.royxat_ochiq ? " · ro'yxat shanba oxirigacha ochiq" : " · ro'yxat yopildi") + (d.chipta_shart ? "" : " · 🎉 chipta shart emas"));
@@ -497,6 +603,7 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
     }
     if (!d.sinov || d.holat === "tugadi") h += '<button class="btn sm alt" data-kv="sinov">🧪 Sinov poygasi ochish</button>';
     h += '<button class="btn sm" data-kv="kuzat">👁 Kuzatish</button>';
+    h += d.toxtatilgan ? '<button class="btn sm" data-kv="yoq">▶️ Karvonni qayta yoqish</button>' : '<button class="btn sm alt" data-kv="ochir">🛑 Karvonni to\'xtatish</button>';
     h += '</div>';
     if (d.natija && d.natija.jamoalar) h += '<div style="margin-top:14px">' + d.natija.jamoalar.map(function(j){
       return '<div class="row"><span class="ava" style="background:' + esc(j.rang) + ';color:#fff">' + j.orin + '</span><div class="g"><b>' + esc(j.nom) + ' · ' + j.ball + ' ball</b><span>' + esc(j.azolar.join(", ")) + ' · +' + j.xp + ' XP</span></div></div>';
@@ -518,6 +625,8 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
     var b = e.target.closest("[data-kv]"); if (!b) return;
     var a = b.getAttribute("data-kv"), ish;
     if (a === "kuzat") return kzOch();
+    if (a === "ochir" && !confirm("Karvon to'xtatilsinmi? Yakshanba poygalari o'tmaydi.")) return;
+    if (a === "ochir" || a === "yoq") ish = rpc("karvon_toxtat", { p_toxtat: a === "ochir" }).then(function(){ toast(a === "ochir" ? "🛑 Karvon to'xtatildi" : "▶️ Karvon qayta yoqildi. Telefon eslatmalarini ham yoqishni unutmang"); });
     if (a === "toxtat") ish = rpc("karvon_pauza", { p_karvon: KV.karvon, p_toxtat: true });
     if (a === "davom") ish = rpc("karvon_pauza", { p_karvon: KV.karvon, p_toxtat: false });
     if (a === "hozir"){ if (!confirm("Poyga 15 soniyadan keyin boshlansinmi?")) return; ish = rpc("karvon_hozir", { p_karvon: KV.karvon }); }
@@ -630,6 +739,247 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
   }
   $("kz-tingla").addEventListener("click", function(){ var s = KZ && KZ.savollar && KZ.savollar[0] && KZ.savollar[0].s; if (s && s.audio){ KZA.src = s.audio; KZA.currentTime = 0; KZA.play().catch(function(){}); } });
 
+  // ---------- 📚 guruhlar: kunlik vazifa kalendari ----------
+  var GR = [], grId = null, KNOM = { A0g: "A0 · grammatika", A2: "A2" };
+  function yuklaGuruh(){
+    if (ruxsat.indexOf("guruhlar") < 0) return Promise.resolve();
+    return rpc("p_guruhlar").then(function(d){ GR = d || []; chizGuruh(); });
+  }
+  function sanaUz(iso){ if (!iso) return "—"; var t = iso.split("-"); return t[2] + "." + t[1] + "." + t[0]; }
+  function vazNom(v, t, kunlar){
+    if (t == null) return "Hali boshlanmagan";
+    if (t > kunlar) return "🎉 Kurs tugadi";
+    return v ? esc(v.sarlavha) + (v.dars ? ' <small>(' + v.dars_kun + '-kun vazifasi)</small>' : "") : "—";
+  }
+  function chizGuruh(){
+    var adm = men && (men.rol === "direktor" || men.rol === "administrator");
+    $("gr-yangi").hidden = !adm;
+    $("gr-royxat").innerHTML = GR.length ? GR.map(function(g){
+      var bajardi = g.azolar.filter(function(a){ return a.qism && a.bugun >= a.qism; }).length;
+      return '<div class="gr-k"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><h3>' + esc(g.nom) + '<span class="kurs">' + esc(KNOM[g.kurs] || g.kurs) + '</span></h3>' +
+        (adm ? '<button class="btn sm alt" type="button" data-gt="' + g.id + '" style="margin-left:auto">✏️ Tahrirlash</button>' : "") + '</div>' +
+        '<p class="bosh" style="margin:6px 0 0">Boshlangan: ' + sanaUz(g.boshlandi) + ' · ' + g.azolar.length + ' o\'quvchi' + (g.surilish ? ' · surilgan: ' + g.surilish + ' kun' : "") + '</p>' +
+        (g.pauza ? '<p class="gr-pauza">⏸ Pauzada (' + sanaUz(g.pauza) + ' dan). O\'quvchilar shu kungi vazifada turibdi.</p>' : "") +
+        '<div class="gr-bugun"><div><small>Bugun ochiq</small><b>' + vazNom(g.bugun, g.tartib, g.kunlar) + '</b></div><div><small>' + (g.pauza ? "Davom ettirilganda" : "Ertaga 00:00 da") + '</small><b>' + vazNom(g.pauza ? null : g.ertaga, g.pauza ? null : (g.tartib || 0) + 1, g.kunlar) + (g.pauza ? "—" : "") + '</b></div></div>' +
+        '<div class="gr-tug">' + (g.pauza ? '<button class="btn sm" type="button" data-ga="davom" data-g="' + g.id + '">▶ Davom ettirish</button>' : '<button class="btn sm alt" type="button" data-ga="pauza" data-g="' + g.id + '">⏸ Pauza</button>') +
+        '<button class="btn sm alt" type="button" data-ga="orqaga" data-g="' + g.id + '">◀ 1 kun orqaga</button><button class="btn sm alt" type="button" data-ga="oldinga" data-g="' + g.id + '">1 kun oldinga ▶</button></div>' +
+        '<p class="bosh" style="margin:12px 0 0">Bugungi vazifani bajarganlar: ' + bajardi + ' / ' + g.azolar.length + '</p>' +
+        '<div class="gr-az">' + g.azolar.map(function(a){ var ok = a.qism && a.bugun >= a.qism; return '<span class="' + (ok ? "ok" : "") + '">' + (ok ? "✅ " : a.bugun ? "◐ " : "") + esc(a.ism) + '</span>'; }).join("") + '</div></div>';
+    }).join("") : '<div class="card bosh">Hali guruh yo\'q. «➕ Yangi guruh» ni bosing.</div>';
+  }
+  var GA_MATN = { pauza: "Guruh pauzaga qo'yilsinmi? Davom ettirmaguningizcha yangi vazifa ochilmaydi.", orqaga: "Vazifalar 1 kun orqaga surilsinmi? Ertaga bugungi vazifa qaytadan turadi.", oldinga: "1 kun oldinga o'tilsinmi? Bugun ertangi vazifa ochiladi." };
+  $("gr-royxat").addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b) return;
+    var gt = b.getAttribute("data-gt"); if (gt){ grTahr(+gt); return; }
+    var a = b.getAttribute("data-ga"); if (!a) return;
+    if (GA_MATN[a] && !confirm(GA_MATN[a])) return;
+    b.disabled = true;
+    rpc("p_guruh_amal", { p_id: +b.getAttribute("data-g"), p_amal: a }).then(function(){ toast({ pauza: "⏸ Pauza", davom: "▶ Davom etdi", orqaga: "◀ 1 kun orqaga surildi", oldinga: "▶ 1 kun oldinga o'tildi" }[a]); return yuklaGuruh(); }).catch(xato);
+  });
+  function grTahr(id){
+    var g = id ? GR.filter(function(x){ return x.id === id; })[0] : null; grId = id || null;
+    $("gr-sar").textContent = g ? "Guruhni tahrirlash" : "Yangi guruh";
+    $("gr-nom").value = g ? g.nom : ""; $("gr-kurs").value = g ? g.kurs : "A0g"; $("gr-qid").value = "";
+    var bugun = new Date(); $("gr-bosh").value = g ? g.boshlandi : bugun.toISOString().slice(0, 10);
+    $("gr-ro").setAttribute("data-bor", JSON.stringify(g ? g.azolar.map(function(a){ return a.id; }) : []));
+    grRo(); $("gr-ochir").hidden = !g || !men || men.rol !== "direktor"; $("gr-tahr").hidden = false; $("gr-nom").focus();
+  }
+  function grRo(){
+    var bor = JSON.parse($("gr-ro").getAttribute("data-bor") || "[]"), q = $("gr-qid").value.trim().toLowerCase();
+    document.querySelectorAll("#gr-ro input").forEach(function(c){ var v = +c.value, i = bor.indexOf(v); if (c.checked && i < 0) bor.push(v); if (!c.checked && i >= 0) bor.splice(i, 1); });
+    $("gr-ro").setAttribute("data-bor", JSON.stringify(bor));
+    var l = F.filter(function(u){ return !q || (u.ism || "").toLowerCase().indexOf(q) >= 0 || bor.indexOf(u.id) >= 0; });
+    $("gr-ro").innerHTML = l.map(function(u){ return '<label><input type="checkbox" value="' + u.id + '"' + (bor.indexOf(u.id) >= 0 ? " checked" : "") + '>' + esc(u.ism) + '</label>'; }).join("") || '<p class="bosh">O\'quvchi topilmadi.</p>';
+  }
+  $("gr-qid").addEventListener("input", grRo); $("gr-ro").addEventListener("change", grRo);
+  $("gr-yangi").addEventListener("click", function(){ grTahr(null); });
+  $("gr-bekor").addEventListener("click", function(){ $("gr-tahr").hidden = true; });
+  $("gr-saqla").addEventListener("click", function(){
+    grRo();
+    var nom = $("gr-nom").value.trim(), bosh = $("gr-bosh").value, ids = JSON.parse($("gr-ro").getAttribute("data-bor") || "[]");
+    if (!nom) return toast("Guruh nomini yozing"); if (!bosh) return toast("Boshlanish sanasini tanlang");
+    var b = this; b.disabled = true;
+    rpc("p_guruh_saqla", { p_id: grId, p_nom: nom, p_kurs: $("gr-kurs").value, p_boshlandi: bosh }).then(function(r){
+      if (r.xato) throw new Error(r.xato);
+      return rpc("p_guruh_azolar", { p_id: r.id, p_userlar: ids });
+    }).then(function(){ b.disabled = false; $("gr-tahr").hidden = true; toast("✅ Guruh saqlandi"); return yuklaGuruh(); })
+      .catch(function(ex){ b.disabled = false; xato(ex); });
+  });
+  $("gr-ochir").addEventListener("click", function(){
+    if (!grId || !confirm("Guruh o'chirilsinmi? O'quvchilarning natijalari o'chmaydi.")) return;
+    rpc("p_guruh_ochir", { p_id: grId }).then(function(){ $("gr-tahr").hidden = true; return yuklaGuruh(); }).catch(xato);
+  });
+
+  // ---------- 🏆 dars o'yini: guruhlar (shu kompyuterda), jamoalar, shaxsiy ball, navbat, taymer, ovoz, yakun ----------
+  var DK = "tb_dars_oyin";
+  var DO = { guruhlar: {}, joriy: "", holat: {}, ovoz: true };
+  try { var _d = JSON.parse(localStorage.getItem(DK)); if (_d && _d.guruhlar) DO = _d; } catch(e){}
+  function doSaqla(){ try { localStorage.setItem(DK, JSON.stringify(DO)); } catch(e){} }
+  function doH(){   // joriy guruh holati
+    var g = DO.joriy; if (!g || !DO.guruhlar[g]) return null;
+    if (!DO.holat[g]) DO.holat[g] = { jamoa: [{ nom: "1-jamoa", ball: 0, az: [] }, { nom: "2-jamoa", ball: 0, az: [] }], shaxs: {}, nav: [] };
+    return DO.holat[g];
+  }
+  // --- ovoz (WebAudio) ---
+  var AC = null;
+  function ton(f, d, tur, kech){
+    if (!DO.ovoz) return;
+    try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+      var t = AC.currentTime + (kech || 0), o = AC.createOscillator(), g = AC.createGain();
+      o.type = tur || "sine"; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.25, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d + 0.05);
+    } catch(e){}
+  }
+  function ovPlus(){ ton(880, .12, "triangle"); ton(1320, .18, "triangle", .1); }
+  function ovMinus(){ ton(300, .25, "sawtooth"); }
+  function ovFanfar(){ [523, 659, 784, 1047, 784, 1047].forEach(function(f, i){ ton(f, i > 3 ? .45 : .2, "triangle", i * .18); }); }
+  function ovTugadi(){ [0, .35, .7].forEach(function(k){ ton(988, .25, "square", k); }); }
+
+  function doChiz(){
+    var sel = $("d-guruh"), nomlar = Object.keys(DO.guruhlar);
+    sel.innerHTML = nomlar.length ? nomlar.map(function(n){ return '<option' + (n === DO.joriy ? " selected" : "") + '>' + esc(n) + '</option>'; }).join("") : '<option value="">— guruh yo\'q —</option>';
+    if (nomlar.length && !DO.guruhlar[DO.joriy]){ DO.joriy = nomlar[0]; doSaqla(); }
+    $("d-ovoz").textContent = DO.ovoz ? "🔊" : "🔇";
+    var h = doH();
+    if (!h){ $("d-jam").innerHTML = '<div class="card bosh" style="grid-column:1/-1">Avval «➕ Yangi guruh» ni bosib, guruh tuzing. Keyin «🔀 Jamoalarga bo\'l».</div>'; $("d-navq").textContent = ""; return; }
+    var hamma = DO.guruhlar[DO.joriy], maxj = Math.max(h.jamoa[0].ball, h.jamoa[1].ball);
+    $("d-jam").innerHTML = h.jamoa.map(function(j, k){
+      return '<div class="do-j j' + k + (h.yakun && j.ball === maxj && maxj > 0 ? " yut" : "") + '"><input data-jn="' + k + '" value="' + esc(j.nom) + '" aria-label="Jamoa nomi">' +
+        '<div class="do-ball" id="d-b' + k + '">' + j.ball + '</div>' +
+        '<div class="do-tug"><button type="button" data-jb="' + k + '" data-d="1">+1</button><button type="button" data-jb="' + k + '" data-d="-1">−1</button></div>' +
+        '<div class="do-az">' + (j.az.length ? j.az.map(function(n){
+          return '<span data-sh="' + esc(n) + '" data-k="' + k + '" title="Bosing: +1">' + esc(n) + ' <b>' + (h.shaxs[n] || 0) + '</b><i data-shm="' + esc(n) + '" data-k="' + k + '" title="−1">−</i></span>';
+        }).join("") : '<span style="cursor:default;padding-right:12px">«🔀 Jamoalarga bo\'l» ni bosing</span>') + '</div></div>';
+    }).join("");
+    $("d-navq").textContent = hamma.length ? "Navbat kutayotganlar: " + h.nav.length + " / " + hamma.length : "";
+    if (h.tanlangan) document.querySelectorAll("#d-jam [data-sh]").forEach(function(e){ e.classList.toggle("tan", e.getAttribute("data-sh") === h.tanlangan); });
+  }
+  function doPop(k){ var e = $("d-b" + k); if (!e) return; e.classList.remove("pop"); void e.offsetWidth; e.classList.add("pop"); }
+  $("d-guruh").addEventListener("change", function(){ DO.joriy = this.value; doSaqla(); $("d-nav").textContent = "—"; doChiz(); });
+  $("d-ovoz").addEventListener("click", function(){ DO.ovoz = !DO.ovoz; doSaqla(); doChiz(); });
+  $("d-jam").addEventListener("input", function(e){ var k = e.target.getAttribute("data-jn"); if (k !== null){ doH().jamoa[+k].nom = e.target.value; doSaqla(); } });
+  $("d-jam").addEventListener("click", function(e){
+    var h = doH(); if (!h) return;
+    var jb = e.target.getAttribute("data-jb"), shm = e.target.getAttribute("data-shm"), sh = e.target.closest("[data-sh]");
+    if (jb !== null){ var d = +e.target.getAttribute("data-d"); h.jamoa[+jb].ball = Math.max(0, h.jamoa[+jb].ball + d); d > 0 ? ovPlus() : ovMinus(); doSaqla(); doChiz(); doPop(+jb); return; }
+    if (shm !== null){ var k1 = +e.target.getAttribute("data-k");
+      if ((h.shaxs[shm] || 0) > 0){ h.shaxs[shm]--; h.jamoa[k1].ball = Math.max(0, h.jamoa[k1].ball - 1); ovMinus(); doSaqla(); doChiz(); doPop(k1); } return; }
+    if (sh){ var n = sh.getAttribute("data-sh"), k2 = +sh.getAttribute("data-k");
+      h.shaxs[n] = (h.shaxs[n] || 0) + 1; h.jamoa[k2].ball++; ovPlus(); doSaqla(); doChiz(); doPop(k2); }
+  });
+  // --- guruh tahrirlash ---
+  var tahrNom = null;
+  function doTahrOch(nom){
+    if (nom && !DO.guruhlar[nom]) return toast("Avval guruh tuzing");
+    tahrNom = nom || null;
+    $("d-tahr-sar").textContent = nom ? "Guruhni tahrirlash" : "Yangi guruh";
+    $("d-gnom").value = nom || ""; $("d-gqid").value = "";
+    var bor = nom ? DO.guruhlar[nom] : [], ilova = F.map(function(u){ return u.ism; });
+    $("d-gqosh").value = bor.filter(function(n){ return ilova.indexOf(n) < 0; }).join("\n");
+    $("d-gro").setAttribute("data-bor", JSON.stringify(bor));
+    doRoChiz(); $("d-gochir").hidden = !nom; $("d-tahr").hidden = false; $("d-gnom").focus();
+  }
+  function doRoChiz(){
+    var bor = JSON.parse($("d-gro").getAttribute("data-bor") || "[]"), q = $("d-gqid").value.trim().toLowerCase();
+    document.querySelectorAll("#d-gro input:checked").forEach(function(c){ if (bor.indexOf(c.value) < 0) bor.push(c.value); });
+    document.querySelectorAll("#d-gro input:not(:checked)").forEach(function(c){ var i = bor.indexOf(c.value); if (i >= 0) bor.splice(i, 1); });
+    $("d-gro").setAttribute("data-bor", JSON.stringify(bor));
+    var l = F.filter(function(u){ return !q || (u.ism || "").toLowerCase().indexOf(q) >= 0 || bor.indexOf(u.ism) >= 0; });
+    $("d-gro").innerHTML = F.length ? l.map(function(u){ return '<label><input type="checkbox" value="' + esc(u.ism) + '"' + (bor.indexOf(u.ism) >= 0 ? " checked" : "") + '>' + esc(u.ism) + '</label>'; }).join("")
+      : '<p class="bosh">Ilova ro\'yxati bu hisobda ko\'rinmaydi — ismlarni pastga yozing.</p>';
+  }
+  $("d-gqid").addEventListener("input", doRoChiz);
+  $("d-gro").addEventListener("change", doRoChiz);
+  $("d-yangig").addEventListener("click", function(){ doTahrOch(null); });
+  $("d-tahrb").addEventListener("click", function(){ doTahrOch(DO.joriy); });
+  $("d-gbekor").addEventListener("click", function(){ $("d-tahr").hidden = true; });
+  $("d-gsaqla").addEventListener("click", function(){
+    doRoChiz();
+    var nom = $("d-gnom").value.trim(); if (!nom) return toast("Guruh nomini yozing");
+    if (nom !== tahrNom && DO.guruhlar[nom]) return toast("Bu nomli guruh bor");
+    var ism = JSON.parse($("d-gro").getAttribute("data-bor") || "[]");
+    $("d-gqosh").value.split("\n").forEach(function(x){ x = x.trim(); if (x && ism.indexOf(x) < 0) ism.push(x); });
+    if (ism.length < 2) return toast("Kamida 2 ta o'quvchi tanlang");
+    if (tahrNom && tahrNom !== nom){ DO.guruhlar[nom] = ism; DO.holat[nom] = DO.holat[tahrNom]; delete DO.guruhlar[tahrNom]; delete DO.holat[tahrNom]; }
+    DO.guruhlar[nom] = ism; DO.joriy = nom;
+    var h = doH();   // olib tashlanganlarni jamoalardan chiqarish
+    h.jamoa.forEach(function(j){ j.az = j.az.filter(function(n){ return ism.indexOf(n) >= 0; }); });
+    h.nav = h.nav.filter(function(n){ return ism.indexOf(n) >= 0; });
+    doSaqla(); $("d-tahr").hidden = true; doChiz(); toast("✅ Guruh saqlandi. Endi «🔀 Jamoalarga bo'l»");
+  });
+  $("d-gochir").addEventListener("click", function(){
+    if (!tahrNom || !confirm("«" + tahrNom + "» guruhi o'chirilsinmi?")) return;
+    delete DO.guruhlar[tahrNom]; delete DO.holat[tahrNom]; DO.joriy = ""; doSaqla(); $("d-tahr").hidden = true; doChiz();
+  });
+  function aralash(L){ L = L.slice(); for (var i = L.length - 1; i > 0; i--){ var r = Math.floor(Math.random() * (i + 1)), t = L[i]; L[i] = L[r]; L[r] = t; } return L; }
+  $("d-bol").addEventListener("click", function(){
+    var h = doH(); if (!h) return toast("Avval guruh tuzing");
+    var L = aralash(DO.guruhlar[DO.joriy]);
+    h.jamoa[0].az = L.filter(function(_, i){ return i % 2 === 0; }); h.jamoa[1].az = L.filter(function(_, i){ return i % 2 === 1; });
+    h.nav = L.slice(); h.tanlangan = null; doSaqla(); doChiz();
+  });
+  $("d-nol").addEventListener("click", function(){
+    var h = doH(); if (!h) return;
+    if (!confirm("Yangi dars: hamma ballar 0 bo'ladi. Davom etaymi?")) return;
+    h.jamoa.forEach(function(j){ j.ball = 0; }); h.shaxs = {}; h.nav = DO.guruhlar[DO.joriy].slice(); h.tanlangan = null; h.yakun = false;
+    $("d-nav").textContent = "—"; doSaqla(); doChiz();
+  });
+  // --- navbat ---
+  $("d-tanla").addEventListener("click", function(){
+    var h = doH(); if (!h) return toast("Avval guruh tuzing");
+    var hamma = DO.guruhlar[DO.joriy]; if (!h.nav.length) h.nav = hamma.slice();
+    var b = this; b.disabled = true; var i = 0, t = $("d-nav");
+    var iv = setInterval(function(){ t.textContent = hamma[i++ % hamma.length]; ton(600 + (i % 4) * 80, .04, "sine"); }, 80);
+    setTimeout(function(){
+      clearInterval(iv); var r = Math.floor(Math.random() * h.nav.length), n = h.nav.splice(r, 1)[0];
+      h.tanlangan = n; t.textContent = n; ton(1047, .3, "triangle"); doSaqla(); doChiz(); b.disabled = false;
+    }, 1300);
+  });
+  // --- taymer ---
+  var TM = { jami: 30, qolgan: 30, ish: null };
+  function tmChiz(){ var q = Math.ceil(TM.qolgan), e = $("d-vaqt"); e.textContent = Math.floor(q / 60) + ":" + ("0" + q % 60).slice(-2); e.classList.toggle("oz", q <= 5 && TM.ish !== null); $("d-tbosh").textContent = TM.ish ? "⏸ To'xtat" : "▶ Boshlash"; }
+  function tmToxtat(){ clearInterval(TM.ish); TM.ish = null; tmChiz(); }
+  document.querySelectorAll("[data-t]").forEach(function(b){ b.addEventListener("click", function(){ tmToxtat(); TM.jami = TM.qolgan = +b.getAttribute("data-t"); tmChiz(); }); });
+  $("d-tbosh").addEventListener("click", function(){
+    if (TM.ish){ tmToxtat(); return; }
+    if (TM.qolgan <= 0) TM.qolgan = TM.jami;
+    var oxir = Date.now() + TM.qolgan * 1000, oldingi = Math.ceil(TM.qolgan);
+    TM.ish = setInterval(function(){
+      TM.qolgan = Math.max(0, (oxir - Date.now()) / 1000); var q = Math.ceil(TM.qolgan);
+      if (q !== oldingi && q <= 5 && q > 0) ton(660, .08, "sine"); oldingi = q;
+      if (TM.qolgan <= 0){ tmToxtat(); ovTugadi(); toast("⏰ Vaqt tugadi!"); } else tmChiz();
+    }, 100);
+    tmChiz();
+  });
+  // --- yakun: g'olib jamoa + dars yulduzi + konfetti ---
+  var KF = null;
+  function konfetti(){
+    var c = $("d-konf"), x = c.getContext("2d"); c.width = c.clientWidth; c.height = c.clientHeight;
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var rang = ["#F2B84B", "#4ADE80", "#F87171", "#60A5FA", "#F3EEDC", "#17795E", "#C0563B"], P = [];
+    for (var i = 0; i < 180; i++) P.push({ x: Math.random() * c.width, y: -Math.random() * c.height, v: 2 + Math.random() * 4, s: 6 + Math.random() * 8, a: Math.random() * 6, r: rang[i % rang.length] });
+    var bosh = Date.now(); cancelAnimationFrame(KF);
+    (function kadr(){
+      x.clearRect(0, 0, c.width, c.height);
+      P.forEach(function(p){ p.y += p.v; p.a += .1; p.x += Math.sin(p.a) * 1.5; x.fillStyle = p.r; x.fillRect(p.x, p.y, p.s, p.s * .5); });
+      if (Date.now() - bosh < 6000) KF = requestAnimationFrame(kadr); else x.clearRect(0, 0, c.width, c.height);
+    })();
+  }
+  $("d-yakun").addEventListener("click", function(){
+    var h = doH(); if (!h) return toast("Avval guruh tuzing");
+    var a = h.jamoa[0], b = h.jamoa[1], sh = h.shaxs, mx = 0;
+    Object.keys(sh).forEach(function(n){ if (sh[n] > mx) mx = sh[n]; });
+    var yul = Object.keys(sh).filter(function(n){ return mx > 0 && sh[n] === mx; });
+    var html = a.ball === b.ball ? '<div class="em">🤝</div><h2>Durang!</h2><p class="bosh" style="font-size:20px">' + esc(a.nom) + ' ' + a.ball + ' : ' + b.ball + ' ' + esc(b.nom) + '</p>'
+      : (function(w, l){ return '<div class="em">🏆</div><h2>' + esc(w.nom) + ' g\'olib!</h2><p class="bosh" style="font-size:22px">' + w.ball + ' : ' + l.ball + '</p>'; })(a.ball > b.ball ? a : b, a.ball > b.ball ? b : a);
+    if (yul.length) html += '<div><div class="yul">⭐ Dars yulduzi<b>' + yul.map(esc).join(", ") + '</b><span class="bosh">' + mx + ' ball</span></div></div>';
+    $("d-yak").innerHTML = html; h.yakun = true; doSaqla(); doChiz();
+    $("o-yakun").hidden = false; ovFanfar(); setTimeout(konfetti, 30);
+  });
+  $("d-yyop").addEventListener("click", function(){ $("o-yakun").hidden = true; cancelAnimationFrame(KF); });
+
   // ---------- boshlash ----------
   function boshla(){
     if (!token){ $("kirish").hidden = false; $("ilova").hidden = true; return; }
@@ -640,7 +990,8 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
       $("men-ism").textContent = m.ism;
       document.querySelectorAll("#tablar a").forEach(function(a){ a.hidden = ruxsat.indexOf(a.getAttribute("data-b")) < 0; });
       bolim();
-      return Promise.all([yuklaFoyd(), yuklaKarvon(), yuklaOvoz(), yuklaArizalar()]);
+      doChiz();
+      return Promise.all([yuklaFoyd(), yuklaKarvon(), yuklaOvoz(), yuklaArizalar(), yuklaGuruh()]);
     }).catch(xato);
   }
   boshla();
