@@ -1097,9 +1097,10 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   var KURSLAR = { fonetika: ["🌙", "Fonetika", "Harflardan boshlab — noldan o'rganuvchilar uchun. Har kuni bitta harf."],
                   A0: ["☀️", "Grammatika · A0", "Harflarni bilsangiz: so'zlar, gaplar va qoidalar."],
                   A1: ["📗", "Grammatika · A1", "A0 dan keyin: ikkilik va ko'plik, o'tgan zamon, ikki kishilik dialoglar."],
-                  A0g: ["☀️", "A0 · guruh", "Guruh darslari: kitobning grammatika qismi.", true], A2: ["📘", "A2 · guruh", "Guruh darslari: A2 kitobi.", true] };
+                  A0g: ["☀️", "A0 · guruh", "Guruh darslari: kitobning grammatika qismi.", true], A2: ["📘", "A2 · guruh", "Guruh darslari: A2 kitobi.", true],
+                  A1k: ["📗", "A1 · guruh", "Guruh darslari: A1 kitobi.", true], B1k: ["📙", "B1 · guruh", "Guruh darslari: B1 kitobi.", true] };
   // dars kunlarining nomi (xaritada): A0/A1 — 3 va 5 kunlik darslar
-  var KUN_NOM = { A1: ["So'zlar va dialog", "1-qoida", "Dialog va tinglash", "2-qoida", "Takror va uy vazifasi"], A0g: ["Darsdan keyin", "Ikkinchi kun"], A2: ["Darsdan keyin", "Ikkinchi kun"] };
+  var KUN_NOM = { A1: ["So'zlar va dialog", "1-qoida", "Dialog va tinglash", "2-qoida", "Takror va uy vazifasi"], A0g: ["Darsdan keyin", "Ikkinchi kun"], A2: ["Darsdan keyin", "Ikkinchi kun"], A1k: ["Darsdan keyin", "Ikkinchi kun"], B1k: ["Darsdan keyin", "Ikkinchi kun"] };
   var HAFTA = ["Du", "Se", "Ch", "Pa", "Ju", "Sh", "Ya"];
   var KD = { sana: null, d: null }, VZ = null;
   var KD_QUTI = '<button type="button" class="card kd-guruh" id="kd-quti" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer;color:var(--ink);font:inherit"><span class="kd-ikon quti">🧺</span><span style="flex:1"><span class="ar">صُنْدُوقُ التَّمَارِينِ</span><small>Takrorlash qutisi · mavzular va xatolarim</small></span><span class="soft">›</span></button>';
@@ -1202,6 +1203,8 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       $("kd-yulduz").hidden = true;
       var yak = new Date(d.sana + "T00:00:00").getDay() === 0;
       h += '<div class="card" style="text-align:center">' + (yak ? '<div style="font-size:48px">🐪</div><b style="font-weight:900">Yakshanba — Karvon kuni!</b><p class="soft">Bugun dars yo\'q. Kechqurun 20:00 da Karvon poygasi.</p>'
+        : k.tartib && k.tartib > d.yol.kunlar && d.yol.keyingi_sana ? '<div style="font-size:48px">🌴</div><b style="font-weight:900">Kitob tugadi — dam olish kunlari!</b><p class="soft">Barakalla! ' +
+            esc((KURSLAR[d.yol.keyingi] || ["", d.yol.keyingi])[1]) + ' darslari ' + (+d.yol.keyingi_sana.slice(8)) + '-' + OYLAR[+d.yol.keyingi_sana.slice(5, 7) - 1] + ' (seshanba) kuni boshlanadi. Shu orada «Takrorlash qutisi»da mashq qiling.</p>'
         : k.tartib && k.tartib > d.yol.kunlar ? '<div style="font-size:48px">🎉</div><b style="font-weight:900">Hozircha barcha darslarni o\'tdingiz!</b><p class="soft">Yangi darslar tez orada qo\'shiladi. Shu orada «Takrorlash qutisi»da mashq qiling.</p>'
         : '<p class="soft">Bu kun yo\'lingiz hali boshlanmagan edi.</p>') + '</div>';
     } else {

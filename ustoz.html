@@ -256,7 +256,7 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
         <div class="head"><h3 id="gr-sar">Yangi guruh</h3></div>
         <label for="gr-nom" class="bosh">Guruh nomi</label><input id="gr-nom" placeholder="Masalan: A0 guruh">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
-          <div><label for="gr-kurs" class="bosh">Kurs</label><select id="gr-kurs"><option value="A0g">A0 · grammatika (21-darsdan)</option><option value="A2">A2</option></select></div>
+          <div><label for="gr-kurs" class="bosh">Kurs</label><select id="gr-kurs"><option value="A0g">A0 · grammatika (21-darsdan)</option><option value="A2">A2</option><option value="A1k">A1 kitobi</option><option value="B1k">B1 kitobi</option></select></div>
           <div><label for="gr-bosh" class="bosh">Boshlanish sanasi</label><input id="gr-bosh" type="date"></div></div>
         <p class="bosh" style="margin:12px 0 0">O'quvchilarni belgilang:</p>
         <input id="gr-qid" placeholder="🔍 Qidirish" style="margin-top:6px">
@@ -740,7 +740,7 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
   $("kz-tingla").addEventListener("click", function(){ var s = KZ && KZ.savollar && KZ.savollar[0] && KZ.savollar[0].s; if (s && s.audio){ KZA.src = s.audio; KZA.currentTime = 0; KZA.play().catch(function(){}); } });
 
   // ---------- 📚 guruhlar: kunlik vazifa kalendari ----------
-  var GR = [], grId = null, KNOM = { A0g: "A0 · grammatika", A2: "A2" };
+  var GR = [], grId = null, KNOM = { A0g: "A0 · grammatika", A2: "A2", A1k: "A1 kitobi", B1k: "B1 kitobi" };
   function yuklaGuruh(){
     if (ruxsat.indexOf("guruhlar") < 0) return Promise.resolve();
     return rpc("p_guruhlar").then(function(d){ GR = d || []; chizGuruh(); });
@@ -759,6 +759,7 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
       return '<div class="gr-k"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><h3>' + esc(g.nom) + '<span class="kurs">' + esc(KNOM[g.kurs] || g.kurs) + '</span></h3>' +
         (adm ? '<button class="btn sm alt" type="button" data-gt="' + g.id + '" style="margin-left:auto">✏️ Tahrirlash</button>' : "") + '</div>' +
         '<p class="bosh" style="margin:6px 0 0">Boshlangan: ' + sanaUz(g.boshlandi) + ' · ' + g.azolar.length + ' o\'quvchi' + (g.surilish ? ' · surilgan: ' + g.surilish + ' kun' : "") + '</p>' +
+        (g.keyingi && g.keyingi_sana ? '<p class="bosh" style="margin:4px 0 0">📚 Kitob tugagach 2–3 kun dam → <b>' + esc(KNOM[g.keyingi] || g.keyingi) + '</b> ' + sanaUz(g.keyingi_sana) + ' (seshanba) boshlanadi</p>' : "") +
         (g.pauza ? '<p class="gr-pauza">⏸ Pauzada (' + sanaUz(g.pauza) + ' dan). O\'quvchilar shu kungi vazifada turibdi.</p>' : "") +
         '<div class="gr-bugun"><div><small>Bugun ochiq</small><b>' + vazNom(g.bugun, g.tartib, g.kunlar) + '</b></div><div><small>' + (g.pauza ? "Davom ettirilganda" : "Ertaga 00:00 da") + '</small><b>' + vazNom(g.pauza ? null : g.ertaga, g.pauza ? null : (g.tartib || 0) + 1, g.kunlar) + (g.pauza ? "—" : "") + '</b></div></div>' +
         '<div class="gr-tug">' + (g.pauza ? '<button class="btn sm" type="button" data-ga="davom" data-g="' + g.id + '">▶ Davom ettirish</button>' : '<button class="btn sm alt" type="button" data-ga="pauza" data-g="' + g.id + '">⏸ Pauza</button>') +
