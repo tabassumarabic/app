@@ -416,6 +416,12 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 
       <form id="f-royxat" novalidate onsubmit="return false">
         <label for="r-ism">Ism familiyangiz</label><input id="r-ism" maxlength="40" autocomplete="name" placeholder="Masalan: Aziza Karimova">
+        <label for="r-tel">Telefon raqamingiz</label><input id="r-tel" type="tel" inputmode="tel" maxlength="17" autocomplete="tel" placeholder="+998 90 123 45 67">
+        <div style="display:flex;gap:10px">
+          <div style="flex:1"><label for="r-yil">Tug'ilgan yilingiz</label><input id="r-yil" inputmode="numeric" maxlength="4" placeholder="Masalan: 2008"></div>
+          <div style="flex:1"><label>Jinsingiz</label><div class="seg" id="r-jins" style="margin:0"><button type="button" data-j="e">👦 O'g'il</button><button type="button" data-j="a">👧 Qiz</button></div></div>
+        </div>
+        <label for="r-tg">Telegram <small>(ixtiyoriy)</small></label><input id="r-tg" maxlength="40" autocomplete="off" placeholder="@username">
         <label for="r-parol">Parol o'ylab toping <small>(4 ta raqam)</small></label><input id="r-parol" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" style="letter-spacing:.5em;text-align:center;font-size:22px" placeholder="••••">
         <p class="soft" style="font-size:13px;margin:4px 0 0">Ism familiya va parolingizni eslab qoling — keyingi safar shu bilan kirasiz.</p>
         <div class="err" id="r-err" role="alert"></div>
@@ -710,7 +716,8 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   $("t-kirish").addEventListener("click", function(){ rejim("kirish"); });
 
   var XATO = { blok: "Ko'p marta xato. 15 daqiqadan keyin urinib ko'ring", ism: "Ism va familiyangizni yozing (masalan: Aziza Karimova)",
-               parol: "Parol 4 ta raqam bo'lsin", yil: "Tug'ilgan yil noto'g'ri",
+               parol: "Parol 4 ta raqam bo'lsin", yil: "Tug'ilgan yilingizni 4 ta raqam bilan yozing (masalan: 2008)",
+               tel: "Telefon raqamingizni to'liq yozing (masalan: +998 90 123 45 67)", jins: "O'g'il yoki qiz ekaningizni tanlang",
                band: "Bu ism band. Agar bu siz bo'lsangiz — «Kirish» ni bosing. Bo'lmasa, familiyangizni to'liq yoki otangiz ismi bilan yozing",
                notogri: "Ism yoki parol noto'g'ri", kop: "Hozir juda ko'p so'rov. Birozdan keyin urinib ko'ring" };
   ["r-parol", "pw-yangi"].forEach(function(id){ $(id).addEventListener("input", function(){ this.value = this.value.replace(/\D/g, "").slice(0, 4); }); });
@@ -721,12 +728,20 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   }
   function tarmoq(errEl, btn){ return function(){ btn.disabled = false; errEl.textContent = "Internet bilan bog'lanib bo'lmadi"; }; }
 
+  var RJINS = null;
+  $("r-jins").addEventListener("click", function(e){ var b = e.target.closest("[data-j]"); if (!b) return; RJINS = b.getAttribute("data-j");
+    this.querySelectorAll("[data-j]").forEach(function(x){ x.classList.toggle("on", x === b); }); });
+  $("r-yil").addEventListener("input", function(){ this.value = this.value.replace(/\D/g, "").slice(0, 4); });
   $("f-royxat").addEventListener("submit", function(){
     var e = $("r-err"), b = this.querySelector("button[type=submit]"), ism = $("r-ism").value.trim().replace(/\s+/g, " ");
     if (ism.length < 5 || ism.indexOf(" ") < 0){ e.textContent = XATO.ism; $("r-ism").focus(); return; }
+    var tel = $("r-tel").value.replace(/\D/g, ""), yil = +$("r-yil").value, jins = RJINS, yilMax = new Date().getFullYear() - 4;
+    if (!(tel.length === 9 || (tel.length === 12 && tel.indexOf("998") === 0))){ e.textContent = XATO.tel; $("r-tel").focus(); return; }
+    if (!(yil >= 1940 && yil <= yilMax)){ e.textContent = XATO.yil; $("r-yil").focus(); return; }
+    if (!jins){ e.textContent = XATO.jins; return; }
     if (!/^\d{4}$/.test($("r-parol").value)){ e.textContent = XATO.parol; $("r-parol").focus(); return; }
     e.textContent = ""; b.disabled = true;
-    rpc("p_royxat2", { p_ism: ism, p_parol: $("r-parol").value })
+    rpc("p_royxat2", { p_ism: ism, p_parol: $("r-parol").value, p_tel: tel, p_yil: yil, p_jins: jins, p_telegram: $("r-tg").value.trim() || null })
       .then(function(d){ tayyor(d, e, b); }, tarmoq(e, b));
   });
   $("f-kirish").addEventListener("submit", function(){

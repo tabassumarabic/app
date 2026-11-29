@@ -386,7 +386,9 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
     $("foydalanuvchilar").innerHTML = l.length ? l.map(function(u){
       var av = u.rasm ? '<img src="' + esc(u.rasm) + '" alt="">' : esc(u.avatar || "🙂");
       return '<div class="row bos" data-oq="' + u.id + '"><span class="ava">' + av + '</span><div class="g"><b>' + esc(u.ism) + '</b>' +
-        '<span>⭐ ' + u.xp + ' XP · 🔥 ' + u.olov + ' · oxirgi: ' + esc(u.oxirgi || "—") + ' · ro\'yxat: ' + esc(u.sana) + '</span></div>' +
+        '<span>⭐ ' + u.xp + ' XP · 🔥 ' + u.olov + ' · oxirgi: ' + esc(u.oxirgi || "—") + ' · ro\'yxat: ' + esc(u.sana) + '</span>' +
+        (u.telefon || u.yil || u.jins ? '<span>' + (u.jins ? (u.jins === "a" ? "👧 " : "👦 ") : "") + (u.yil ? u.yil + "-yil · " : "") + (u.telefon ? '📞 <a href="tel:' + esc(u.telefon) + '">' + esc(u.telefon) + '</a>' : "") +
+          (u.telegram ? ' · <a href="https://t.me/' + encodeURIComponent(u.telegram) + '" target="_blank" rel="noopener">✈️ @' + esc(u.telegram) + '</a>' : "") + '</span>' : "") + '</div>' +
         '<button class="btn sm alt" data-parol="' + u.id + '">🔑 Yangi parol</button>' +
         (u.rasm ? '<button class="del" data-rasm="' + u.id + '">Rasmni o\'chirish</button>' : "") + '</div>';
     }).join("") : '<p class="bosh">Hech kim topilmadi.</p>';
@@ -430,7 +432,9 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
       if (d.xato){ $("oq").innerHTML = '<p class="bosh">Topilmadi.</p>'; return; }
       var av = d.rasm ? '<img src="' + esc(d.rasm) + '" alt="">' : esc(d.avatar || "🙂");
       var h = '<div class="card"><div style="display:flex;align-items:center;gap:12px"><span class="ava" style="width:56px;height:56px;font-size:28px">' + av + '</span><div><h2 style="margin:0">' + esc(d.ism) + '</h2>' +
-        '<span class="bosh">Ro\'yxatdan o\'tgan: ' + esc(d.sana) + ' · oxirgi faollik: ' + esc(d.oxirgi || "—") + '</span></div></div>' +
+        '<span class="bosh">Ro\'yxatdan o\'tgan: ' + esc(d.sana) + ' · oxirgi faollik: ' + esc(d.oxirgi || "—") + '</span>' +
+        (d.telefon || d.yil || d.jins ? '<br><span class="bosh">' + (d.jins ? (d.jins === "a" ? "👧 Qiz · " : "👦 O'g'il · ") : "") + (d.yil ? d.yil + "-yil (" + (new Date().getFullYear() - d.yil) + " yosh) · " : "") +
+          (d.telefon ? '📞 <a href="tel:' + esc(d.telefon) + '">' + esc(d.telefon) + '</a>' : "") + (d.telegram ? ' · <a href="https://t.me/' + encodeURIComponent(d.telegram) + '" target="_blank" rel="noopener">✈️ @' + esc(d.telegram) + '</a>' : "") + '</span>' : "") + '</div></div>' +
         '<div class="oq-chip"><span>⭐ ' + d.xp + '<small>jami XP</small></span><span>🔥 ' + d.olov + '<small>olov (kun)</small></span>' +
         '<span>🎯 ' + esc(d.daraja || "—") + '<small>daraja testi</small></span><span>✍️ ' + d.mashq.soni + '<small>mashq</small></span>' +
         '<span>⚔️ ' + d.duel + '<small>duel</small></span><span>🎮 ' + d.oyin + '<small>o\'yin</small></span><span>🐪 ' + d.karvon + '<small>karvon</small></span>' +
