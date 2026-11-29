@@ -501,6 +501,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       <div class="stat"><b id="p-kubok">🏆 0</b><span>kubok</span></div>
       <div class="stat"><b id="p-orin">—</b><span>haftalik o'rin</span></div>
     </div>
+    <div class="card" id="p-davomat" hidden></div>
     <div class="card">
       <b style="font-weight:900">🎨 Dizayn</b>
       <div class="dizayn" id="dizayn">
@@ -682,7 +683,21 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     document.querySelectorAll(".tab").forEach(function(t){ t.classList.toggle("on", t.getAttribute("data-t") === b); });
     if (location.hash !== "#" + b) history.replaceState(null, "", "#" + b);
     window.scrollTo(0, 0);
+    if (b === "profil") davYukla();
   };
+  // ✅ jonli darslarga qatnashish (ustoz belgilaydi)
+  function davYukla(){
+    if (!token) return;
+    rpc("p_mening_davomat", { p_token: token }).then(function(d){
+      var jami = d.keldi + d.kech + d.kelmadi, e = $("p-davomat");
+      if (!jami){ e.hidden = true; return; }
+      var B = { keldi: "✅", kech: "⏰", kelmadi: "❌" };
+      e.innerHTML = '<b style="font-weight:900">📋 Darsga qatnashish: ' + (d.keldi + d.kech) + ' / ' + jami + '</b>' +
+        '<p class="soft" style="margin:6px 0 8px">✅ Keldi ' + d.keldi + ' · ⏰ Kech qoldi ' + d.kech + ' · ❌ Kelmadi ' + d.kelmadi + '</p>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:6px">' + d.oxirgi.map(function(x){ return '<span class="chip" title="' + x.holat + '">' + B[x.holat] + ' ' + (+x.sana.slice(8)) + '-' + OYLAR[+x.sana.slice(5, 7) - 1].slice(0, 3) + '</span>'; }).join("") + '</div>';
+      e.hidden = false;
+    }).catch(function(){});
+  }
   $("tabs").addEventListener("click", function(e){ var t = e.target.closest("[data-t]"); if (t) ochish(t.getAttribute("data-t")); });
   function authKor(){ BOLIM.forEach(function(x){ $("s-" + x).hidden = true; }); $("tabs").hidden = true; $("s-auth").hidden = false; }
 

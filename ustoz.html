@@ -270,6 +270,11 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
           <span style="margin-left:auto;display:flex;gap:6px"><button class="btn sm alt" type="button" id="hs-old">◀</button><button class="btn sm alt" type="button" id="hs-keyin">▶</button><button class="btn sm alt" type="button" id="hs-yop">✕ Yopish</button></span></div>
         <div id="hs-ich"><p class="bosh">Yuklanmoqda…</p></div>
       </div>
+      <div class="card" id="dv" hidden>
+        <div class="head" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><h3 id="dv-sar" style="margin:0">✅ Davomat</h3>
+          <span style="margin-left:auto;display:flex;gap:6px;align-items:center"><input id="dv-sana" type="date" style="width:auto"><button class="btn sm alt" type="button" id="dv-yop">✕ Yopish</button></span></div>
+        <div id="dv-ich"><p class="bosh">Yuklanmoqda…</p></div>
+      </div>
       <div id="gr-royxat"><p class="bosh">Yuklanmoqda…</p></div>
     </section>
 
@@ -769,7 +774,7 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
         '<div class="gr-bugun"><div><small>Bugun ochiq</small><b>' + vazNom(g.bugun, g.tartib, g.kunlar) + '</b></div><div><small>' + (g.pauza ? "Davom ettirilganda" : "Ertaga 00:00 da") + '</small><b>' + vazNom(g.pauza ? null : g.ertaga, g.pauza ? null : (g.tartib || 0) + 1, g.kunlar) + (g.pauza ? "—" : "") + '</b></div></div>' +
         '<div class="gr-tug">' + (g.pauza ? '<button class="btn sm" type="button" data-ga="davom" data-g="' + g.id + '">▶ Davom ettirish</button>' : '<button class="btn sm alt" type="button" data-ga="pauza" data-g="' + g.id + '">⏸ Pauza</button>') +
         '<button class="btn sm alt" type="button" data-ga="orqaga" data-g="' + g.id + '">◀ 1 kun orqaga</button><button class="btn sm alt" type="button" data-ga="oldinga" data-g="' + g.id + '">1 kun oldinga ▶</button>' +
-        '<button class="btn sm" type="button" data-gh="' + g.id + '">📊 Haftalik hisobot</button></div>' +
+        '<button class="btn sm" type="button" data-gd="' + g.id + '">✅ Davomat</button><button class="btn sm" type="button" data-gh="' + g.id + '">📊 Haftalik hisobot</button></div>' +
         '<p class="bosh" style="margin:12px 0 0">Bugungi vazifani bajarganlar: ' + bajardi + ' / ' + g.azolar.length + '</p>' +
         '<div class="gr-az">' + g.azolar.map(function(a){ var ok = a.qism && a.bugun >= a.qism; return '<span class="' + (ok ? "ok" : "") + '">' + (ok ? "✅ " : a.bugun ? "◐ " : "") + esc(a.ism) + '</span>'; }).join("") + '</div></div>';
     }).join("") : '<div class="card bosh">Hali guruh yo\'q. «➕ Yangi guruh» ni bosing.</div>';
@@ -779,11 +784,53 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
     var b = e.target.closest("button"); if (!b) return;
     var gt = b.getAttribute("data-gt"); if (gt){ grTahr(+gt); return; }
     var gh = b.getAttribute("data-gh"); if (gh){ HS = { g: +gh, hafta: null }; hsYukla(); return; }
+    var gd = b.getAttribute("data-gd"); if (gd){ DV = { g: +gd, b: {} }; $("dv-sana").value = bugunIso(); dvYukla(); return; }
     var a = b.getAttribute("data-ga"); if (!a) return;
     if (GA_MATN[a] && !confirm(GA_MATN[a])) return;
     b.disabled = true;
     rpc("p_guruh_amal", { p_id: +b.getAttribute("data-g"), p_amal: a }).then(function(){ toast({ pauza: "⏸ Pauza", davom: "▶ Davom etdi", orqaga: "◀ 1 kun orqaga surildi", oldinga: "▶ 1 kun oldinga o'tildi" }[a]); return yuklaGuruh(); }).catch(xato);
   });
+  // ---- ✅ davomat: Keldi / Kech qoldi / Kelmadi ----
+  var DV = null, DV_H = [["keldi", "✅ Keldi"], ["kech", "⏰ Kech qoldi"], ["kelmadi", "❌ Kelmadi"]];
+  function bugunIso(){ var t = new Date(Date.now() + 5 * 36e5); return t.toISOString().slice(0, 10); }   // Toshkent vaqti
+  function dvYukla(){
+    $("dv").hidden = false; $("dv-ich").innerHTML = '<p class="bosh">Yuklanmoqda…</p>'; $("dv").scrollIntoView({ behavior: "smooth", block: "start" });
+    var g = GR.filter(function(x){ return x.id === DV.g; })[0];
+    $("dv-sar").textContent = "✅ Davomat · " + (g ? g.nom : "");
+    rpc("p_davomat", { p_guruh: DV.g, p_sana: $("dv-sana").value }).then(function(d){
+      DV.b = {}; d.oquvchilar.forEach(function(o){ if (o.holat) DV.b[o.id] = o.holat; });
+      DV.o = d.oquvchilar; dvChiz(d.kunlar.indexOf(d.sana) >= 0);
+    }).catch(xato);
+  }
+  function dvChiz(saqlangan){
+    var o = DV.o, n = { keldi: 0, kech: 0, kelmadi: 0 };
+    Object.keys(DV.b).forEach(function(k){ n[DV.b[k]]++; });
+    var h = '<p class="bosh" style="margin:0 0 10px">' + (saqlangan ? "Bu kun belgilangan — o'zgartirib, qayta saqlashingiz mumkin." : "Bu kun hali belgilanmagan.") +
+      ' ✅ ' + n.keldi + ' · ⏰ ' + n.kech + ' · ❌ ' + n.kelmadi + ' · belgisiz ' + (o.length - n.keldi - n.kech - n.kelmadi) + '</p>';
+    h += o.length ? '<button class="btn sm alt" type="button" id="dv-hammasi" style="margin-bottom:10px">Hammasi keldi</button>' +
+      o.map(function(x){ return '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line)"><span style="flex:1;min-width:160px">' + esc(x.ism) + '</span>' +
+        DV_H.map(function(hh){ return '<button class="btn sm' + (DV.b[x.id] === hh[0] ? "" : " alt") + '" type="button" data-dvu="' + x.id + '" data-dvh="' + hh[0] + '">' + hh[1] + '</button>'; }).join("") + '</div>'; }).join("") +
+      '<button class="btn wide" type="button" id="dv-saqla" style="margin-top:12px">💾 Saqlash</button>'
+      : '<p class="bosh">Guruhda o\'quvchi yo\'q.</p>';
+    $("dv-ich").innerHTML = h;
+  }
+  $("dv-ich").addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b || !DV) return;
+    if (b.id === "dv-hammasi"){ DV.o.forEach(function(x){ DV.b[x.id] = "keldi"; }); dvChiz(false); return; }
+    var u = b.getAttribute("data-dvu");
+    if (u){ var h = b.getAttribute("data-dvh"); if (DV.b[u] === h) delete DV.b[u]; else DV.b[u] = h; dvChiz(false); return; }
+    if (b.id === "dv-saqla"){
+      var bel = DV.o.map(function(x){ return { id: x.id, holat: DV.b[x.id] || null }; });
+      b.disabled = true;
+      rpc("p_davomat_saqla", { p_guruh: DV.g, p_sana: $("dv-sana").value, p_belgilar: bel }).then(function(r){
+        if (r.xato === "kelajak"){ toast("Kelajakdagi kunga davomat qo'yib bo'lmaydi"); b.disabled = false; return; }
+        toast("✅ Davomat saqlandi"); dvYukla();
+      }).catch(function(ex){ b.disabled = false; xato(ex); });
+    }
+  });
+  $("dv-sana").addEventListener("change", function(){ if (DV) dvYukla(); });
+  $("dv-yop").addEventListener("click", function(){ $("dv").hidden = true; DV = null; });
+
   // ---- 📊 haftalik hisobot (dushanba–yakshanba) ----
   var HS = null, HS_QISM = [["mufradat", "Lug'at"], ["qavaid", "Grammatika"], ["qiroa", "O'qish"], ["istima", "Tinglash"]];
   function hsFoiz(f){ return f == null ? '<span class="bosh">—</span>' : '<b style="color:' + (f >= 80 ? "#58CC02" : f >= 60 ? "#E0A100" : "#FF4B4B") + '">' + f + '%</b>'; }
@@ -797,12 +844,12 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
       var h = '<div class="gr-bugun"><div><small>Ochilgan kunlar</small><b>' + d.ochiq_kun + '</b></div><div><small>Karvon chiptasi (' + d.chipta_kun + '+ kun)</small><b>' + chipta + ' / ' + o.length + '</b></div>' +
         '<div><small>Umuman qilmaganlar</small><b' + (nol ? ' style="color:#FF4B4B"' : "") + '>' + nol + '</b></div></div>' +
         '<p class="bosh" style="margin:12px 0 4px">Guruh bo\'yicha to\'g\'ri javoblar: ' + HS_QISM.map(function(q){ return q[1] + " " + hsFoiz(d.qismlar[q[0]]); }).join(" · ") + '</p>';
-      h += o.length ? '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px;margin-top:8px"><tr style="text-align:left"><th>O\'quvchi</th><th>Kun</th><th>To\'liq</th><th>Natija</th>' +
+      h += o.length ? '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px;margin-top:8px"><tr style="text-align:left"><th>O\'quvchi</th><th>Darsda</th><th>Kun</th><th>To\'liq</th><th>Natija</th>' +
         HS_QISM.map(function(q){ return '<th>' + q[1] + '</th>'; }).join("") + '<th>XP</th><th>Oxirgi faollik</th></tr>' +
-        o.map(function(x){ return '<tr style="border-top:1px solid var(--line)"><td>' + (x.kun >= d.chipta_kun ? "🎟 " : !x.kun ? "⚠️ " : "") + esc(x.ism) + '</td><td>' + x.kun + ' / 7</td><td>' + x.toliq + '</td><td>' + hsFoiz(x.foiz) + '</td>' +
+        o.map(function(x){ return '<tr style="border-top:1px solid var(--line)"><td>' + (x.kun >= d.chipta_kun ? "🎟 " : !x.kun ? "⚠️ " : "") + esc(x.ism) + '</td><td>' + (d.dars_soni ? (x.davomat.keldi + x.davomat.kech) + ' / ' + d.dars_soni + (x.davomat.kech ? ' <span class="bosh">(⏰' + x.davomat.kech + ')</span>' : "") : '<span class="bosh">—</span>') + '</td><td>' + x.kun + ' / 7</td><td>' + x.toliq + '</td><td>' + hsFoiz(x.foiz) + '</td>' +
           HS_QISM.map(function(q){ return '<td>' + hsFoiz(x.qism[q[0]]) + '</td>'; }).join("") + '<td>' + x.xp + '</td><td>' + (x.oxirgi ? sanaUz(x.oxirgi.slice(0, 10)) : "—") + '</td></tr>'; }).join("") + '</table></div>'
         : '<p class="bosh">Guruhda o\'quvchi yo\'q.</p>';
-      h += '<p class="bosh" style="margin:10px 0 0;font-size:13px">«Kun» — shu hafta nechta kunda uy vazifasi qilgan. «To\'liq» — barcha qismi bajarilgan dars kunlari. Ro\'yxat eng kam qilganlardan boshlanadi. ⚠️ — umuman qilmagan, 🎟 — Karvon chiptasi bor.</p>';
+      h += '<p class="bosh" style="margin:10px 0 0;font-size:13px">«Darsda» — jonli darsga kelgan (kech qolgan ham) / shu hafta belgilangan darslar. «Kun» — shu hafta nechta kunda uy vazifasi qilgan. «To\'liq» — barcha qismi bajarilgan dars kunlari. Ro\'yxat eng kam qilganlardan boshlanadi. ⚠️ — umuman qilmagan, 🎟 — Karvon chiptasi bor.</p>';
       $("hs-ich").innerHTML = h;
     }).catch(xato);
   }
