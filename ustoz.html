@@ -390,7 +390,8 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
         (u.telefon || u.yil || u.jins ? '<span>' + (u.jins ? (u.jins === "a" ? "👧 " : "👦 ") : "") + (u.yil ? u.yil + "-yil · " : "") + (u.telefon ? '📞 <a href="tel:' + esc(u.telefon) + '">' + esc(u.telefon) + '</a>' : "") +
           (u.telegram ? ' · <a href="https://t.me/' + encodeURIComponent(u.telegram) + '" target="_blank" rel="noopener">✈️ @' + esc(u.telegram) + '</a>' : "") + '</span>' : "") + '</div>' +
         '<button class="btn sm alt" data-parol="' + u.id + '">🔑 Yangi parol</button>' +
-        (u.rasm ? '<button class="del" data-rasm="' + u.id + '">Rasmni o\'chirish</button>' : "") + '</div>';
+        (u.rasm ? '<button class="del" data-rasm="' + u.id + '">Rasmni o\'chirish</button>' : "") +
+        '<button class="del" data-och="' + u.id + '">🗑 O\'chirish</button></div>';
     }).join("") : '<p class="bosh">Hech kim topilmadi.</p>';
   }
   $("f-qidir").addEventListener("input", chizFoyd);
@@ -407,6 +408,17 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
         if (r.xato) return toast(r.xato === "qisqa" ? "Parol 4 ta raqam bo'lsin" : "Xatolik");
         alert("✅ Parol yangilandi.\n\nO'quvchiga ayting:\nIsm: " + u.ism + "\nParol: " + yangi);
       }).catch(xato);
+      return;
+    }
+    var och = e.target.getAttribute("data-och");
+    if (och){
+      var uo = F.filter(function(x){ return String(x.id) === och; })[0];
+      if (!confirm("«" + uo.ism + "» BUTUNLAY o'chirilsinmi?\n\nUning XP, uy vazifalari, natijalari, davomati va guruhdagi o'rni ham o'chadi. Buni qaytarib bo'lmaydi.")) return;
+      e.target.disabled = true;
+      rpc("p_oquvchi_ochir", { p_id: +och }).then(function(r){
+        if (r.xato) { e.target.disabled = false; return toast("Topilmadi — ro'yxatni yangilang"); }
+        toast("🗑 «" + r.ism + "» o'chirildi"); return yuklaFoyd();
+      }).catch(function(ex){ e.target.disabled = false; xato(ex); });
       return;
     }
     if (r0){ if (confirm("Bu foydalanuvchining rasmi o'chirilsinmi? (nomaqbul rasm bo'lsa)")) rpc("p_rasm_ochir_admin", { p_id: +r0 }).then(function(){ toast("Rasm o'chirildi"); return yuklaFoyd(); }).catch(xato); return; }
