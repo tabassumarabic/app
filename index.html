@@ -450,6 +450,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       <div class="seg"><button id="t-royxat" class="on" type="button">Ro'yxatdan o'tish</button><button id="t-kirish" type="button">Kirish</button></div>
 
       <form id="f-royxat" novalidate onsubmit="return false">
+        <p id="r-taklif" hidden style="margin:0 0 8px;padding:10px 12px;border-radius:14px;background:#E9A93B22;font-weight:800;text-align:center">🎁 Sizni do'stingiz taklif qildi!</p>
         <label for="r-ism">Ism familiyangiz</label><input id="r-ism" maxlength="40" autocomplete="name" placeholder="Masalan: Aziza Karimova">
         <label for="r-tel">Telefon raqamingiz</label><input id="r-tel" type="tel" inputmode="tel" maxlength="17" autocomplete="tel" placeholder="+998 90 123 45 67">
         <div style="display:flex;gap:10px">
@@ -551,6 +552,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       </div>
     </div>
     <div class="card">
+      <button class="setrow" id="p-taklif" type="button" style="color:var(--accent)">🎁 Do'stingni taklif qil<span id="p-taklif-h">›</span></button>
       <button class="setrow" id="o-kartalar-btn" type="button">🃏 Kartalarim<span id="p-kartalar">›</span></button>
       <button class="setrow" id="p-daraja" type="button">🎯 Darajam<span id="p-daraja-h">›</span></button>
       <button class="setrow" id="p-eslatma" type="button">🔔 Eslatmalar<span id="p-eslatma-h">›</span></button>
@@ -591,6 +593,11 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   <div class="dt-qadam" id="dt-qadam"></div>
   <div class="dots" id="dt-dots"></div>
   <div id="dt"></div>
+</div></div>
+
+<div class="olay" id="o-taklif" hidden><div class="in">
+  <div class="top-h"><b style="font-size:19px;font-weight:900">🎁 Do'stingni taklif qil</b><button class="x" type="button" data-yopol>✕</button></div>
+  <div id="taklif"><p class="soft">Yuklanmoqda…</p></div>
 </div></div>
 
 <div class="olay" id="o-ornat" hidden><div class="in">
@@ -694,6 +701,8 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   function get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
   function set(k, v){ try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch(e){} }
   var $ = function(id){ return document.getElementById(id); };
+  // 🎁 taklif havolasi: ?t=KOD — ro'yxatdan o'tguncha eslab qolinadi
+  (function(){ var m = location.search.match(/[?&]t=([A-Za-z0-9]{6})\b/); if (m) set("tb_taklif", m[1].toUpperCase()); if (get("tb_taklif") && $("r-taklif")) $("r-taklif").hidden = false; })();
   // 🖼 emoji → 3D rasm (rasm/<kod>.png); fayl bo'lmasa oddiy emoji qoladi
   function emKod(e){ return Array.from(String(e || "")).filter(function(c){ return c !== "\ufe0f"; }).map(function(c){ return c.codePointAt(0).toString(16); }).join("-"); }
   function rasm(e, cls){ if (!e) return ""; return '<img class="rs' + (cls ? " " + cls : "") + '" src="rasm/' + emKod(e) + '.png" alt="' + esc(e) + '" draggable="false" onerror="this.replaceWith(this.alt)">'; }
@@ -776,8 +785,8 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     if (!jins){ e.textContent = XATO.jins; return; }
     if (!/^\d{4}$/.test($("r-parol").value)){ e.textContent = XATO.parol; $("r-parol").focus(); return; }
     e.textContent = ""; b.disabled = true;
-    rpc("p_royxat2", { p_ism: ism, p_parol: $("r-parol").value, p_tel: tel, p_yil: yil, p_jins: jins, p_telegram: $("r-tg").value.trim() || null })
-      .then(function(d){ tayyor(d, e, b); }, tarmoq(e, b));
+    rpc("p_royxat2", { p_ism: ism, p_parol: $("r-parol").value, p_tel: tel, p_yil: yil, p_jins: jins, p_telegram: $("r-tg").value.trim() || null, p_taklif: get("tb_taklif") || null })
+      .then(function(d){ if (d && d.token) set("tb_taklif", null); tayyor(d, e, b); }, tarmoq(e, b));
   });
   $("f-kirish").addEventListener("submit", function(){
     var e = $("k-err"), b = this.querySelector("button[type=submit]");
@@ -1282,8 +1291,8 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       var tav = !d.daraja || d.daraja === "yangi" ? "fonetika" : d.daraja === "A0" || !bor.A1 ? "A0" : "A1";
       // 2026-11-29 (ustoz): guruhga qo'shilmagan o'quvchi kurs tanlamaydi — ustoz guruhga qo'shadi, vazifalar kitob bo'yicha o'zi ochiladi
       if (YOL_TANLASH_YOPIQ){
-        h += '<div class="card" style="text-align:center"><div style="font-size:48px">📅</div><b style="font-weight:900;font-size:17px">Darslar 1-dekabr, seshanbadan boshlanadi</b>' +
-          '<p class="soft" style="margin:8px 0 0">Ustoz sizni guruhga qo\'shadi. Shundan keyin har kuni soat 00:00 da shu yerda yangi uy vazifasi ochiladi.</p>' +
+        h += '<div class="card" style="text-align:center"><div style="font-size:48px">📅</div><b style="font-weight:900;font-size:17px">Darslar tez orada boshlanadi</b>' +
+          '<p class="soft" style="margin:8px 0 0">Guruh to\'lishi bilan boshlanish sanasini e\'lon qilamiz. Ustoz sizni guruhga qo\'shadi. Shundan keyin har kuni soat 00:00 da shu yerda yangi uy vazifasi ochiladi.</p>' +
           '<p class="soft" style="margin:8px 0 0">Hozircha 📚 Kutubxona, 🎮 O\'yinlar va ⚔️ Duel bilan mashq qilib turing!</p>' +
           (d.daraja ? "" : '<p class="soft" style="margin:12px 0 0"><a href="#" id="kd-daraja" style="color:var(--accent);font-weight:900">🎯 Darajangizni bilib oling</a> — ustozga guruh tanlashda yordam beradi.</p>') + '</div>';
         $("kd").innerHTML = h + KD_QUTI; return;
@@ -2174,6 +2183,29 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   document.addEventListener("click", function(e){
     var k = e.target.closest(".krt[data-audio]"); if (k){ ovoz.src = k.getAttribute("data-audio"); ovoz.play().catch(function(){}); }
     var y = e.target.closest("[data-yopol]"); if (y) y.closest(".olay").hidden = true;
+  });
+  // ---- 🎁 do'stingni taklif qil ----
+  function som(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm"; }
+  $("p-taklif").addEventListener("click", function(){
+    $("o-taklif").hidden = false; $("taklif").innerHTML = '<p class="soft">Yuklanmoqda…</p>';
+    rpc("p_taklif", { p_token: token }).then(function(r){
+      var link = location.origin + location.pathname + "?t=" + r.kod, tolagan = r.dostlar.filter(function(d){ return d.tolagan; }).length;
+      var matn = "Men Tabassum markazida arab tilini o'rganyapman 🌙 Sen ham qo'shil — birinchi oy tekin!";
+      var h = '<div class="card" style="text-align:center"><div style="font-size:44px">🎁</div>' +
+        '<b style="font-size:17px;font-weight:900">Har bir do\'stingiz uchun 50 000 so\'m chegirma</b>' +
+        '<p class="soft" style="margin:8px 0 0">Havolangizni do\'stingizga yuboring. U shu havola orqali ro\'yxatdan o\'tib, birinchi <b>pullik</b> oyni to\'lagach, sizning oylik to\'lovingizdan 50 000 so\'m chegiriladi.</p></div>' +
+        '<div class="card"><b style="font-weight:900">🔗 Sizning havolangiz</b><div style="word-break:break-all;font-weight:900;margin:8px 0">' + esc(link) + '</div>' +
+        '<div class="row2"><button class="btn alt" type="button" id="tk-nusxa">📋 Nusxa</button><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://t.me/share/url?url=' +
+        encodeURIComponent(link) + '&text=' + encodeURIComponent(matn) + '">✈️ Telegram</a></div></div>' +
+        '<div class="stats" style="margin:0 0 12px"><div class="stat"><b>' + r.dostlar.length + '</b><span>taklif qilingan</span></div><div class="stat"><b>' + tolagan + '</b><span>to\'lagan</span></div>' +
+        '<div class="stat" style="grid-column:span 2"><b style="color:var(--accent)">' + som(r.qoldiq) + '</b><span>chegirmangiz</span></div></div>';
+      h += '<div class="card"><b style="font-weight:900">👥 Do\'stlaringiz</b>' + (r.dostlar.length ? r.dostlar.map(function(d){
+        return '<div class="setrow" style="cursor:default">' + esc(d.ism) + '<span style="font-weight:800;' + (d.tolagan ? "color:#58CC02" : "") + '">' + (d.tolagan ? "✅ +50 000" : "⏳ hali to'lamagan") + '</span></div>'; }).join("")
+        : '<p class="soft" style="margin:8px 0 0">Hali hech kim yo\'q. Birinchi do\'stingizni taklif qiling!</p>') + '</div>' +
+        '<p class="soft" style="font-size:13px;line-height:1.5">Bir oyda ko\'pi bilan 500 000 so\'m (to\'liq oylik) chegiriladi — ya\'ni 10 ta do\'st = 1 oy tekin. Ortib qolgani keyingi oyga o\'tadi.</p>';
+      $("taklif").innerHTML = h;
+      $("tk-nusxa").addEventListener("click", function(){ navigator.clipboard && navigator.clipboard.writeText(link); toast("Nusxa olindi"); });
+    }).catch(function(){ $("taklif").innerHTML = '<p class="soft">Internet bilan bog\'lanib bo\'lmadi.</p>'; });
   });
   $("o-kartalar-btn").addEventListener("click", function(){
     rpc("p_kartalar", { p_token: token }).then(function(r){

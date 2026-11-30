@@ -193,6 +193,7 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
     </div>
     <nav class="tablar" id="tablar">
       <a href="#foydalanuvchilar" data-b="foydalanuvchilar">👥 O'quvchilar</a>
+      <a href="#takliflar" data-b="takliflar">🎁 Takliflar</a>
       <a href="#karvon" data-b="karvon">🐪 Karvon</a>
       <a href="#ovozlar" data-b="ovozlar">🎙 Ovozlar</a>
       <a href="#arizalar" data-b="arizalar">📨 Arizalar</a>
@@ -215,6 +216,13 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
         <div class="head"><h3>Ro'yxat</h3><div class="sp"><input class="qidir" id="f-qidir" placeholder="🔎 Ism"><button class="btn sm alt" id="f-yangila">↻</button></div></div>
         <div id="foydalanuvchilar"><p class="bosh">Yuklanmoqda…</p></div>
       </div>
+    </section>
+    <!-- TAKLIFLAR -->
+    <section data-s="takliflar" hidden>
+      <div class="top"><div><h1>🎁 Takliflar</h1><p>Kim kimni olib keldi. Do'st birinchi pullik oyni to'lasa — «✅ To'ladi» bosing: taklif qilganga +50 000 so'm chegirma yoziladi.
+        Oylik to'lovni olayotganda «💸 Chegirmani ishlatish» bosing (oyiga 1 marta, ko'pi bilan 500 000 so'm; qolgani keyingi oyga o'tadi).</p></div></div>
+      <div class="card"><div class="head"><h3>Taklif qilganlar</h3><div class="sp"><button class="btn sm alt" id="tk-yangila">↻</button></div></div>
+        <div id="takliflar"><p class="bosh">Yuklanmoqda…</p></div></div>
     </section>
     <!-- KARVON -->
     <section data-s="karvon" hidden>
@@ -335,7 +343,7 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
 (function(){
   "use strict";
   var SUPA = "https://qubrgtzfjmpyojaltfnf.supabase.co", KEY = "sb_publishable_32_AlXAqmxrZ0pr9UjFZJQ_XiNjsCy_", KALIT = "tb_platforma_panel";
-  var BOLIMLAR = { direktor: ["foydalanuvchilar", "guruhlar", "karvon", "ovozlar", "arizalar", "dars", "imtihon"], administrator: ["foydalanuvchilar", "guruhlar", "karvon", "arizalar", "dars", "imtihon"], ustoz: ["guruhlar", "karvon", "ovozlar", "dars", "imtihon"] };
+  var BOLIMLAR = { direktor: ["foydalanuvchilar", "takliflar", "guruhlar", "karvon", "ovozlar", "arizalar", "dars", "imtihon"], administrator: ["foydalanuvchilar", "takliflar", "guruhlar", "karvon", "arizalar", "dars", "imtihon"], ustoz: ["guruhlar", "karvon", "ovozlar", "dars", "imtihon"] };
   var token = null, men = null, ruxsat = [];
   try { token = localStorage.getItem(KALIT); } catch(e){}
   function $(id){ return document.getElementById(id); }
@@ -425,6 +433,41 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
     var qator = e.target.closest("[data-oq]"); if (qator) oqOch(+qator.getAttribute("data-oq"));
   });
 
+
+  // ---------- 🎁 takliflar ----------
+  function som(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm"; }
+  function yuklaTaklif(){
+    if (ruxsat.indexOf("takliflar") < 0) return Promise.resolve();
+    return rpc("p_takliflar").then(function(d){
+      $("takliflar").innerHTML = d.length ? d.map(function(t){
+        return '<div class="row"><div class="g"><b>' + esc(t.ism) + '</b><span>Chegirma qoldig\'i:<b>' + som(t.qoldiq) + '</b>' + (t.shu_oy ? ' · shu oy ishlatilgan ✓' : '') + '</span></div>' +
+          (t.qoldiq > 0 && !t.shu_oy ? '<button class="btn sm" data-ishlat="' + t.id + '" data-q="' + t.qoldiq + '" data-ism="' + esc(t.ism) + '">💸 Chegirmani ishlatish</button>' : '') + '</div>' +
+          (t.dostlar || []).map(function(x){
+            return '<div class="row" style="padding-left:28px;border-top:1px dashed var(--line)"><div class="g"><b>↳ ' + esc(x.ism) + '</b><span>ro\'yxat: ' + esc(x.sana) + (x.telefon ? ' · 📞 ' + esc(x.telefon) : '') + '</span></div>' +
+              (x.tolagan ? '<span class="chip toxt">✅ To\'ladi · ' + esc(x.tolagan) + '</span><button class="del" data-bekor="' + x.id + '" data-ism="' + esc(x.ism) + '">bekor</button>'
+                         : '<button class="btn sm alt" data-toladi="' + x.id + '" data-ism="' + esc(x.ism) + '">✅ To\'ladi</button>') + '</div>';
+          }).join("");
+      }).join("") : '<p class="bosh">Hali hech kim do\'st taklif qilmagan. O\'quvchilar ilovada «Profil → 🎁 Do\'stingni taklif qil» dan havola oladi.</p>';
+    });
+  }
+  $("tk-yangila").addEventListener("click", function(){ yuklaTaklif().catch(xato); });
+  $("takliflar").addEventListener("click", function(e){
+    var b = e.target, ism = b.getAttribute("data-ism"), id;
+    if ((id = b.getAttribute("data-toladi"))){
+      if (!confirm("«" + ism + "» birinchi pullik oyni to'ladimi?\n\nTaklif qilgan o'quvchiga +50 000 so'm chegirma yoziladi.")) return;
+      rpc("p_dost_tolov", { p_id: +id, p_ha: true }).then(function(){ toast("✅ Belgilandi, +50 000 so'm"); return yuklaTaklif(); }).catch(xato);
+    } else if ((id = b.getAttribute("data-bekor"))){
+      if (!confirm("«" + ism + "» to'lovi bekor qilinsinmi? (xato bosilgan bo'lsa)\n\n50 000 so'm chegirma ham olib tashlanadi.")) return;
+      rpc("p_dost_tolov", { p_id: +id, p_ha: false }).then(function(){ toast("Bekor qilindi"); return yuklaTaklif(); }).catch(xato);
+    } else if ((id = b.getAttribute("data-ishlat"))){
+      var q = +b.getAttribute("data-q"), s = Math.min(q, 500000);
+      if (!confirm("«" + ism + "» shu oy to'lovida " + som(s) + " chegirma ishlatilsinmi?\n\nO'quvchi to'laydi: " + som(500000 - s) + "\nKeyingi oyga qoladi: " + som(q - s))) return;
+      rpc("p_chegirma_ishlat", { p_id: +id }).then(function(r){
+        if (r.xato) return toast(r.xato === "shu_oy" ? "Shu oy allaqachon ishlatilgan" : "Chegirma yo'q");
+        toast("💸 " + som(r.ishlatildi) + " ishlatildi"); return yuklaTaklif();
+      }).catch(xato);
+    }
+  });
 
   // ---------- 👁 sinov o'quvchi: ilova shu brauzerda sinov hisobi bilan ochiladi ----------
   $("sinov-ochish").addEventListener("click", function(){
@@ -1089,7 +1132,7 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
       document.querySelectorAll("#tablar a").forEach(function(a){ a.hidden = ruxsat.indexOf(a.getAttribute("data-b")) < 0; });
       bolim();
       doChiz();
-      return Promise.all([yuklaFoyd(), yuklaKarvon(), yuklaOvoz(), yuklaArizalar(), yuklaGuruh()]);
+      return Promise.all([yuklaFoyd(), yuklaTaklif(), yuklaKarvon(), yuklaOvoz(), yuklaArizalar(), yuklaGuruh()]);
     }).catch(xato);
   }
   boshla();
