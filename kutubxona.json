@@ -1,368 +1,413 @@
 {
  "qoidalar": [
   {
-   "id": "harakatlar",
-   "bolim": "Fonetika",
-   "nom": "Harakatlar: fatha, kasra, domma",
-   "ar": "الْحَرَكَاتُ",
-   "qisqa": "Harakat — harf ustiga yoki ostiga qo'yiladigan kichik belgi; u harfga qisqa unli (a, i, u) beradi.",
+   "id": "a0-belgilar",
+   "bolim": "A0 · 9-dars",
+   "nom": "Sukun, shadda, tanvin va madd",
+   "ar": "السُّكُونُ · الشَّدَّةُ · التَّنْوِينُ · الْمَدُّ",
+   "qisqa": "Fatha, kasra va dammadan tashqari yana to'rtta muhim belgi bor: sukun, shadda, tanvin va madd (cho'ziq unli).",
    "matn": [
-    "Arab yozuvida qisqa unlilar harf sifatida yozilmaydi. Ularning o'rniga harf ustiga yoki ostiga kichik belgi qo'yiladi — bu belgilar «harakat» deyiladi.",
-    "Fatha — harf ustidagi kichik qiya chiziq, «a» o'qiladi. Kasra — harf ostidagi qiya chiziq, «i» o'qiladi. Domma — harf ustidagi kichik vov, «u» o'qiladi.",
-    "Fathani aytganda og'iz ochiladi, kasrada lablar yon tomonga yoyiladi, dommada lablar yumaloqlanib oldinga cho'ziladi."
+    "Sukun (ـْ) — harf ustidagi kichik doiracha. Sukunli harf unlisiz o'qiladi va oldingi harfga qo'shilib ketadi: مِ + نْ = مِنْ (min).",
+    "Shadda (ـّ) — harf ikki marta o'qiladi: birinchisi sukunli, ikkinchisi harakatli: مَدْ + دَ = مَدَّ (madda).",
+    "Tanvin (ـٌ ـٍ ـً) — so'z oxiridagi ikkita harakat; oxiriga «n» qo'shib o'qiladi: qalamun, qalamin, qalaman. Fathali tanvindan keyin odatda alif yoziladi, lekin u o'qilmaydi: شُكْرًا (shukran).",
+    "Madd — unlini cho'zib o'qish: fathadan keyin alif (baa), dammadan keyin vov (buu), kasradan keyin yo (bii)."
    ],
    "jadval": {
     "ustunlar": [
      "Belgi",
      "Nomi",
-     "Tovush",
+     "O'qilishi",
      "Misol"
     ],
     "qatorlar": [
      [
-      "ـَ",
-      "fatha",
-      "a",
-      "بَ — ba"
+      "ـْ",
+      "sukun",
+      "unlisiz",
+      "مِنْ — min"
      ],
      [
-      "ـِ",
-      "kasra",
-      "i",
-      "بِ — bi"
+      "ـّ",
+      "shadda",
+      "harf ikki marta",
+      "أُمٌّ — ummun"
      ],
      [
-      "ـُ",
-      "domma",
-      "u",
-      "بُ — bu"
+      "ـٌ ـٍ ـً",
+      "tanvin",
+      "-un, -in, -an",
+      "قَلَمٌ — qalamun"
+     ],
+     [
+      "ـَا ـُو ـِي",
+      "madd",
+      "aa, uu, ii",
+      "بَابٌ — baabun"
      ]
     ]
    },
    "misollar": [
     {
-     "ar": "أَ — إِ — أُ",
-     "uz": "a — i — u"
+     "ar": "كَمْ",
+     "uz": "nechta? (kam)"
     },
     {
-     "ar": "مَنْ",
-     "uz": "kim? (man)"
+     "ar": "قِطٌّ",
+     "uz": "mushuk (qittun)"
     },
     {
-     "ar": "مِنْ",
-     "uz": "-dan (min)"
+     "ar": "وَلَدٌ",
+     "uz": "bola (waladun)"
     },
     {
-     "ar": "أَنَا",
-     "uz": "men (ana)"
+     "ar": "سُوقٌ",
+     "uz": "bozor (suuqun)"
+    },
+    {
+     "ar": "فِيلٌ",
+     "uz": "fil (fiilun)"
+    },
+    {
+     "ar": "كَبِيرٌ",
+     "uz": "katta (kabiirun)"
     }
    ],
-   "eslatma": "Bitta harakat ma'noni o'zgartiradi: مَنْ (man) — «kim?», مِنْ (min) — «-dan». Harakatga diqqat bilan qarang."
+   "eslatma": "Fathadan keyin sukunli وْ yoki يْ kelsa, cho'zilmaydi — qo'shilib o'qiladi: بَيْتٌ — baytun, يَوْمٌ — yawmun."
   },
   {
-   "id": "sukun",
-   "bolim": "Fonetika",
-   "nom": "Sukun — unlisiz harf",
-   "ar": "السُّكُونُ",
-   "qisqa": "Sukun (ـْ) qo'yilgan harf unlisiz o'qiladi va oldingi bo'g'inga qo'shilib ketadi.",
+   "id": "a0-al-qamariy-shamsiy",
+   "bolim": "A0 · 15-dars",
+   "nom": "«Al» — oy va quyosh harflari",
+   "ar": "الْحُرُوفُ الْقَمَرِيَّةُ وَالشَّمْسِيَّةُ",
+   "qisqa": "«ال» — so'z boshidagi aniqlik qo'shimchasi. Oy harflari oldidan «l» o'qiladi, quyosh harflari oldidan o'qilmaydi.",
    "matn": [
-    "Sukun — harf ustidagi kichik halqa (ـْ). U «bu harfda unli yo'q» degan belgi.",
-    "Sukunli harf yolg'iz o'qilmaydi, oldingi harakatli harfga qo'shilib bitta yopiq bo'g'in hosil qiladi: مَنْ = ma + n → «man».",
-    "Fathadan keyin sukunli و yoki ي kelsa, yumshoq «aw» / «ay» bo'lib o'qiladi: يَوْمٌ — «yawm», بَيْتٌ — «bayt»."
-   ],
-   "misollar": [
-    {
-     "ar": "مَنْ",
-     "uz": "kim? (man)"
-    },
-    {
-     "ar": "أَنْتَ",
-     "uz": "sen (anta)"
-    },
-    {
-     "ar": "بَحْرٌ",
-     "uz": "dengiz (bahrun)"
-    },
-    {
-     "ar": "مَطْبَخٌ",
-     "uz": "oshxona (matbaxun)"
-    },
-    {
-     "ar": "بَيْتٌ",
-     "uz": "uy (baytun)"
-    }
-   ],
-   "eslatma": "Sukunli harfga o'zingizdan «a» yoki «i» qo'shib yubormang: أَنْتَ — «anta», «anata» emas."
-  },
-  {
-   "id": "mad",
-   "bolim": "A0 · 1-dars",
-   "nom": "Uzun unlilar (mad harflari)",
-   "ar": "حُرُوفُ الْمَدِّ",
-   "qisqa": "ا، و، ي harflari oldingi mos harakatdan keyin kelsa, unlini ikki barobar cho'zadi: ā, ū, ī.",
-   "matn": [
-    "Arab tilida qisqa va uzun unlilar farq qiladi. Uzun unli uchun harakatdan keyin maxsus harf yoziladi — bu harflar «mad harflari» deyiladi.",
-    "Fathadan keyin alif (ـَا) — uzun «ā», dommadan keyin vov (ـُو) — uzun «ū», kasradan keyin ya (ـِي) — uzun «ī».",
-    "Uzun unlini qisqasidan ikki barobar uzoqroq ayting: بَ (ba) — بَا (bā)."
+    "Oy harflari (14 ta) oldidan «al» to'liq o'qiladi: الْقَمَرُ — al-qamaru, الْكِتَابُ — al-kitaabu.",
+    "Quyosh harflari (14 ta) oldidan «l» o'qilmaydi, keyingi harf shadda bilan qo'shaloq o'qiladi: الشَّمْسُ — ash-shamsu, النُّورُ — an-nuuru.",
+    "«Al» ning alifi so'z o'rtasida o'qilmaydi: فِي الْبَيْتِ — fil-bayti, مَا اسْمُكَ؟ — masmuka?"
    ],
    "jadval": {
     "ustunlar": [
-     "Qisqa",
-     "Uzun",
+     "Turi",
+     "Harflar",
      "Misol"
     ],
     "qatorlar": [
      [
-      "بَ — ba",
-      "بَا — bā",
-      "بَابٌ — eshik"
+      "oy harflari 🌙",
+      "ا ب ج ح خ ع غ ف ق ك م و ه ي",
+      "الْقَمَرُ — al-qamaru"
      ],
      [
-      "بُ — bu",
-      "بُو — bū",
-      "حَاسُوبٌ — kompyuter"
-     ],
-     [
-      "بِ — bi",
-      "بِي — bī",
-      "حَلِيبٌ — sut"
+      "quyosh harflari ☀️",
+      "ت ث د ذ ر ز س ش ص ض ط ظ ل ن",
+      "الشَّمْسُ — ash-shamsu"
      ]
     ]
    },
    "misollar": [
     {
-     "ar": "كِتَابٌ",
-     "uz": "kitob (kitābun)"
+     "ar": "صَبَاحُ الْخَيْرِ",
+     "uz": "xayrli tong (sabaahu l-xayri)"
     },
     {
-     "ar": "نُورٌ",
-     "uz": "nur, yorug'lik (nūrun)"
+     "ar": "مَسَاءُ الْخَيْرِ",
+     "uz": "xayrli kech (masaa'u l-xayri)"
     },
     {
-     "ar": "حَلِيبٌ",
-     "uz": "sut (halībun)"
+     "ar": "صَبَاحُ النُّورِ",
+     "uz": "xayrli tong — javob (sabaahu n-nuuri)"
     },
     {
-     "ar": "سَاعَةٌ",
-     "uz": "soat (sā'atun)"
+     "ar": "مَعَ السَّلَامَةِ",
+     "uz": "xayr (ma'a s-salaamati)"
+    },
+    {
+     "ar": "الْبَابُ",
+     "uz": "eshik (al-baabu)"
+    },
+    {
+     "ar": "الطَّالِبُ",
+     "uz": "talaba (at-taalibu)"
     }
    ],
-   "eslatma": "Mad harfining o'zida harakat bo'lmaydi. Agar ya yoki vov oldida fatha bo'lsa, u uzun unli emas: بَيْتٌ — «bayt», «bīt» emas."
+   "eslatma": "Quyosh harfidan oldin «ل» yoziladi, lekin o'qilmaydi va ustiga sukun qo'yilmaydi: الشَّمْسُ. Lom va alif birga «لا» shaklida yoziladi."
   },
   {
-   "id": "tanvin",
-   "bolim": "A0 · 1-dars",
-   "nom": "Tanvin — so'z oxiridagi «n»",
-   "ar": "التَّنْوِينُ",
-   "qisqa": "Tanvin — so'z oxirida qo'sh harakat; u unlidan keyin «n» tovushini qo'shadi: -un, -an, -in.",
+   "id": "a0-olmoshlar",
+   "bolim": "A0 · 20-dars",
+   "nom": "Olmoshlar: أَنَا، أَنْتَ، أَنْتِ، هُوَ، هِيَ",
+   "ar": "أَنَا · أَنْتَ · أَنْتِ · هُوَ · هِيَ",
+   "qisqa": "Arab tilida «sen» va «u» ikkitadan: o'g'il bolaga (erkakka) va qiz bolaga (ayolga) alohida aytiladi.",
    "matn": [
-    "Ba'zan so'z oxiridagi harakat ikki marta yoziladi. Bu «tanvin» deyiladi va harakatdan keyin «n» eshitiladi, lekin «ن» harfi yozilmaydi.",
-    "Tanvin odatda noaniq so'zlarda keladi: كِتَابٌ — «(bir) kitob».",
-    "Tanvin fatha ko'pincha qo'shimcha alif bilan yoziladi: شُكْرًا. Lekin ة dan keyin alif yozilmaydi: سَاعَةً."
+    "أَنَا (ana) — men.",
+    "أَنْتَ (anta) — o'g'il bolaga «sen», أَنْتِ (anti) — qiz bolaga «sen». Farqi faqat oxirgi harakatda: -ta / -ti.",
+    "هُوَ (huwa) — «u» (erkak kishi haqida), هِيَ (hiya) — «u» (ayol kishi haqida). O'zbek tilida «u» bitta, arab tilida ikkita.",
+    "Arab tilida «-man», «-san» kabi qo'shimcha yo'q: أَنَا طَالِبٌ — Men talabaman."
    ],
    "jadval": {
     "ustunlar": [
-     "Belgi",
-     "Nomi",
-     "Tovush",
+     "Olmosh",
+     "O'qilishi",
+     "Ma'nosi",
      "Misol"
     ],
     "qatorlar": [
      [
-      "ـٌ",
-      "tanvin domma",
-      "-un",
-      "كِتَابٌ — kitābun"
+      "أَنَا",
+      "ana",
+      "men",
+      "أَنَا طَالِبٌ."
      ],
      [
-      "ـً",
-      "tanvin fatha",
-      "-an",
-      "شُكْرًا — shukran"
+      "أَنْتَ",
+      "anta",
+      "sen (o'g'il bolaga)",
+      "أَنْتَ طَالِبٌ."
      ],
      [
-      "ـٍ",
-      "tanvin kasra",
-      "-in",
-      "بِخَيْرٍ — bixayrin"
+      "أَنْتِ",
+      "anti",
+      "sen (qiz bolaga)",
+      "أَنْتِ طَالِبَةٌ."
+     ],
+     [
+      "هُوَ",
+      "huwa",
+      "u (erkak)",
+      "هُوَ مِنْ سَمَرْقَنْدَ."
+     ],
+     [
+      "هِيَ",
+      "hiya",
+      "u (ayol)",
+      "هِيَ مِنْ بُخَارَى."
      ]
     ]
    },
    "misollar": [
     {
-     "ar": "قَلَمٌ",
-     "uz": "qalam (qalamun)"
+     "ar": "كَيْفَ حَالُكَ؟ — بِخَيْرٍ، شُكْرًا. وَأَنْتَ؟",
+     "uz": "Ahvoling qanday? — Yaxshi, rahmat. O'zing-chi? (o'g'il bolaga)"
     },
     {
-     "ar": "شُكْرًا",
-     "uz": "rahmat (shukran)"
+     "ar": "مِنْ أَيْنَ أَنْتِ؟ — أَنَا مِنْ طَشْقَنْدَ.",
+     "uz": "Qayerdansan? (qiz bolaga) — Men Toshkentdanman."
     },
     {
-     "ar": "أَهْلًا وَسَهْلًا",
-     "uz": "xush kelibsiz (ahlan va sahlan)"
+     "ar": "هَلْ أَنْتَ طَالِبٌ؟ — نَعَمْ، أَنَا طَالِبٌ.",
+     "uz": "Sen talabamisan? — Ha, men talabaman."
     },
     {
-     "ar": "أَنَا بِخَيْرٍ",
-     "uz": "men yaxshiman (ana bixayrin)"
+     "ar": "هُوَ طَبِيبٌ.",
+     "uz": "U — shifokor."
     }
    ],
-   "eslatma": "Tanvin va «الْ» bir so'zda birga kelmaydi: كِتَابٌ — «kitob», الْكِتَابُ — «(o'sha) kitob». Gap oxirida to'xtaganda tanvin odatda o'qilmaydi, ـًا esa «-ā» bo'lib qoladi."
+   "eslatma": "Savol gap ko'pincha «هَلْ» bilan boshlanadi: هَلْ أَنْتِ طَالِبَةٌ؟ Javob: نَعَمْ (ha) yoki لَا (yo'q)."
   },
   {
-   "id": "shadda",
-   "bolim": "A0 · 1-dars",
-   "nom": "Shadda — qo'sh harf",
-   "ar": "الشَّدَّةُ",
-   "qisqa": "Shadda (ـّ) qo'yilgan harf ikki marta — avval sukun bilan, keyin harakat bilan o'qiladi.",
+   "id": "a0-muzakkar-muannas",
+   "bolim": "A0 · 21-dars",
+   "nom": "Muzakkar va muannas (ة)",
+   "ar": "الْمُذَكَّرُ وَالْمُؤَنَّثُ",
+   "qisqa": "Arab tilida har bir ot erkak jinsida (muzakkar) yoki ayol jinsida (muannas) bo'ladi. Ko'pincha muzakkar so'zga «ة» qo'shilsa, muannas hosil bo'ladi.",
    "matn": [
-    "Shadda — harf ustidagi kichik «w» ga o'xshash belgi. U harfni qo'shaloq qiladi: harf bir marta yoziladi, lekin ikki marta o'qiladi.",
-    "Masalan, مُعَلِّمٌ: لّ = لْ + لِ, ya'ni «mu'al-limun». Birinchi «l» sukunli, ikkinchisi kasrali.",
-    "Shadda bilan birga harakat ham yoziladi: fatha va domma shadda ustida, kasra esa shadda ostida (yoki harf ostida) turadi."
-   ],
-   "misollar": [
-    {
-     "ar": "مُعَلِّمٌ",
-     "uz": "o'qituvchi (mu'allimun)"
-    },
-    {
-     "ar": "ثَلَّاجَةٌ",
-     "uz": "muzlatkich (sallājatun)"
-    },
-    {
-     "ar": "تُفَّاحَةٌ",
-     "uz": "olma (tuffāhatun)"
-    },
-    {
-     "ar": "طَبَّاخٌ",
-     "uz": "oshpaz (tabbāxun)"
-    },
-    {
-     "ar": "سَيَّارَةٌ",
-     "uz": "mashina (sayyāratun)"
-    }
-   ],
-   "eslatma": "Shaddani tashlab ketsangiz, so'z boshqa so'zga aylanishi yoki ma'nosiz bo'lib qolishi mumkin. Qo'sh harfni o'zbekchadagi «katta», «olla» so'zlaridagidek aniq ayting."
-  },
-  {
-   "id": "hadha-hadhihi",
-   "bolim": "A0 · 2-dars",
-   "nom": "هٰذَا va هٰذِهِ — «bu» (erkak va ayol jinsi)",
-   "ar": "اِسْمُ الْإِشَارَةِ",
-   "qisqa": "Muzakkar (erkak jinsidagi) so'zga هٰذَا, muannas (ayol jinsidagi) so'zga هٰذِهِ ishlatiladi.",
-   "matn": [
-    "O'zbek tilida «bu» bitta. Arab tilida esa ikkita: هٰذَا va هٰذِهِ. Qaysi biri kerakligi keyingi so'zning jinsiga bog'liq.",
-    "Arab tilida har bir ot (hatto narsa ham) muzakkar yoki muannas bo'ladi. Muannas so'zlar ko'pincha ة bilan tugaydi.",
-    "Odamlar haqida ham shunday: yigit — هٰذَا عَلِيٌّ, qiz — هٰذِهِ سَارَةُ."
+    "Muzakkar so'z: طَالِبٌ (taalibun) — talaba (o'g'il bola). Unga «ة» (ta marbuta) qo'shamiz: طَالِبَةٌ (taalibatun) — talaba (qiz bola).",
+    "«ة» dan oldingi harf doim fatha bilan o'qiladi: مُعَلِّمَةٌ، صَدِيقَةٌ.",
+    "Narsalar ham jinsga ega: قَلَمٌ، كِتَابٌ — muzakkar; مَدْرَسَةٌ، سَيَّارَةٌ، حَقِيبَةٌ — muannas (oxirida ة bor).",
+    "Ta marbuta davom etib o'qilsa «t», so'z oxirida to'xtalsa «h» o'qiladi: مَدْرَسَةٌ — madrasatun / madrasah."
    ],
    "jadval": {
     "ustunlar": [
-     "Muzakkar — هٰذَا",
-     "Muannas — هٰذِهِ"
+     "Muzakkar 👦",
+     "Muannas 👧",
+     "Ma'nosi"
     ],
     "qatorlar": [
      [
-      "هٰذَا كِتَابٌ — Bu kitob",
-      "هٰذِهِ حَقِيبَةٌ — Bu sumka"
+      "طَالِبٌ",
+      "طَالِبَةٌ",
+      "talaba"
      ],
      [
-      "هٰذَا قَلَمٌ — Bu qalam",
-      "هٰذِهِ سَاعَةٌ — Bu soat"
+      "مُعَلِّمٌ",
+      "مُعَلِّمَةٌ",
+      "o'qituvchi"
      ],
      [
-      "هٰذَا طَالِبٌ — Bu talaba (yigit)",
-      "هٰذِهِ طَالِبَةٌ — Bu talaba (qiz)"
+      "صَدِيقٌ",
+      "صَدِيقَةٌ",
+      "do'st"
      ],
      [
-      "هٰذَا تِلْفَازٌ — Bu televizor",
-      "هٰذِهِ ثَلَّاجَةٌ — Bu muzlatkich"
+      "طَبِيبٌ",
+      "طَبِيبَةٌ",
+      "shifokor"
+     ],
+     [
+      "مُهَنْدِسٌ",
+      "مُهَنْدِسَةٌ",
+      "muhandis"
      ]
     ]
    },
    "misollar": [
     {
-     "ar": "هٰذَا بَيْتٌ",
-     "uz": "Bu uy"
+     "ar": "هُوَ مُعَلِّمٌ. — هِيَ مُعَلِّمَةٌ.",
+     "uz": "U o'qituvchi (erkak). — U o'qituvchi (ayol)."
     },
     {
-     "ar": "هٰذِهِ سَيَّارَةٌ",
-     "uz": "Bu mashina"
+     "ar": "أَنَا سَعِيدٌ. — أَنَا سَعِيدَةٌ.",
+     "uz": "Men xursandman (o'g'il bola / qiz bola)."
     },
     {
-     "ar": "هٰذَا عَلِيٌّ، وَهٰذِهِ لَيْلَى",
-     "uz": "Bu Ali, bu esa Laylo"
+     "ar": "هِيَ جَائِعَةٌ.",
+     "uz": "U (qiz) och."
     },
     {
-     "ar": "هٰذِهِ بِنْتٌ",
-     "uz": "Bu qiz"
+     "ar": "هُوَ مَرِيضٌ.",
+     "uz": "U (o'g'il) kasal."
     }
    ],
-   "eslatma": "هٰذَا va هٰذِهِ da «ha» harfidan keyin kichik tik alif (ـٰ) bor, shuning uchun katta alif yozilmasa ham «hāzā», «hāzihi» deb cho'zib o'qiladi."
+   "eslatma": "Ba'zi so'zlar «ة» siz bo'lsa ham muannas: أُمٌّ (ona), أُخْتٌ (opa), بِنْتٌ (qiz), يَدٌ (qo'l), رِجْلٌ (oyoq), عَيْنٌ (ko'z), أُذُنٌ (quloq): هَذِهِ يَدِي."
   },
   {
-   "id": "ta-marbuta",
-   "bolim": "A0 · 2-dars",
-   "nom": "Ta marbuta (ة) — muannas belgisi",
-   "ar": "التَّاءُ الْمَرْبُوطَةُ",
-   "qisqa": "So'z oxiridagi ة ko'pincha so'z muannas ekanini bildiradi; ة qo'shib erkak jinsidan ayol jinsini yasash mumkin.",
+   "id": "a0-egalik",
+   "bolim": "A0 · 21-dars",
+   "nom": "Egalik qo'shimchalari: ـِي، ـكَ، ـكِ، ـهُ، ـهَا",
+   "ar": "اِسْمِي — اسْمُكَ — اسْمُكِ",
+   "qisqa": "«Mening», «sening», «uning» so'z oxiriga qo'shimcha qo'shib aytiladi; bunda tanvin tushib qoladi.",
    "matn": [
-    "ة — «yopiq ta» (ta marbuta). U faqat so'z oxirida keladi va ustida ikki nuqtali ه ga o'xshaydi.",
-    "Kasb va millat so'zlariga ة qo'shsak, ayol jinsi hosil bo'ladi: طَالِبٌ — طَالِبَةٌ, مِصْرِيٌّ — مِصْرِيَّةٌ.",
-    "Gap davom etsa ة «t» bo'lib o'qiladi, to'xtaganda esa «-a(h)» deb aytiladi. So'zga qo'shimcha ulansa, ة oddiy ت ga aylanadi: حَقِيبَةٌ — حَقِيبَتِي."
+    "ـِي (-ii) — mening: كِتَابِي — kitobim, أُمِّي — onam, أَبِي — otam.",
+    "ـكَ (-ka) — sening (o'g'il bolaga), ـكِ (-ki) — sening (qiz bolaga): كِتَابُكَ / كِتَابُكِ — kitobing.",
+    "ـهُ (-hu) — uning (erkak), ـهَا (-haa) — uning (ayol): اسْمُهُ — uning ismi (erkak), اسْمُهَا — uning ismi (ayol).",
+    "Qo'shimcha qo'shilganda tanvin tushib qoladi: قَلَمٌ → قَلَمِي، قَلَمُكَ."
    ],
    "jadval": {
     "ustunlar": [
+     "Kim?",
+     "Qo'shimcha",
+     "اِسْمٌ",
+     "كِتَابٌ"
+    ],
+    "qatorlar": [
+     [
+      "أَنَا",
+      "ـِي",
+      "اِسْمِي",
+      "كِتَابِي"
+     ],
+     [
+      "أَنْتَ",
+      "ـكَ",
+      "اسْمُكَ",
+      "كِتَابُكَ"
+     ],
+     [
+      "أَنْتِ",
+      "ـكِ",
+      "اسْمُكِ",
+      "كِتَابُكِ"
+     ],
+     [
+      "هُوَ",
+      "ـهُ",
+      "اسْمُهُ",
+      "كِتَابُهُ"
+     ],
+     [
+      "هِيَ",
+      "ـهَا",
+      "اسْمُهَا",
+      "كِتَابُهَا"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "مَا اسْمُكَ؟ — اِسْمِي أَنْوَرُ.",
+     "uz": "Isming nima? — Ismim Anvar."
+    },
+    {
+     "ar": "مَا اسْمُكِ؟ — اِسْمِي زَرِينَةُ.",
+     "uz": "Isming nima? (qizga) — Ismim Zarina."
+    },
+    {
+     "ar": "هَذَا أَبِي. اسْمُهُ رُسْتَمُ.",
+     "uz": "Bu — otam. Uning ismi Rustam."
+    },
+    {
+     "ar": "هَذِهِ أُمِّي. اسْمُهَا سِيتَارَةُ.",
+     "uz": "Bu — onam. Uning ismi Sitora."
+    },
+    {
+     "ar": "كَيْفَ حَالُكِ؟",
+     "uz": "Ahvoling qanday? (qizga)"
+    }
+   ],
+   "eslatma": "Ta marbuta (ة) bilan tugagan so'zga qo'shimcha qo'shilsa, u oddiy «ت» bo'lib yoziladi: جَدَّةٌ → جَدَّتِي (buvim), حَقِيبَةٌ → حَقِيبَتِي (sumkam)."
+  },
+  {
+   "id": "a0-hadha-hadhihi",
+   "bolim": "A0 · 22-dars",
+   "nom": "هَذَا va هَذِهِ — «bu»; مَنْ؟ va مَا؟",
+   "ar": "هَذَا — هَذِهِ · مَنْ؟ — مَا؟",
+   "qisqa": "هَذَا — muzakkar so'z uchun «bu», هَذِهِ — muannas so'z uchun «bu». مَنْ؟ — «kim?», مَا؟ — «nima?».",
+   "matn": [
+    "هَذَا (haazaa) muzakkar so'z bilan keladi: هَذَا أَبِي، هَذَا كِتَابٌ.",
+    "هَذِهِ (haazihi) muannas so'z bilan keladi: هَذِهِ أُمِّي، هَذِهِ سَيَّارَةٌ.",
+    "Ikkalasida ham «haa» cho'ziq o'qiladi, lekin alif yozilmaydi.",
+    "مَنْ؟ (man) — «kim?» — odamlar haqida; مَا؟ (maa) — «nima?» — narsalar haqida (24-dars)."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "",
      "Muzakkar",
      "Muannas"
     ],
     "qatorlar": [
      [
-      "طَالِبٌ — talaba (yigit)",
-      "طَالِبَةٌ — talaba (qiz)"
+      "Odam — مَنْ؟",
+      "مَنْ هَذَا؟ — هَذَا جَدِّي.",
+      "مَنْ هَذِهِ؟ — هَذِهِ جَدَّتِي."
      ],
      [
-      "مُعَلِّمٌ — o'qituvchi (erkak)",
-      "مُعَلِّمَةٌ — o'qituvchi (ayol)"
-     ],
-     [
-      "صَدِيقٌ — do'st",
-      "صَدِيقَةٌ — dugona"
-     ],
-     [
-      "أُوزْبَكِيٌّ — o'zbek (yigit)",
-      "أُوزْبَكِيَّةٌ — o'zbek (qiz)"
+      "Narsa — مَا؟",
+      "مَا هَذَا؟ — هَذَا كِتَابٌ.",
+      "مَا هَذِهِ؟ — هَذِهِ حَقِيبَةٌ."
      ]
     ]
    },
    "misollar": [
     {
-     "ar": "أَنَا طَالِبَةٌ",
-     "uz": "Men talabaman (qiz aytyapti)"
+     "ar": "هَذَا أَخِي.",
+     "uz": "Bu — akam (ukam)."
     },
     {
-     "ar": "هٰذِهِ صَدِيقَتِي",
-     "uz": "Bu mening dugonam"
+     "ar": "هَذِهِ أُخْتِي.",
+     "uz": "Bu — opam (singlim)."
     },
     {
-     "ar": "أَنَا مِصْرِيَّةٌ",
-     "uz": "Men misrlikman (qiz)"
+     "ar": "مَنْ هَذَا الْوَلَدُ؟ — هَذَا أَخِي الصَّغِيرُ.",
+     "uz": "Bu bola kim? — Bu mening ukam."
     },
     {
-     "ar": "هٰذِهِ جَامِعَةٌ",
-     "uz": "Bu universitet"
+     "ar": "مَا هَذِهِ؟ — هَذِهِ نَافِذَةٌ.",
+     "uz": "Bu nima? — Bu deraza."
     }
    ],
-   "eslatma": "Ba'zi so'zlar ة siz ham muannas: بِنْتٌ (qiz), أُخْتٌ (opa yoki singil) — ular ma'nosiga ko'ra ayol jinsida. Shuning uchun: هٰذِهِ بِنْتٌ."
+   "eslatma": "Avval so'zning jinsini aniqlang: oxirida ة bo'lsa — هَذِهِ. هَذِهِ غُرْفَةٌ (✓), هَذَا غُرْفَةٌ (✗)."
   },
   {
-   "id": "muannas-samoiy",
-   "bolim": "A0 · 2-dars",
-   "nom": "ة siz muannas so'zlar",
-   "ar": "الْمُؤَنَّثُ السَّمَاعِيُّ",
-   "qisqa": "Ba'zi so'zlar oxirida ة bo'lmasa ham muannas hisoblanadi.",
+   "id": "a0-ayna-fi-ala-taht",
+   "bolim": "A0 · 24-dars",
+   "nom": "أَيْنَ؟ — فِي، عَلَى، تَحْتَ",
+   "ar": "أَيْنَ؟ — فِي · عَلَى · تَحْتَ",
+   "qisqa": "أَيْنَ؟ — «qayerda?». Javobda joy so'zlari keladi: فِي — ichida, عَلَى — ustida, تَحْتَ — ostida.",
    "matn": [
-    "Odatda muannas so'zning oxirida ة bo'ladi: سَيَّارَةٌ، مَدْرَسَةٌ.",
-    "Lekin ba'zi so'zlar ة siz ham muannas. Ularni yodlab olish kerak — bunday so'zlar «samoiy muannas» (eshitib o'rganiladigan muannas) deyiladi.",
-    "Bunday so'z bilan kelgan sifat ham muannas shaklda bo'ladi: الشَّمْسُ جَمِيلَةٌ — Quyosh chiroyli. Ishora ham هٰذِهِ bo'ladi: هٰذِهِ شَمْسٌ."
+    "أَيْنَ (ayna) — «qayerda?»: أَيْنَ الْكِتَابُ؟",
+    "فِي (fii) — ichida, -da; عَلَى (ʼalaa) — ustida; تَحْتَ (tahta) — ostida, tagida.",
+    "Bu so'zlardan keyingi ot oxiri kasra bilan o'qiladi: الطَّاوِلَةُ → عَلَى الطَّاوِلَةِ.",
+    "فِي dan keyin «al» ning alifi o'qilmaydi: فِي الْحَقِيبَةِ — fil-haqiibati."
    ],
    "jadval": {
     "ustunlar": [
@@ -372,311 +417,4664 @@
     ],
     "qatorlar": [
      [
-      "شَمْسٌ",
-      "quyosh",
-      "الشَّمْسُ حَارَّةٌ"
+      "فِي",
+      "ichida",
+      "الْقَلَمُ فِي الْحَقِيبَةِ."
      ],
      [
-      "أَرْضٌ",
-      "yer",
-      "الْأَرْضُ كَبِيرَةٌ"
+      "عَلَى",
+      "ustida",
+      "الْكِتَابُ عَلَى الطَّاوِلَةِ."
      ],
      [
-      "قِدْرٌ",
-      "qozon",
-      "قِدْرٌ كَبِيرَةٌ"
-     ],
-     [
-      "دَارٌ",
-      "hovli, uy",
-      "دَارٌ وَاسِعَةٌ"
-     ],
-     [
-      "نَارٌ",
-      "olov",
-      "النَّارُ حَارَّةٌ"
-     ],
-     [
-      "يَدٌ",
-      "qo'l",
-      "يَدٌ نَظِيفَةٌ"
-     ],
-     [
-      "عَيْنٌ",
-      "ko'z",
-      "عَيْنٌ جَمِيلَةٌ"
+      "تَحْتَ",
+      "ostida",
+      "الْحَقِيبَةُ تَحْتَ الطَّاوِلَةِ."
      ]
     ]
    },
    "misollar": [
     {
-     "ar": "هٰذِهِ شَمْسٌ.",
-     "uz": "Bu — quyosh (هٰذَا emas, هٰذِهِ!)"
+     "ar": "أَيْنَ كِتَابِي؟ — كِتَابُكَ عَلَى الطَّاوِلَةِ.",
+     "uz": "Kitobim qayerda? — Kitobing stol ustida."
     },
     {
-     "ar": "الْأَرْضُ كَبِيرَةٌ.",
-     "uz": "Yer katta."
+     "ar": "دَفْتَرُكَ تَحْتَ الْكُرْسِيِّ.",
+     "uz": "Daftaring stul tagida."
     },
     {
-     "ar": "عِنْدِي قِدْرٌ صَغِيرَةٌ.",
-     "uz": "Menda kichkina qozon bor."
+     "ar": "جَدِّي فِي الْحَدِيقَةِ.",
+     "uz": "Bobom bog'da."
     },
     {
-     "ar": "النَّارُ حَارَّةٌ.",
-     "uz": "Olov issiq."
+     "ar": "جَدَّتِي فِي الْمَطْبَخِ.",
+     "uz": "Buvim oshxonada."
     }
    ],
-   "eslatma": "Tananing juft a'zolari ham odatda muannas: يَدٌ (qo'l), عَيْنٌ (ko'z), أُذُنٌ (quloq), رِجْلٌ (oyoq)."
+   "eslatma": "عَلَى oxiridagi «ى» (alif maqsura) nuqtasiz yoziladi va cho'ziq «aa» o'qiladi."
   },
   {
-   "id": "egalik-ka-ki",
-   "bolim": "A0 · 2-dars",
-   "nom": "Egalik: «mening», «sening» (ـِي، ـكَ، ـكِ)",
-   "ar": "الضَّمِيرُ الْمُتَّصِلُ",
-   "qisqa": "«Mening» — so'z oxiriga ـِي, «sening» yigitga — ـكَ, qizga — ـكِ qo'shiladi.",
+   "id": "a0-al-sifat",
+   "bolim": "A0 · 25-dars",
+   "nom": "«Al» va sifat: بَيْتٌ كَبِيرٌ — الْبَيْتُ الْكَبِيرُ",
+   "ar": "الْمَوْصُوفُ + الصِّفَةُ",
+   "qisqa": "Arab tilida sifat otdan KEYIN keladi va unga ikki tomonlama moslashadi: jinsda va «al» da (aniqlikda).",
    "matn": [
-    "O'zbekchada «kitobim», «kitobing» deymiz. Arab tilida ham egalik so'z oxiriga qo'shimcha bo'lib ulanadi.",
-    "«Sening» ikki xil: yigitga gapirganda ـكَ (-ka), qizga gapirganda ـكِ (-ki). Ular faqat oxirgi harakat bilan farq qiladi.",
-    "Qo'shimcha ulanganda tanvin tushib qoladi: كِتَابٌ → كِتَابُكَ. ة esa ت ga aylanadi: حَقِيبَةٌ → حَقِيبَتُكِ."
+    "بَيْتٌ (baytun) — bir uy (noaniq); الْبَيْتُ (al-baytu) — o'sha uy (aniq). «Al» qo'shilganda tanvin tushib qoladi.",
+    "Sifat otdan keyin keladi: بَيْتٌ كَبِيرٌ — katta uy (o'zbekchada aksincha: avval sifat, keyin ot).",
+    "Jinsda moslashadi: ot muannas bo'lsa, sifatga ham «ة» qo'shiladi: غُرْفَةٌ جَمِيلَةٌ.",
+    "Aniqlikda moslashadi: ot «al» bilan bo'lsa, sifat ham «al» bilan keladi: الْغُرْفَةُ الْكَبِيرَةُ."
    ],
    "jadval": {
     "ustunlar": [
-     "Kimniki",
-     "Qo'shimcha",
+     "",
+     "Muzakkar",
+     "Muannas"
+    ],
+    "qatorlar": [
+     [
+      "«al» siz",
+      "بَيْتٌ كَبِيرٌ",
+      "غُرْفَةٌ كَبِيرَةٌ"
+     ],
+     [
+      "«al» bilan",
+      "الْبَيْتُ الْكَبِيرُ",
+      "الْغُرْفَةُ الْكَبِيرَةُ"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "هَذَا بَيْتٌ جَمِيلٌ!",
+     "uz": "Bu — chiroyli uy!"
+    },
+    {
+     "ar": "هَذَا حَمَّامٌ صَغِيرٌ.",
+     "uz": "Bu — kichik hammom."
+    },
+    {
+     "ar": "هَذَا سَرِيرٌ جَدِيدٌ.",
+     "uz": "Bu — yangi karavot."
+    },
+    {
+     "ar": "جَدِّي فِي الْحَدِيقَةِ الْكَبِيرَةِ.",
+     "uz": "Bobom katta bog'da."
+    }
+   ],
+   "eslatma": "Xato: حَدِيقَةٌ جَمِيلٌ (✗) — to'g'ri: حَدِيقَةٌ جَمِيلَةٌ (✓)."
+  },
+  {
+   "id": "a0-sonlar-kam",
+   "bolim": "A0 · 26-dars",
+   "nom": "Sonlar 1–10, كَمْ؟ va عِنْدِي",
+   "ar": "الْأَعْدَادُ · كَمْ؟ · عِنْدِي",
+   "qisqa": "كَمْ؟ — «nechta?». Undan keyingi ot birlikda va fathali tanvin (ـًا) bilan keladi. عِنْدِي — «menda bor».",
+   "matn": [
+    "Arabcha raqamlar: ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩ ١٠. Ko'p raqamli sonlar biznikidek chapdan o'ngga yoziladi: ١٠ = 10. Nol — صِفْرٌ.",
+    "كَمْ (kam) dan keyin ot birlikda, oxiri ـًا bilan keladi: كِتَابٌ → كَمْ كِتَابًا؟ — nechta kitob?",
+    "Javobni hozircha faqat son bilan beramiz: خَمْسَةٌ — beshta.",
+    "عِنْدِي — menda bor, عِنْدَكَ / عِنْدَكِ — senda bor (o'g'il / qiz bolaga). Qo'shimchalar tanish: ـِي، ـكَ، ـكِ."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Raqam",
+     "Son",
+     "Raqam",
+     "Son"
+    ],
+    "qatorlar": [
+     [
+      "١",
+      "وَاحِدٌ",
+      "٦",
+      "سِتَّةٌ"
+     ],
+     [
+      "٢",
+      "اِثْنَانِ",
+      "٧",
+      "سَبْعَةٌ"
+     ],
+     [
+      "٣",
+      "ثَلَاثَةٌ",
+      "٨",
+      "ثَمَانِيَةٌ"
+     ],
+     [
+      "٤",
+      "أَرْبَعَةٌ",
+      "٩",
+      "تِسْعَةٌ"
+     ],
+     [
+      "٥",
+      "خَمْسَةٌ",
+      "١٠",
+      "عَشَرَةٌ"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "كَمْ كِتَابًا فِي الْحَقِيبَةِ؟ — خَمْسَةٌ.",
+     "uz": "Sumkada nechta kitob bor? — Beshta."
+    },
+    {
+     "ar": "كَمْ قَلَمًا عِنْدَكَ؟ — ثَلَاثَةٌ.",
+     "uz": "Senda nechta ruchka bor? — Uchta."
+    },
+    {
+     "ar": "كَمْ طَالِبًا فِي الْفَصْلِ؟ — تِسْعَةٌ.",
+     "uz": "Sinfda nechta talaba bor? — To'qqizta."
+    },
+    {
+     "ar": "عِنْدِي قَلَمٌ.",
+     "uz": "Menda ruchka bor."
+    }
+   ],
+   "eslatma": "ة bilan tugagan so'zda alif yozilmaydi: كَمْ حَقِيبَةً؟ ي bilan tugaganda: كَمْ كُرْسِيًّا؟"
+  },
+  {
+   "id": "a0-jumla-ismiyya",
+   "bolim": "A0 · 28-dars",
+   "nom": "Ot gap: mubtada + xabar",
+   "ar": "الْجُمْلَةُ الِاسْمِيَّةُ: الْمُبْتَدَأُ + الْخَبَرُ",
+   "qisqa": "Ot yoki olmosh bilan boshlangan gap — jumla ismiyya. 1-qismi — mubtada, 2-qismi — xabar; ikkalasi ham damma bilan o'qiladi.",
+   "matn": [
+    "Mubtada — kim yoki nima haqida gap ketyapti: أَبِي، هُوَ، الْبَيْتُ.",
+    "Xabar — u haqida nima deyilyapti: طَبِيبٌ، مُهَنْدِسٌ، كَبِيرٌ.",
+    "Arab tilida «-dir», «-man» kabi bog'lovchi so'z yo'q: أَبِي طَبِيبٌ — Otam shifokor.",
+    "Xabar jinsda mubtadaga moslashadi: أَخِي طَبَّاخٌ — أُخْتِي طَبَّاخَةٌ."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Mubtada",
+     "Xabar",
+     "Ma'nosi"
+    ],
+    "qatorlar": [
+     [
+      "أَبِي",
+      "طَبِيبٌ",
+      "Otam shifokor."
+     ],
+     [
+      "أُمِّي",
+      "مُعَلِّمَةٌ",
+      "Onam o'qituvchi."
+     ],
+     [
+      "هُوَ",
+      "مُهَنْدِسٌ",
+      "U muhandis."
+     ],
+     [
+      "الْبَيْتُ",
+      "كَبِيرٌ",
+      "Uy katta."
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "جَدِّي فَلَّاحٌ.",
+     "uz": "Bobom dehqon."
+    },
+    {
+     "ar": "أُخْتِي شُرْطِيَّةٌ.",
+     "uz": "Opam politsiyachi."
+    },
+    {
+     "ar": "الطَّبِيبُ مَاهِرٌ.",
+     "uz": "Shifokor mohir."
+    },
+    {
+     "ar": "أَنَا طَالِبٌ، وَأَبِي مُهَنْدِسٌ.",
+     "uz": "Men talabaman, otam esa muhandis."
+    }
+   ],
+   "eslatma": "Farqiga qarang: طَبِيبٌ مَاهِرٌ — mohir shifokor (birikma: ikkalasi «al» siz); الطَّبِيبُ مَاهِرٌ. — Shifokor mohir. (gap: 1-so'z «al» bilan, 2-so'z «al» siz)."
+  },
+  {
+   "id": "a0-ranglar",
+   "bolim": "A0 · 29-dars",
+   "nom": "Ranglar: أَحْمَرُ — حَمْرَاءُ",
+   "ar": "الْأَلْوَانُ: أَفْعَلُ ← فَعْلَاءُ",
+   "qisqa": "Asosiy ranglarning muzakkari «af'alu», muannasi «fa'laa'u» shaklida bo'ladi va tanvin olmaydi.",
+   "matn": [
+    "Muzakkar: أَحْمَرُ (ahmaru) — qizil. Muannas: حَمْرَاءُ (hamraa'u).",
+    "Bu ranglar tanvin olmaydi: قَلَمٌ أَحْمَرُ (qalamun ahmaru) — qizil ruchka.",
+    "ـِيٌّ bilan tugagan ranglar oddiy sifatdek: muannasida «ة» qo'shiladi: بُنِّيٌّ → بُنِّيَّةٌ، وَرْدِيٌّ → وَرْدِيَّةٌ.",
+    "Rang ham sifat: otdan keyin keladi va jinsda moslashadi. Savol: مَا لَوْنُ ...؟ — ... qanday rangda?"
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Ma'nosi",
+     "Muzakkar",
+     "Muannas"
+    ],
+    "qatorlar": [
+     [
+      "qizil",
+      "أَحْمَرُ",
+      "حَمْرَاءُ"
+     ],
+     [
+      "ko'k",
+      "أَزْرَقُ",
+      "زَرْقَاءُ"
+     ],
+     [
+      "yashil",
+      "أَخْضَرُ",
+      "خَضْرَاءُ"
+     ],
+     [
+      "sariq",
+      "أَصْفَرُ",
+      "صَفْرَاءُ"
+     ],
+     [
+      "oq",
+      "أَبْيَضُ",
+      "بَيْضَاءُ"
+     ],
+     [
+      "qora",
+      "أَسْوَدُ",
+      "سَوْدَاءُ"
+     ],
+     [
+      "jigarrang",
+      "بُنِّيٌّ",
+      "بُنِّيَّةٌ"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "مَا لَوْنُ حَقِيبَتِكَ؟ — حَقِيبَتِي زَرْقَاءُ.",
+     "uz": "Sumkang qanday rangda? — Sumkam ko'k."
+    },
+    {
+     "ar": "قَلَمِي أَحْمَرُ.",
+     "uz": "Ruchkam qizil."
+    },
+    {
+     "ar": "بَيْتِي أَبْيَضُ، وَالْبَابُ بُنِّيٌّ.",
+     "uz": "Uyim oq, eshigi jigarrang."
+    },
+    {
+     "ar": "النَّافِذَةُ خَضْرَاءُ.",
+     "uz": "Deraza yashil."
+    }
+   ],
+   "eslatma": "Xato: الْحَقِيبَةُ أَزْرَقُ (✗) — to'g'ri: الْحَقِيبَةُ زَرْقَاءُ (✓)."
+  },
+  {
+   "id": "a0-uhibbu",
+   "bolim": "A0 · 30-dars",
+   "nom": "أُحِبُّ — لَا أُحِبُّ: birinchi fe'l",
+   "ar": "أُحِبُّ — تُحِبُّ — تُحِبِّينَ",
+   "qisqa": "أُحِبُّ — «yaxshi ko'raman». Inkor uchun fe'ldan oldin لَا qo'yiladi. Fe'ldan keyingi ot fatha bilan tugaydi.",
+   "matn": [
+    "Fe'l shaxsga qarab o'zgaradi: أُحِبُّ (men), تُحِبُّ (sen — o'g'il bolaga), تُحِبِّينَ (sen — qiz bolaga).",
+    "لَا fe'ldan OLDIN kelib, inkor ma'nosini beradi: لَا أُحِبُّ السَّمَكَ — baliqni yaxshi ko'rmayman.",
+    "Fe'ldan keyin kelgan ot (nimani?) oxiri fatha bilan o'qiladi: الشَّايُ → أُحِبُّ الشَّايَ.",
+    "Savol: هَلْ تُحِبُّ ...؟ Javob: نَعَمْ (ha) / لَا (yo'q)."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Kim?",
+     "Fe'l",
      "Misol"
     ],
     "qatorlar": [
      [
-      "mening",
-      "ـِي",
-      "كِتَابِي — kitobim"
+      "أَنَا",
+      "أُحِبُّ",
+      "أُحِبُّ الْأُرْزَ."
      ],
      [
-      "sening (yigit)",
-      "ـكَ",
-      "كِتَابُكَ — kitobing"
+      "أَنْتَ",
+      "تُحِبُّ",
+      "هَلْ تُحِبُّ الْأُرْزَ؟"
      ],
      [
-      "sening (qiz)",
-      "ـكِ",
-      "كِتَابُكِ — kitobing"
+      "أَنْتِ",
+      "تُحِبِّينَ",
+      "هَلْ تُحِبِّينَ الْأُرْزَ؟"
      ]
     ]
    },
    "misollar": [
     {
-     "ar": "كَيْفَ حَالُكَ؟",
-     "uz": "Ahvoling qalay? (yigitga)"
+     "ar": "هَلْ تُحِبُّ السَّمَكَ؟ — لَا، لَا أُحِبُّ السَّمَكَ. أُحِبُّ اللَّحْمَ.",
+     "uz": "Baliqni yaxshi ko'rasanmi? — Yo'q, baliqni yaxshi ko'rmayman. Go'shtni yaxshi ko'raman."
     },
     {
-     "ar": "كَيْفَ حَالُكِ؟",
-     "uz": "Ahvoling qalay? (qizga)"
+     "ar": "هَلْ تُحِبِّينَ التُّفَّاحَ؟ — نَعَمْ، أُحِبُّ التُّفَّاحَ وَالْعِنَبَ.",
+     "uz": "Olmani yaxshi ko'rasanmi? (qizga) — Ha, olma va uzumni yaxshi ko'raman."
     },
     {
-     "ar": "مَا اسْمُكَ؟",
-     "uz": "Isming nima? (yigitga)"
+     "ar": "أُحِبُّ الشَّايَ الْأَخْضَرَ.",
+     "uz": "Ko'k choyni yaxshi ko'raman."
     },
     {
-     "ar": "هٰذِهِ حَقِيبَتِي",
-     "uz": "Bu mening sumkam"
-    },
-    {
-     "ar": "هٰذَا هَاتِفُكِ",
-     "uz": "Bu sening telefoning (qizga)"
+     "ar": "أُحِبُّ الْحَلِيبَ وَالْمَاءَ.",
+     "uz": "Sut va suvni yaxshi ko'raman."
     }
    ],
-   "eslatma": "Ko'p uchraydigan xato: qizga ham كَيْفَ حَالُكَ؟ deyish. Kimga gapirayotganingizga qarang: yigitga — ـكَ, qizga — ـكِ."
+   "eslatma": "Xato: أُحِبُّ الشَّايُ (✗) — to'g'ri: أُحِبُّ الشَّايَ (✓)."
   },
   {
-   "id": "man-ma",
-   "bolim": "A0 · 3-dars",
-   "nom": "مَنْ؟ va مَا؟ — «kim?» va «nima?»",
-   "ar": "مَنْ؟ وَمَا؟",
-   "qisqa": "Odam haqida مَنْ؟ (kim?), narsa haqida مَا؟ (nima?) deb so'raladi.",
+   "id": "a0-dhalika-huna",
+   "bolim": "A0 · 32-dars",
+   "nom": "Yaqin va uzoq: هَذَا — ذَلِكَ، هُنَا — هُنَاكَ",
+   "ar": "هَذَا — ذَلِكَ · هَذِهِ — تِلْكَ · هُنَا — هُنَاكَ",
+   "qisqa": "هَذَا / هَذِهِ — «bu» (yaqindagi narsa), ذَلِكَ / تِلْكَ — «anavi, u» (uzoqdagi narsa). هُنَا — bu yerda, هُنَاكَ — u yerda.",
    "matn": [
-    "مَنْ؟ — «kim?». Faqat odamlar haqida so'raganda ishlatiladi: مَنْ هٰذَا؟ — Bu kim?",
-    "مَا؟ — «nima?». Narsalar, joylar, hayvonlar haqida so'raganda ishlatiladi: مَا هٰذَا؟ — Bu nima?",
-    "Savoldan keyin هٰذَا yoki هٰذِهِ ni jinsga qarab tanlaymiz: مَنْ هٰذِهِ؟ — Bu (qiz) kim?"
+    "Yaqin: هَذَا (muzakkar), هَذِهِ (muannas). Uzoq: ذَلِكَ (zaalika — muzakkar), تِلْكَ (tilka — muannas).",
+    "ذَلِكَ «zaalika» deb cho'ziq o'qiladi, lekin alif yozilmaydi (xuddi هَذَا kabi).",
+    "هُنَا (hunaa) — bu yerda, هُنَاكَ (hunaaka) — u yerda.",
+    "Savol: أَيْنَ ...؟ — ... qayerda? Javob: الْبَنْكُ هُنَا. / السُّوقُ هُنَاكَ."
    ],
    "jadval": {
     "ustunlar": [
-     "Savol",
-     "Javob"
+     "",
+     "Yaqin 👇",
+     "Uzoq 👉"
     ],
     "qatorlar": [
      [
-      "مَنْ هٰذَا؟ — Bu kim?",
-      "هٰذَا أَخِي — Bu mening akam (ukam)"
+      "Muzakkar",
+      "هَذَا بَنْكٌ.",
+      "ذَلِكَ مَطْعَمٌ."
      ],
      [
-      "مَنْ هٰذِهِ؟ — Bu kim?",
-      "هٰذِهِ أُخْتِي — Bu mening opam (singlim)"
+      "Muannas",
+      "هَذِهِ مَدْرَسَةٌ.",
+      "تِلْكَ مَكْتَبَةٌ."
      ],
      [
-      "مَا هٰذَا؟ — Bu nima?",
-      "هٰذَا حَاسُوبٌ — Bu kompyuter"
-     ],
-     [
-      "مَا هٰذِهِ؟ — Bu nima?",
-      "هٰذِهِ جَامِعَةٌ — Bu universitet"
+      "Joy",
+      "الْبَنْكُ هُنَا.",
+      "السُّوقُ هُنَاكَ."
      ]
     ]
    },
    "misollar": [
     {
-     "ar": "مَنْ هٰذَا؟ هٰذَا صَدِيقِي",
-     "uz": "Bu kim? Bu mening do'stim"
+     "ar": "مَا ذَلِكَ؟ — ذَلِكَ بَنْكٌ.",
+     "uz": "Anavi nima? — Anavi bank."
     },
     {
-     "ar": "مَا هٰذَا؟ هٰذَا خُبْزٌ",
-     "uz": "Bu nima? Bu non"
+     "ar": "تِلْكَ مَكْتَبَةٌ كَبِيرَةٌ.",
+     "uz": "Anavi — katta kutubxona."
     },
     {
-     "ar": "مَا اسْمُكِ؟",
-     "uz": "Isming nima? (qizga)"
+     "ar": "أَيْنَ الْمَحَطَّةُ؟ — الْمَحَطَّةُ هُنَاكَ، فِي الشَّمَالِ.",
+     "uz": "Bekat qayerda? — Bekat u yerda, shimolda."
     },
     {
-     "ar": "مَنْ أَنْتَ؟",
-     "uz": "Sen kimsan? (yigitga)"
+     "ar": "الدُّكَّانُ هُنَا، عَلَى الْيَمِينِ.",
+     "uz": "Do'kon shu yerda, o'ng tomonda."
     }
    ],
-   "eslatma": "مَنْ (man — kim?) va مِنْ (min — -dan) ni adashtirmang: مِنْ أَيْنَ أَنْتَ؟ — Qayerdansan?"
+   "eslatma": "مُسْتَشْفًى (kasalxona) «al» bilan الْمُسْتَشْفَى bo'ladi: tanvin tushib, oxiri ى bilan yoziladi."
   },
   {
-   "id": "fel-men-sen",
-   "bolim": "A0 · 3-dars",
+   "id": "a0-kunlar-mata",
+   "bolim": "A0 · 33-dars",
+   "nom": "Hafta kunlari: مَا الْيَوْمُ؟ va مَتَى؟",
+   "ar": "أَيَّامُ الْأُسْبُوعِ",
+   "qisqa": "مَا الْيَوْمُ؟ — «Bugun qaysi kun?». مَتَى؟ — «Qachon?». Javobda يَوْمَ ... — «... kuni».",
+   "matn": [
+    "مَا الْيَوْمُ؟ — الْيَوْمُ الْأَحَدُ. (Bugun yakshanba.) Ertaga: غَدًا يَوْمُ الِاثْنَيْنِ.",
+    "Kun nomi «يَوْمُ» so'zidan keyin kasra bilan o'qiladi: يَوْمُ الْخَمِيسِ.",
+    "مَتَى (mataa) — «qachon?». Javobda يَوْمَ (fatha bilan) — «... kuni»: يَوْمَ الثُّلَاثَاءِ — seshanba kuni.",
+    "أَمْسِ — kecha, الْيَوْمَ — bugun, غَدًا — ertaga."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Kun",
+     "Arabcha"
+    ],
+    "qatorlar": [
+     [
+      "dushanba",
+      "يَوْمُ الِاثْنَيْنِ"
+     ],
+     [
+      "seshanba",
+      "يَوْمُ الثُّلَاثَاءِ"
+     ],
+     [
+      "chorshanba",
+      "يَوْمُ الْأَرْبِعَاءِ"
+     ],
+     [
+      "payshanba",
+      "يَوْمُ الْخَمِيسِ"
+     ],
+     [
+      "juma",
+      "يَوْمُ الْجُمُعَةِ"
+     ],
+     [
+      "shanba",
+      "يَوْمُ السَّبْتِ"
+     ],
+     [
+      "yakshanba",
+      "يَوْمُ الْأَحَدِ"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "مَا الْيَوْمُ؟ — الْيَوْمُ الْأَرْبِعَاءُ.",
+     "uz": "Bugun qaysi kun? — Bugun chorshanba."
+    },
+    {
+     "ar": "وَغَدًا؟ — غَدًا يَوْمُ الْخَمِيسِ.",
+     "uz": "Ertaga-chi? — Ertaga payshanba."
+    },
+    {
+     "ar": "مَتَى دَرْسُ الْعَرَبِيَّةِ؟ — يَوْمَ الثُّلَاثَاءِ.",
+     "uz": "Arab tili darsi qachon? — Seshanba kuni."
+    },
+    {
+     "ar": "مَتَى الْعُطْلَةُ؟ — يَوْمَ السَّبْتِ وَيَوْمَ الْأَحَدِ.",
+     "uz": "Dam olish qachon? — Shanba va yakshanba kuni."
+    }
+   ],
+   "eslatma": "فِي الْأُسْبُوعِ سَبْعَةُ أَيَّامٍ — Haftada yetti kun bor. أَيَّامٌ — يَوْمٌ so'zining ko'pligi."
+  },
+  {
+   "id": "a0-fel-men-sen",
+   "bolim": "A0 · 34-dars",
    "nom": "Hozirgi zamon fe'li: «men» va «sen»",
-   "ar": "الْفِعْلُ الْمُضَارِعُ",
-   "qisqa": "«Men» uchun fe'l أَ bilan, «sen» uchun تَ bilan boshlanadi: أَكْتُبُ — yozaman, تَكْتُبُ — yozasan.",
+   "ar": "أَنَا أَكْتُبُ — أَنْتَ تَكْتُبُ — أَنْتِ تَكْتُبِينَ",
+   "qisqa": "Fe'l oldidagi harf shaxsni ko'rsatadi: أَ — men, تَ — sen. Qiz bolaga gapirganda oxiriga ـِينَ qo'shiladi.",
    "matn": [
-    "Arab fe'lida «kim bajaryapti» degan ma'no so'z boshidagi harfdan bilinadi.",
-    "«Men» (أَنَا) — fe'l boshida أَ: أَكْتُبُ, أَجْلِسُ. «Sen» (أَنْتَ) — fe'l boshida تَ: تَكْتُبُ, تَجْلِسُ. Oxiri ikkalasida ham domma (ـُ).",
-    "O'rtadagi harakat har fe'lda har xil (أَكْتُبُ, أَفْتَحُ, أَجْلِسُ) — uni so'z bilan birga yodlang.",
-    "Fe'l oldidan أَنَا yoki أَنْتَ yozilmasa ham bo'ladi, chunki boshidagi harf kimligini aytib turibdi."
+    "«Men» haqida gapirganda fe'l أَ (a-) bilan boshlanadi: أَذْهَبُ — boraman, أَكْتُبُ — yozaman, أَقْرَأُ — o'qiyman.",
+    "«Sen» (o'g'il bolaga) — تَ (ta-): تَكْتُبُ. «Sen» (qiz bolaga) — تَ ... ـِينَ: تَكْتُبِينَ.",
+    "Savol: مَاذَا تَفْعَلُ؟ — Nima qilasan? (qizga: مَاذَا تَفْعَلِينَ؟)",
+    "Vaqt so'zlari: صَبَاحًا — ertalab, ظُهْرًا — tushda, مَسَاءً — kechqurun, لَيْلًا — kechasi. ثُمَّ — keyin, so'ng."
    ],
    "jadval": {
     "ustunlar": [
-     "Ma'no",
-     "Men (أَنَا)",
-     "Sen (أَنْتَ)"
+     "أَنَا",
+     "أَنْتَ",
+     "أَنْتِ",
+     "Ma'nosi"
     ],
     "qatorlar": [
      [
-      "yozmoq",
       "أَكْتُبُ",
-      "تَكْتُبُ"
+      "تَكْتُبُ",
+      "تَكْتُبِينَ",
+      "yozmoq"
      ],
      [
-      "ochmoq",
-      "أَفْتَحُ",
-      "تَفْتَحُ"
+      "أَذْهَبُ",
+      "تَذْهَبُ",
+      "تَذْهَبِينَ",
+      "bormoq"
      ],
      [
-      "o'tirmoq",
-      "أَجْلِسُ",
-      "تَجْلِسُ"
+      "أَقْرَأُ",
+      "تَقْرَأُ",
+      "تَقْرَئِينَ",
+      "o'qimoq"
      ],
      [
-      "kirmoq",
-      "أَدْخُلُ",
-      "تَدْخُلُ"
-     ],
-     [
-      "ichmoq",
-      "أَشْرَبُ",
-      "تَشْرَبُ"
+      "أَلْعَبُ",
+      "تَلْعَبُ",
+      "تَلْعَبِينَ",
+      "o'ynamoq"
      ]
     ]
    },
    "misollar": [
     {
-     "ar": "أَنَا أَكْتُبُ",
-     "uz": "Men yozaman"
+     "ar": "مَاذَا تَفْعَلُ صَبَاحًا؟ — أَسْتَيْقِظُ، وَأَشْرَبُ الشَّايَ.",
+     "uz": "Ertalab nima qilasan? — Uyg'onaman va choy ichaman."
     },
     {
-     "ar": "أَنْتَ تَفْتَحُ الْبَابَ",
-     "uz": "Sen eshikni ochasan"
+     "ar": "أَذْهَبُ إِلَى الْمَدْرَسَةِ.",
+     "uz": "Maktabga boraman."
     },
     {
-     "ar": "أَنَا أَشْرَبُ حَلِيبًا",
-     "uz": "Men sut ichaman"
+     "ar": "أَلْعَبُ فِي الْحَدِيقَةِ، ثُمَّ أَدْرُسُ.",
+     "uz": "Bog'da o'ynayman, keyin dars qilaman."
     },
     {
-     "ar": "أَنْتَ تَدْخُلُ، وَأَنَا أَخْرُجُ",
-     "uz": "Sen kirasan, men esa chiqaman"
+     "ar": "أَقْرَأُ كِتَابًا، ثُمَّ أَنَامُ.",
+     "uz": "Kitob o'qiyman, keyin uxlayman."
     }
    ],
-   "eslatma": "Bu yerdagi «sen» shakli yigitga (أَنْتَ) gapirganda ishlatiladi. Qizga (أَنْتِ) gapirganda fe'l boshqacha bo'ladi — buni keyingi darslarda o'rganamiz."
+   "eslatma": "آكُلُ (yeyman): أَ + أْكُلُ qo'shilib «آ» bo'ladi. أُحِبُّ (30-dars) ham «men» shaklidagi fe'l."
   },
   {
-   "id": "izofa",
-   "bolim": "A0 · 9-dars",
-   "nom": "Izofa: «Ahmadning kitobi» (كِتَابُ أَحْمَدَ)",
-   "ar": "الْإِضَافَةُ",
-   "qisqa": "Ikki ot yonma-yon kelib «...ning ...i» ma'nosini beradi: بَابُ الْبَيْتِ — uyning eshigi. 1-so'z ال va tanvin olmaydi, 2-so'z kasra oladi.",
+   "id": "a1-nisba",
+   "bolim": "A1 · 1-dars",
+   "nom": "Nisba: mamlakat → millat va til",
+   "ar": "النِّسْبَةُ",
+   "qisqa": "Mamlakat nomiga ـِيٌّ (erkak) yoki ـِيَّةٌ (ayol) qo'shilsa, millat bildiruvchi so'z hosil bo'ladi: مِصْرُ ← مِصْرِيٌّ.",
    "matn": [
-    "O'zbekchada «uyning eshigi» deymiz. Arab tilida tartib teskari: avval narsaning o'zi (بَابُ — eshik), keyin u kimniki yoki nimaniki (الْبَيْتِ — uy). Bu birikma izofa deyiladi.",
-    "1-so'z ال ham, tanvin ham olmaydi: كِتَابٌ → كِتَابُ أَحْمَدَ. Uning oxirgi harakati gapdagi o'rniga qarab o'zgarishi mumkin (فِي غُرْفَةِ عَلِيٍّ), lekin ال va tanvin baribir bo'lmaydi.",
-    "2-so'z kasra oladi: بَابُ الْبَيْتِ، كِتَابُ الْمُعَلِّمِ. 2-so'zda ال bo'lmasa, kasra tanvin (ـٍ) bo'ladi: دَرَّاجَةُ عَلِيٍّ.",
-    "Tanvin olmaydigan ismlar: أَحْمَدُ، فَاطِمَةُ، مَرْيَمُ، زَيْنَبُ kabi ismlar hech qachon tanvin olmaydi. Izofada ular kasra o'rniga fatha oladi: كِتَابُ أَحْمَدَ، غُرْفَةُ فَاطِمَةَ، حَقِيبَةُ مَرْيَمَ. عَلِيٌّ esa tanvin oladigan ism: دَرَّاجَةُ عَلِيٍّ."
+    "Mamlakat nomidan «الْ» va oxiridagi ـا tushib qoladi, keyin ـِيٌّ qo'shiladi: تُرْكِيَا ← تُرْكِيٌّ, الْيَابَانُ ← يَابَانِيٌّ.",
+    "Ayol kishi uchun ـِيَّةٌ qo'shiladi: أُوزْبَكِيٌّ ← أُوزْبَكِيَّةٌ, رُوسِيٌّ ← رُوسِيَّةٌ.",
+    "Til nomi «الْ» + ـِيَّةُ bilan yasaladi: الْعَرَبِيَّةُ — arab tili, الْأُوزْبَكِيَّةُ — o'zbek tili. «أَتَكَلَّمُ الْعَرَبِيَّةَ» — «Arabcha gapiraman».",
+    "Quyosh harflaridan oldin «لْ» o'qilmaydi, keyingi harf esa tashdid bilan o'qiladi: الرُّوسِيَّةُ (ar-rūsiyya), التُّرْكِيَّةُ (at-turkiyya). Oy harflarida «الْ» o'qiladi: الْعَرَبِيَّةُ (al-arabiyya)."
    ],
    "jadval": {
     "ustunlar": [
-     "1-so'z",
-     "2-so'z",
-     "Ma'no"
+     "Mamlakat",
+     "هُوَ",
+     "هِيَ",
+     "Til"
     ],
     "qatorlar": [
      [
-      "بَابُ",
-      "الْبَيْتِ",
-      "uyning eshigi"
+      "مِصْرُ",
+      "مِصْرِيٌّ",
+      "مِصْرِيَّةٌ",
+      "الْعَرَبِيَّةُ"
      ],
      [
-      "كِتَابُ",
-      "الْمُعَلِّمِ",
-      "o'qituvchining kitobi"
+      "أُوزْبَكِسْتَانُ",
+      "أُوزْبَكِيٌّ",
+      "أُوزْبَكِيَّةٌ",
+      "الْأُوزْبَكِيَّةُ"
      ],
      [
-      "دَرَّاجَةُ",
-      "عَلِيٍّ",
-      "Alining velosipedi"
+      "رُوسِيَا",
+      "رُوسِيٌّ",
+      "رُوسِيَّةٌ",
+      "الرُّوسِيَّةُ"
      ],
      [
-      "كِتَابُ",
-      "أَحْمَدَ",
-      "Ahmadning kitobi"
+      "تُرْكِيَا",
+      "تُرْكِيٌّ",
+      "تُرْكِيَّةٌ",
+      "التُّرْكِيَّةُ"
      ],
      [
-      "غُرْفَةُ",
-      "فَاطِمَةَ",
-      "Fotimaning xonasi"
+      "الْيَابَانُ",
+      "يَابَانِيٌّ",
+      "يَابَانِيَّةٌ",
+      "الْيَابَانِيَّةُ"
+     ],
+     [
+      "الصِّينُ",
+      "صِينِيٌّ",
+      "صِينِيَّةٌ",
+      "الصِّينِيَّةُ"
      ]
     ]
    },
    "misollar": [
     {
-     "ar": "هٰذَا كِتَابُ أَحْمَدَ",
-     "uz": "Bu Ahmadning kitobi"
+     "ar": "أَنَا خَالِدٌ. أَنَا مِصْرِيٌّ.",
+     "uz": "Men Xolidman. Men misrlikman."
     },
     {
-     "ar": "بَابُ الْبَيْتِ",
-     "uz": "Uyning eshigi"
+     "ar": "آنَّا طَالِبَةٌ رُوسِيَّةٌ.",
+     "uz": "Anna — rossiyalik talaba."
     },
     {
-     "ar": "هٰذِهِ غُرْفَةُ فَاطِمَةَ",
-     "uz": "Bu Fotimaning xonasi"
-    },
-    {
-     "ar": "حَقِيبَةُ مَرْيَمَ بِجَانِبِ الْبَابِ",
-     "uz": "Maryamning sumkasi eshik yonida"
-    },
-    {
-     "ar": "هٰذِهِ دَرَّاجَةُ عَلِيٍّ",
-     "uz": "Bu Alining velosipedi"
+     "ar": "كِينْجِي يَابَانِيٌّ، وَلُغَتُهُ الْيَابَانِيَّةُ.",
+     "uz": "Kenji yaponiyalik, uning tili — yapon tili."
     }
    ],
-   "eslatma": "Ko'p uchraydigan xatolar: الْكِتَابُ أَحْمَدَ yoki كِتَابٌ أَحْمَدَ (1-so'zga ال yoki tanvin qo'shish) va كِتَابُ أَحْمَدٍ (tanvin olmaydigan ismga tanvin qo'shish). To'g'risi — كِتَابُ أَحْمَدَ."
+   "eslatma": "Millat so'zi tanvin bilan keladi (مِصْرِيٌّ), til nomi esa «الْ» bilan (الْعَرَبِيَّةُ)."
+  },
+  {
+   "id": "a1-muzori-birlik",
+   "bolim": "A1 · 1-dars",
+   "nom": "Hozirgi zamon: men, sen, u",
+   "ar": "الْفِعْلُ الْمُضَارِعُ: أَنَا، أَنْتَ، أَنْتِ، هُوَ، هِيَ",
+   "qisqa": "Hozirgi zamon fe'lining boshidagi harf kim ish qilayotganini ko'rsatadi: أَتَكَلَّمُ — men, يَتَكَلَّمُ — u.",
+   "matn": [
+    "أَنَا (men) — fe'l أَـ bilan boshlanadi: أَتَكَلَّمُ, أَسْكُنُ.",
+    "أَنْتَ (sen, erkak) va هِيَ (u, ayol) — تَـ bilan: تَتَكَلَّمُ. Ikkalasining shakli bir xil.",
+    "أَنْتِ (sen, ayol) — تَـ bilan boshlanib, ـِينَ bilan tugaydi: تَتَكَلَّمِينَ, تَسْكُنِينَ.",
+    "هُوَ (u, erkak) — يَـ bilan: يَتَكَلَّمُ, يَسْكُنُ.",
+    "أَحَبَّ fe'lida old harf damma oladi: أُحِبُّ, تُحِبُّ, يُحِبُّ."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Olmosh",
+     "تَكَلَّمَ",
+     "سَكَنَ",
+     "أَحَبَّ"
+    ],
+    "qatorlar": [
+     [
+      "أَنَا",
+      "أَتَكَلَّمُ",
+      "أَسْكُنُ",
+      "أُحِبُّ"
+     ],
+     [
+      "أَنْتَ",
+      "تَتَكَلَّمُ",
+      "تَسْكُنُ",
+      "تُحِبُّ"
+     ],
+     [
+      "أَنْتِ",
+      "تَتَكَلَّمِينَ",
+      "تَسْكُنِينَ",
+      "تُحِبِّينَ"
+     ],
+     [
+      "هُوَ",
+      "يَتَكَلَّمُ",
+      "يَسْكُنُ",
+      "يُحِبُّ"
+     ],
+     [
+      "هِيَ",
+      "تَتَكَلَّمُ",
+      "تَسْكُنُ",
+      "تُحِبُّ"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "هَلْ تَتَكَلَّمِينَ الْعَرَبِيَّةَ؟",
+     "uz": "Arabcha gapirasanmi? (qizga)"
+    },
+    {
+     "ar": "أَسْكُنُ فِي طَشْقَنْدَ.",
+     "uz": "Men Toshkentda yashayman."
+    },
+    {
+     "ar": "هِيَ تَتَكَلَّمُ الرُّوسِيَّةَ وَالْأُوزْبَكِيَّةَ.",
+     "uz": "U ruscha va o'zbekcha gapiradi."
+    }
+   ],
+   "eslatma": "Old harflarni eslab qoling: أَ — men, تَ — sen / u (ayol), يَ — u (erkak)."
+  },
+  {
+   "id": "a1-muannas",
+   "bolim": "A1 · 2-dars",
+   "nom": "Sifat: erkak va ayol jinsi",
+   "ar": "الْمُذَكَّرُ وَالْمُؤَنَّثُ",
+   "qisqa": "Ayol jinsidagi sifatga ـَةٌ qo'shiladi: طَوِيلٌ ← طَوِيلَةٌ.",
+   "matn": [
+    "Sifat kim haqida gapirilayotgan bo'lsa, o'shanga moslashadi: هُوَ ذَكِيٌّ — هِيَ ذَكِيَّةٌ.",
+    "Ko'p sifatlar oddiy qoida bilan yasaladi: مَرِحٌ ← مَرِحَةٌ, نَشِيطٌ ← نَشِيطَةٌ, لَطِيفٌ ← لَطِيفَةٌ.",
+    "Istisno: كَسْلَانُ (dangasa, erkak) ← كَسْلَى (dangasa, ayol).",
+    "جِدًّا (juda) sifatdan keyin keladi: ذَكِيٌّ جِدًّا.",
+    "Egalik qo'shimchasi: شَعْرُهُ — uning (erkak) sochi, شَعْرُهَا — uning (ayol) sochi."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "هُوَ",
+     "هِيَ",
+     "Ma'nosi"
+    ],
+    "qatorlar": [
+     [
+      "طَوِيلٌ",
+      "طَوِيلَةٌ",
+      "uzun, baland bo'yli"
+     ],
+     [
+      "قَصِيرٌ",
+      "قَصِيرَةٌ",
+      "qisqa, past bo'yli"
+     ],
+     [
+      "ذَكِيٌّ",
+      "ذَكِيَّةٌ",
+      "aqlli"
+     ],
+     [
+      "مُجْتَهِدٌ",
+      "مُجْتَهِدَةٌ",
+      "tirishqoq"
+     ],
+     [
+      "هَادِئٌ",
+      "هَادِئَةٌ",
+      "jim, tinch"
+     ],
+     [
+      "كَسْلَانُ",
+      "كَسْلَى",
+      "dangasa"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "هُوَ ذَكِيٌّ جِدًّا.",
+     "uz": "U juda aqlli."
+    },
+    {
+     "ar": "شَعْرُهَا طَوِيلٌ.",
+     "uz": "Uning sochi uzun."
+    },
+    {
+     "ar": "تَيْمُورُ طَوِيلٌ، وَشَعْرُهُ بُنِّيٌّ.",
+     "uz": "Temur baland bo'yli, sochi jigarrang."
+    }
+   ],
+   "eslatma": "كَسْلَانُ va كَسْلَى tanvin olmaydi."
+  },
+  {
+   "id": "a1-laysa",
+   "bolim": "A1 · 2-dars",
+   "nom": "Inkor: لَيْسَ, لَيْسَتْ, لَسْتُ va وَلَكِنْ",
+   "ar": "لَيْسَ — لَيْسَتْ",
+   "qisqa": "Ot gapni inkor qilish uchun لَيْسَ ishlatiladi: هُوَ هَادِئٌ ← هُوَ لَيْسَ هَادِئًا.",
+   "matn": [
+    "Erkak uchun لَيْسَ, ayol uchun لَيْسَتْ, «men» uchun لَسْتُ ishlatiladi.",
+    "لَيْسَ dan keyingi sifat oxiri ـٌ emas, ـًا bo'ladi: طَوِيلَةٌ ← لَيْسَتْ طَوِيلَةً.",
+    "وَلَكِنْ — «lekin, ammo»: هُوَ ذَكِيٌّ، وَلَكِنْ هُوَ كَسْلَانُ."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Olmosh",
+     "✔ Bo'lishli",
+     "✖ Inkor"
+    ],
+    "qatorlar": [
+     [
+      "هُوَ",
+      "هُوَ هَادِئٌ.",
+      "هُوَ لَيْسَ هَادِئًا."
+     ],
+     [
+      "هِيَ",
+      "هِيَ طَوِيلَةٌ.",
+      "هِيَ لَيْسَتْ طَوِيلَةً."
+     ],
+     [
+      "أَنَا",
+      "أَنَا كَسْلَانُ.",
+      "أَنَا لَسْتُ كَسْلَانَ."
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "هُوَ لَيْسَ هَادِئًا.",
+     "uz": "U jim emas."
+    },
+    {
+     "ar": "أَنَا لَسْتُ كَسْلَانَ.",
+     "uz": "Men dangasa emasman."
+    },
+    {
+     "ar": "هِيَ قَصِيرَةٌ، وَلَكِنْ هِيَ نَشِيطَةٌ جِدًّا.",
+     "uz": "U past bo'yli, lekin juda g'ayratli."
+    }
+   ],
+   "eslatma": "Tanvin olmaydigan كَسْلَانُ inkorda كَسْلَانَ bo'ladi (ـًا emas)."
+  },
+  {
+   "id": "a1-jam",
+   "bolim": "A1 · 3-dars",
+   "nom": "Olmoshlar va ko'plik",
+   "ar": "الضَّمَائِرُ وَالْجَمْعُ",
+   "qisqa": "Ko'plik ikki xil: salim ko'plik (ـُونَ / ـَاتٌ) va siniq ko'plik (so'z ichida o'zgaradi).",
+   "matn": [
+    "Ko'plik olmoshlari: نَحْنُ — biz, أَنْتُمْ — sizlar (erkaklar), أَنْتُنَّ — sizlar (ayollar), هُمْ — ular (erkaklar), هُنَّ — ular (ayollar).",
+    "Erkaklar uchun salim ko'plik: ـُونَ: مُعَلِّمٌ ← مُعَلِّمُونَ, مِصْرِيٌّ ← مِصْرِيُّونَ.",
+    "Ayollar uchun salim ko'plik: ـَةٌ ← ـَاتٌ: طَالِبَةٌ ← طَالِبَاتٌ, سُعُودِيَّةٌ ← سُعُودِيَّاتٌ.",
+    "Siniq ko'plik (جَمْعُ التَّكْسِيرِ) so'zning ichini o'zgartiradi: طَالِبٌ ← طُلَّابٌ, وَلَدٌ ← أَوْلَادٌ. Uni so'z bilan birga yodlang: طَالِبٌ ج طُلَّابٌ.",
+    "Ko'plikdagi odamlar haqida sifat ham ko'plikda keladi: طُلَّابٌ مُجْتَهِدُونَ, طَالِبَاتٌ مُجْتَهِدَاتٌ."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Birlik",
+     "Ko'plik",
+     "Turi"
+    ],
+    "qatorlar": [
+     [
+      "مُعَلِّمٌ",
+      "مُعَلِّمُونَ",
+      "ـُونَ"
+     ],
+     [
+      "مُهَنْدِسٌ",
+      "مُهَنْدِسُونَ",
+      "ـُونَ"
+     ],
+     [
+      "مُعَلِّمَةٌ",
+      "مُعَلِّمَاتٌ",
+      "ـَاتٌ"
+     ],
+     [
+      "طَالِبَةٌ",
+      "طَالِبَاتٌ",
+      "ـَاتٌ"
+     ],
+     [
+      "طَالِبٌ",
+      "طُلَّابٌ",
+      "siniq"
+     ],
+     [
+      "رَجُلٌ",
+      "رِجَالٌ",
+      "siniq"
+     ],
+     [
+      "صَدِيقٌ",
+      "أَصْدِقَاءُ",
+      "siniq"
+     ],
+     [
+      "طَبِيبٌ",
+      "أَطِبَّاءُ",
+      "siniq"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "نَحْنُ طُلَّابٌ مُجْتَهِدُونَ.",
+     "uz": "Biz tirishqoq talabalarmiz."
+    },
+    {
+     "ar": "هُنَّ لَاعِبَاتٌ نَشِيطَاتٌ.",
+     "uz": "Ular g'ayratli o'yinchi qizlar."
+    },
+    {
+     "ar": "الْمُعَلِّمُونَ مِصْرِيُّونَ، وَالْمُعَلِّمَاتُ سُعُودِيَّاتٌ.",
+     "uz": "O'qituvchilar misrlik, o'qituvchi ayollar esa saudiyalik."
+    }
+   ],
+   "eslatma": "هُمْ erkaklar yoki aralash guruh uchun, هُنَّ faqat ayollar uchun ishlatiladi."
+  },
+  {
+   "id": "a1-li",
+   "bolim": "A1 · 4-dars",
+   "nom": "«Menda bor»: لِي, لَكَ, لَهُ",
+   "ar": "لِـ + الضَّمِيرُ",
+   "qisqa": "لِي أَخٌ — «Mening akam (ukam) bor». لِـ ga olmosh qo'shimchasi qo'shiladi.",
+   "matn": [
+    "لِـ + olmosh: لِي (menda), لَكَ (senda, erkak), لَكِ (senda, ayol), لَهُ (unda, erkak), لَهَا (unda, ayol), لَهُمَا (ular ikkovida).",
+    "Inkor uchun oldiga لَيْسَ qo'yiladi: لَيْسَ لِي أُخْتٌ — «Opam (singlim) yo'q».",
+    "Ism bilan ham keladi: لِجَدِّي وَجَدَّتِي ابْنَانِ وَبِنْتٌ — «Bobom va buvimning ikki o'g'li va bir qizi bor».",
+    "لِي dan keyingi ot tanvinli bo'ladi: لِي أَخٌ, لَهَا بِنْتٌ."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Olmosh",
+     "لِـ",
+     "Misol"
+    ],
+    "qatorlar": [
+     [
+      "أَنَا",
+      "لِي",
+      "لِي أَخٌ."
+     ],
+     [
+      "أَنْتَ",
+      "لَكَ",
+      "هَلْ لَكَ أُخْتٌ؟"
+     ],
+     [
+      "أَنْتِ",
+      "لَكِ",
+      "هَلْ لَكِ أَخٌ؟"
+     ],
+     [
+      "هُوَ",
+      "لَهُ",
+      "لَهُ ابْنٌ."
+     ],
+     [
+      "هِيَ",
+      "لَهَا",
+      "لَهَا بِنْتٌ."
+     ],
+     [
+      "هُمَا",
+      "لَهُمَا",
+      "لَهُمَا ابْنَانِ."
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "لِي أَخٌ وَاحِدٌ، اسْمُهُ عُمَرُ.",
+     "uz": "Mening bitta akam bor, uning ismi Umar."
+    },
+    {
+     "ar": "عَمَّتِي لَيْسَ لَهَا أَوْلَادٌ.",
+     "uz": "Ammamning farzandlari yo'q."
+    },
+    {
+     "ar": "هَلْ لَكَ إِخْوَةٌ؟",
+     "uz": "Aka-ukalaring bormi?"
+    }
+   ],
+   "eslatma": "Savol: هَلْ لَكَ ...؟ — javob: نَعَمْ، لِي ... yoki لَا، لَيْسَ لِي ..."
+  },
+  {
+   "id": "a1-musanno",
+   "bolim": "A1 · 4-dars",
+   "nom": "Ikkilik (muthanno): ـَانِ",
+   "ar": "الْمُثَنَّى",
+   "qisqa": "Ikki kishi yoki narsa uchun otga ـَانِ qo'shiladi: أُخْتٌ ← أُخْتَانِ.",
+   "matn": [
+    "Arab tilida 1, 2 va 3+ uchun alohida shakl bor: أَخٌ وَاحِدٌ — أَخَوَانِ — إِخْوَةٌ.",
+    "ـَةٌ bilan tugagan so'zda ة harfi ت ga aylanadi: خَالَةٌ ← خَالَتَانِ, طَالِبَةٌ ← طَالِبَتَانِ.",
+    "Ikki kishi haqida olmosh: هُمَا — ular ikkovi, أَنْتُمَا — siz ikkovingiz.",
+    "Sifat ham ikkilikda keladi: بِنْتَانِ تَوْأَمَتَانِ — ikki egizak qiz."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "1",
+     "2",
+     "3+"
+    ],
+    "qatorlar": [
+     [
+      "أَخٌ",
+      "أَخَوَانِ",
+      "إِخْوَةٌ"
+     ],
+     [
+      "أُخْتٌ",
+      "أُخْتَانِ",
+      "أَخَوَاتٌ"
+     ],
+     [
+      "ابْنٌ",
+      "ابْنَانِ",
+      "أَبْنَاءٌ"
+     ],
+     [
+      "بِنْتٌ",
+      "بِنْتَانِ",
+      "بَنَاتٌ"
+     ],
+     [
+      "طَالِبَةٌ",
+      "طَالِبَتَانِ",
+      "طَالِبَاتٌ"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "لِي أَخٌ وَاحِدٌ وَأُخْتَانِ.",
+     "uz": "Mening bitta akam va ikkita opam bor."
+    },
+    {
+     "ar": "عَمِّي طَبِيبٌ، وَلَهُ بِنْتَانِ تَوْأَمَتَانِ.",
+     "uz": "Amakim shifokor, uning ikkita egizak qizi bor."
+    },
+    {
+     "ar": "لِجَدِّي وَجَدَّتِي ابْنَانِ وَبِنْتٌ.",
+     "uz": "Bobom va buvimning ikki o'g'li va bir qizi bor."
+    }
+   ],
+   "eslatma": "«Ikkita» so'zini alohida aytish shart emas: أُخْتَانِ ning o'zi «ikki opa» degani."
+  },
+  {
+   "id": "a1-soroq",
+   "bolim": "A1 · 5-dars",
+   "nom": "So'roq so'zlari",
+   "ar": "أَدَوَاتُ الِاسْتِفْهَامِ",
+   "qisqa": "مَنْ — kim?, مَا / مَاذَا — nima?, أَيْنَ — qayerda?, كَيْفَ — qanday?, هَلْ — ...mi?, لِمَاذَا — nega?",
+   "matn": [
+    "مَا ot oldidan, مَاذَا fe'l oldidan keladi: مَا اسْمُكَ؟ — مَاذَا تُحِبُّ؟",
+    "هَلْ savolni «-mi?» ga aylantiradi; javob: نَعَمْ (ha) yoki لَا (yo'q).",
+    "مِنْ أَيْنَ — «qayerdan?»: مِنْ أَيْنَ أَنْتِ؟ — أَنَا مِنْ رُوسِيَا.",
+    "لِمَاذَا؟ ga لِـ bilan javob beriladi: لِـ + السَّفَرِ ← لِلسَّفَرِ (sayohat uchun), لِـ + الدِّرَاسَةِ ← لِلدِّرَاسَةِ (o'qish uchun)."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "So'z",
+     "Ma'nosi",
+     "Misol"
+    ],
+    "qatorlar": [
+     [
+      "مَنْ",
+      "kim?",
+      "مَنْ هَذَا؟"
+     ],
+     [
+      "مَا",
+      "nima? (ot bilan)",
+      "مَا اسْمُكِ؟"
+     ],
+     [
+      "مَاذَا",
+      "nima? (fe'l bilan)",
+      "مَاذَا تُحِبُّ؟"
+     ],
+     [
+      "أَيْنَ",
+      "qayerda?",
+      "أَيْنَ تَسْكُنُ؟"
+     ],
+     [
+      "مِنْ أَيْنَ",
+      "qayerdan?",
+      "مِنْ أَيْنَ أَنْتِ؟"
+     ],
+     [
+      "كَيْفَ",
+      "qanday?",
+      "كَيْفَ حَالُكَ؟"
+     ],
+     [
+      "هَلْ",
+      "...mi?",
+      "هَلْ لَكَ أَخٌ؟"
+     ],
+     [
+      "لِمَاذَا",
+      "nega?",
+      "لِمَاذَا تَتَعَلَّمُ الْعَرَبِيَّةَ؟"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "أَيْنَ تَسْكُنُ؟ — أَسْكُنُ فِي طَشْقَنْدَ.",
+     "uz": "Qayerda yashaysan? — Toshkentda yashayman."
+    },
+    {
+     "ar": "مَا هِوَايَتُكَ؟",
+     "uz": "Sevimli mashg'ulotingiz nima?"
+    },
+    {
+     "ar": "لِمَاذَا تَتَعَلَّمُ الْعَرَبِيَّةَ؟ — لِلسَّفَرِ.",
+     "uz": "Nega arab tilini o'rganyapsan? — Sayohat uchun."
+    }
+   ],
+   "eslatma": "«مَاذَا هِوَايَتُكَ؟» — xato. Ot oldidan مَا ishlatiladi: مَا هِوَايَتُكَ؟"
+  },
+  {
+   "id": "a1-inda",
+   "bolim": "A1 · 7-dars",
+   "nom": "«Menda bor»: عِنْدِي, عِنْدَنَا",
+   "ar": "عِنْدَ + الضَّمِيرُ",
+   "qisqa": "عِنْدِي — «menda bor». Narsa, dars, vaqt haqida ko'pincha عِنْدَ ishlatiladi: عِنْدِي دَرْسٌ.",
+   "matn": [
+    "عِنْدَ ga olmosh qo'shimchasi qo'shiladi: عِنْدِي, عِنْدَكَ, عِنْدَكِ, عِنْدَهُ, عِنْدَهَا, عِنْدَنَا.",
+    "Inkor: لَيْسَ عِنْدِي ... — «menda ... yo'q»: لَيْسَ عِنْدَنَا مَسْبَحٌ.",
+    "Qarindoshlar haqida لِي ham, عِنْدِي ham bo'ladi: لِي أَخٌ / عِنْدِي أَخٌ. Dars va narsa uchun esa عِنْدِي: عِنْدِي دَرْسٌ."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Olmosh",
+     "عِنْدَ",
+     "Misol"
+    ],
+    "qatorlar": [
+     [
+      "أَنَا",
+      "عِنْدِي",
+      "عِنْدِي دَرْسٌ."
+     ],
+     [
+      "أَنْتَ",
+      "عِنْدَكَ",
+      "هَلْ عِنْدَكَ قَلَمٌ؟"
+     ],
+     [
+      "أَنْتِ",
+      "عِنْدَكِ",
+      "هَلْ عِنْدَكِ اسْتِرَاحَةٌ؟"
+     ],
+     [
+      "هُوَ",
+      "عِنْدَهُ",
+      "عِنْدَهُ هَاتِفٌ."
+     ],
+     [
+      "هِيَ",
+      "عِنْدَهَا",
+      "عِنْدَهَا حَقِيبَةٌ."
+     ],
+     [
+      "نَحْنُ",
+      "عِنْدَنَا",
+      "عِنْدَنَا مُخْتَبَرٌ."
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "عِنْدَنَا فُصُولٌ كَثِيرَةٌ، وَمُخْتَبَرٌ جَدِيدٌ.",
+     "uz": "Bizda ko'p sinfxonalar va yangi laboratoriya bor."
+    },
+    {
+     "ar": "هَلْ عِنْدَكَ قَلَمٌ؟",
+     "uz": "Senda ruchka bormi?"
+    },
+    {
+     "ar": "لَيْسَ عِنْدَنَا مَسْبَحٌ.",
+     "uz": "Bizda basseyn yo'q."
+    }
+   ],
+   "eslatma": "عِنْدَ dan keyingi ot tanvinli bo'ladi: عِنْدِي دَرْسٌ."
+  },
+  {
+   "id": "a1-soat",
+   "bolim": "A1 · 8-dars",
+   "nom": "Soat: كَمِ السَّاعَةُ؟ va مَتَى؟",
+   "ar": "السَّاعَةُ وَالْعَدَدُ التَّرْتِيبِيُّ",
+   "qisqa": "Soat tartib son bilan aytiladi: كَمِ السَّاعَةُ؟ — السَّاعَةُ الثَّالِثَةُ (soat uch).",
+   "matn": [
+    "Tartib son فَاعِلٌ qolipida yasaladi: ثَلَاثَةٌ ← الثَّالِثُ, أَرْبَعَةٌ ← الرَّابِعُ. Soat ayol jinsli, shuning uchun: الثَّالِثَةُ, الرَّابِعَةُ.",
+    "«Birinchi» — الْأَوَّلُ / الْأُولَى. Lekin «soat bir» — السَّاعَةُ الْوَاحِدَةُ (الْأُولَى emas).",
+    "Qachon? — مَتَى؟ Javob: فِي السَّاعَةِ الثَّالِثَةِ (soat uchda). فِي dan keyin so'zlar kasra oladi.",
+    "Daqiqalar (9-dars): وَخَمْسُ دَقَائِقَ (5 daqiqa o'tdi), وَعَشْرُ دَقَائِقَ, وَالرُّبْعُ (chorak), وَالثُّلُثُ (20 daqiqa), وَالنِّصْفُ (yarim).",
+    "Kam (10-dars): الرَّابِعَةُ إِلَّا رُبْعًا — to'rtga chorak kam; إِلَّا عَشْرَ دَقَائِقَ, إِلَّا خَمْسَ دَقَائِقَ.",
+    "Kun qismlari: صَبَاحًا — ertalab, ظُهْرًا — tushda, عَصْرًا — tushdan keyin, مَسَاءً — kechqurun, لَيْلًا — kechasi."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Soat",
+     "كَمِ السَّاعَةُ؟",
+     "مَتَى؟"
+    ],
+    "qatorlar": [
+     [
+      "3:00",
+      "الثَّالِثَةُ",
+      "فِي السَّاعَةِ الثَّالِثَةِ"
+     ],
+     [
+      "3:05",
+      "الثَّالِثَةُ وَخَمْسُ دَقَائِقَ",
+      "فِي الثَّالِثَةِ وَخَمْسِ دَقَائِقَ"
+     ],
+     [
+      "3:15",
+      "الثَّالِثَةُ وَالرُّبْعُ",
+      "فِي الثَّالِثَةِ وَالرُّبْعِ"
+     ],
+     [
+      "3:20",
+      "الثَّالِثَةُ وَالثُّلُثُ",
+      "فِي الثَّالِثَةِ وَالثُّلُثِ"
+     ],
+     [
+      "3:30",
+      "الثَّالِثَةُ وَالنِّصْفُ",
+      "فِي الثَّالِثَةِ وَالنِّصْفِ"
+     ],
+     [
+      "3:45",
+      "الرَّابِعَةُ إِلَّا رُبْعًا",
+      "فِي الرَّابِعَةِ إِلَّا رُبْعًا"
+     ],
+     [
+      "3:50",
+      "الرَّابِعَةُ إِلَّا عَشْرَ دَقَائِقَ",
+      "فِي الرَّابِعَةِ إِلَّا عَشْرَ دَقَائِقَ"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "يَبْدَأُ الدَّرْسُ الْأَوَّلُ فِي السَّاعَةِ الثَّامِنَةِ.",
+     "uz": "Birinchi dars soat sakkizda boshlanadi."
+    },
+    {
+     "ar": "تَنْتَهِي الدُّرُوسُ فِي السَّاعَةِ الْوَاحِدَةِ ظُهْرًا.",
+     "uz": "Darslar kunduzi soat birda tugaydi."
+    },
+    {
+     "ar": "الْمَكْتَبَةُ مَفْتُوحَةٌ مِنَ السَّاعَةِ الثَّامِنَةِ إِلَّا رُبْعًا إِلَى السَّاعَةِ الْخَامِسَةِ.",
+     "uz": "Kutubxona sakkizga chorak kamdan soat beshgacha ochiq."
+    },
+    {
+     "ar": "أَنَا طَالِبٌ فِي الْفَصْلِ السَّابِعِ.",
+     "uz": "Men yettinchi sinf o'quvchisiman."
+    }
+   ],
+   "eslatma": "«السَّاعَةُ الْأُولَى» — xato. To'g'risi: السَّاعَةُ الْوَاحِدَةُ."
+  },
+  {
+   "id": "a1-muzori-13",
+   "bolim": "A1 · 10-dars",
+   "nom": "Hozirgi zamon: 13 shakl va لَا bilan inkor",
+   "ar": "الْمُضَارِعُ: ١٣ شَكْلًا",
+   "qisqa": "Hozirgi zamon fe'li old qo'shimcha (أَ، نَ، تَ، يَ) va oxirgi qo'shimcha (ـِينَ، ـَانِ، ـُونَ، ـْنَ) bilan 13 shaklga kiradi.",
+   "matn": [
+    "Birlik (7–8-darslar): أَنَا ← أَــُ, نَحْنُ ← نَــُ, هُوَ ← يَــُ, هِيَ ← تَــُ.",
+    "Ko'plik (9-dars): هُمْ ← يَــُونَ (يَدْرُسُونَ), هُنَّ ← يَــْنَ (يَدْرُسْنَ); أَنْتُمْ ← تَــُونَ, أَنْتُنَّ ← تَــْنَ.",
+    "Ikkilik: هُمَا ← يَــَانِ (erkak) / تَــَانِ (ayol), أَنْتُمَا ← تَــَانِ.",
+    "Bir xil shakllar: أَنْتَ = هِيَ (تَدْرُسُ); أَنْتُمَا = هُمَا ayol (تَدْرُسَانِ).",
+    "Inkor: fe'l oldiga لَا qo'yiladi va u hech o'zgarmaydi: لَا أَدْرُسُ, لَا تَدْرُسِينَ, لَا يَدْرُسُونَ. Fe'l bilan لَيْسَ ishlatilmaydi."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Olmosh",
+     "دَرَسَ",
+     "Ma'nosi"
+    ],
+    "qatorlar": [
+     [
+      "أَنَا",
+      "أَدْرُسُ",
+      "o'qiyman"
+     ],
+     [
+      "نَحْنُ",
+      "نَدْرُسُ",
+      "o'qiymiz"
+     ],
+     [
+      "أَنْتَ",
+      "تَدْرُسُ",
+      "o'qiysan (erkak)"
+     ],
+     [
+      "أَنْتِ",
+      "تَدْرُسِينَ",
+      "o'qiysan (ayol)"
+     ],
+     [
+      "أَنْتُمَا",
+      "تَدْرُسَانِ",
+      "ikkovingiz o'qiysiz"
+     ],
+     [
+      "أَنْتُمْ",
+      "تَدْرُسُونَ",
+      "o'qiysizlar (erkaklar)"
+     ],
+     [
+      "أَنْتُنَّ",
+      "تَدْرُسْنَ",
+      "o'qiysizlar (ayollar)"
+     ],
+     [
+      "هُوَ",
+      "يَدْرُسُ",
+      "u o'qiydi (erkak)"
+     ],
+     [
+      "هِيَ",
+      "تَدْرُسُ",
+      "u o'qiydi (ayol)"
+     ],
+     [
+      "هُمَا",
+      "يَدْرُسَانِ",
+      "ular ikkovi o'qiydi (erkak)"
+     ],
+     [
+      "هُمَا",
+      "تَدْرُسَانِ",
+      "ular ikkovi o'qiydi (ayol)"
+     ],
+     [
+      "هُمْ",
+      "يَدْرُسُونَ",
+      "ular o'qiydi (erkaklar)"
+     ],
+     [
+      "هُنَّ",
+      "يَدْرُسْنَ",
+      "ular o'qiydi (ayollar)"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "الْأَوْلَادُ يَلْعَبُونَ فِي الْمَلْعَبِ، وَالْبَنَاتُ يَأْكُلْنَ فِي الْمَقْصَفِ.",
+     "uz": "O'g'il bolalar maydonda o'ynashadi, qizlar esa bufetda ovqatlanishadi."
+    },
+    {
+     "ar": "زَرِينَةُ وَآنَّا تُحِبَّانِ الْكِيمِيَاءَ.",
+     "uz": "Zarina va Anna kimyoni yaxshi ko'rishadi."
+    },
+    {
+     "ar": "فِي الْمَكْتَبَةِ الطُّلَّابُ لَا يَأْكُلُونَ، وَلَا يَلْعَبُونَ.",
+     "uz": "Kutubxonada talabalar ovqat yemaydi va o'ynamaydi."
+    },
+    {
+     "ar": "أَنَا لَا آكُلُ فِي الْمَكْتَبَةِ.",
+     "uz": "Men kutubxonada ovqat yemayman."
+    }
+   ],
+   "eslatma": "«لَيْسَ أَدْرُسُ» — xato, to'g'risi: لَا أَدْرُسُ. أَكَلَ ning «men» shakli: آكُلُ."
+  },
+  {
+   "id": "a1-takror",
+   "bolim": "A1 · 11-dars",
+   "nom": "Qanchalik tez-tez: دَائِمًا, أَحْيَانًا, كُلَّ يَوْمٍ",
+   "ar": "دَائِمًا · أَحْيَانًا · كُلَّ يَوْمٍ",
+   "qisqa": "دَائِمًا — doim, أَحْيَانًا — ba'zan, كُلَّ يَوْمٍ — har kuni.",
+   "matn": [
+    "Bu so'zlar gap boshida ham, oxirida ham kelishi mumkin: أَحْيَانًا أَرْسُمُ = أَرْسُمُ أَحْيَانًا.",
+    "Ular ـًا yoki fatha bilan o'qiladi: كُلَّ يَوْمٍ (كُلُّ يَوْمٍ emas), دَائِمًا (دَائِمٌ emas).",
+    "Yangi fe'l ham 13 shaklga kiradi: أَسْبَحُ, يَسْبَحُ, يَسْبَحَانِ, يَسْبَحُونَ, تَسْبَحِينَ, يَسْبَحْنَ."
+   ],
+   "misollar": [
+    {
+     "ar": "أَسْبَحُ كُلَّ يَوْمٍ.",
+     "uz": "Har kuni suzaman."
+    },
+    {
+     "ar": "بَعْدَ الْمَدْرَسَةِ أَلْعَبُ كُرَةَ الْقَدَمِ دَائِمًا.",
+     "uz": "Maktabdan keyin doim futbol o'ynayman."
+    },
+    {
+     "ar": "مَسَاءً أَحْيَانًا أُشَاهِدُ التِّلْفَازَ.",
+     "uz": "Kechqurun ba'zan televizor ko'raman."
+    }
+   ],
+   "eslatma": "34-darsda yana عَادَةً (odatda), نَادِرًا (kamdan-kam) va لَا ... أَبَدًا (hech qachon) qo'shiladi."
+  },
+  {
+   "id": "a1-mozi-birlik",
+   "bolim": "A1 · 13-dars",
+   "nom": "O'tgan zamon: men, biz, u",
+   "ar": "الْمَاضِي: أَنَا، نَحْنُ، هُوَ، هِيَ",
+   "qisqa": "O'tgan zamonning asosiy shakli — هُوَ: ذَهَبَ (u bordi). أَنَا ← ـْتُ, نَحْنُ ← ـْنَا, هِيَ ← ـَتْ.",
+   "matn": [
+    "أَمْسِ (kecha) haqida gapirganda o'tgan zamon ishlatiladi: أَمْسِ ذَهَبْتُ.",
+    "أَنَا: ذَهَبَ ← ذَهَبْتُ; نَحْنُ: ذَهَبَ ← ذَهَبْنَا. Qo'shimchadan oldingi harf sukunli bo'ladi.",
+    "هِيَ (14-dars): ذَهَبَ ← ذَهَبَتْ. Diqqat: ذَهَبْتُ (men bordim) ≠ ذَهَبَتْ (u — ayol — bordi).",
+    "Ichida alif bor fe'llarni yodlang: نَامَ ← نِمْتُ, زَارَ ← زُرْتُ, قَالَ ← قُلْتُ; lekin هِيَ shaklida alif qoladi: نَامَتْ, قَالَتْ.",
+    "رَأَى (ko'rdi) ← رَأَيْتُ, رَأَيْنَا, هِيَ: رَأَتْ."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "هُوَ",
+     "هِيَ",
+     "أَنَا",
+     "نَحْنُ"
+    ],
+    "qatorlar": [
+     [
+      "ذَهَبَ",
+      "ذَهَبَتْ",
+      "ذَهَبْتُ",
+      "ذَهَبْنَا"
+     ],
+     [
+      "كَتَبَ",
+      "كَتَبَتْ",
+      "كَتَبْتُ",
+      "كَتَبْنَا"
+     ],
+     [
+      "شَاهَدَ",
+      "شَاهَدَتْ",
+      "شَاهَدْتُ",
+      "شَاهَدْنَا"
+     ],
+     [
+      "سَافَرَ",
+      "سَافَرَتْ",
+      "سَافَرْتُ",
+      "سَافَرْنَا"
+     ],
+     [
+      "نَامَ",
+      "نَامَتْ",
+      "نِمْتُ",
+      "نِمْنَا"
+     ],
+     [
+      "قَالَ",
+      "قَالَتْ",
+      "قُلْتُ",
+      "قُلْنَا"
+     ],
+     [
+      "رَأَى",
+      "رَأَتْ",
+      "رَأَيْتُ",
+      "رَأَيْنَا"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "ثُمَّ ذَهَبْنَا إِلَى الْمَكْتَبَةِ، وَدَرَسْنَا هُنَاكَ.",
+     "uz": "Keyin kutubxonaga bordik va u yerda dars qildik."
+    },
+    {
+     "ar": "قَرَأْتُ قِصَّةً، وَنِمْتُ فِي السَّاعَةِ التَّاسِعَةِ وَالنِّصْفِ.",
+     "uz": "Hikoya o'qidim va soat to'qqiz yarimda uxladim."
+    },
+    {
+     "ar": "جَدَّتِي طَبَخَتْ طَعَامًا لَذِيذًا.",
+     "uz": "Buvim mazali ovqat pishirdi."
+    },
+    {
+     "ar": "ذَهَبَ إِلَى السُّوقِ، وَاشْتَرَى طَعَامًا.",
+     "uz": "U bozorga bordi va ovqat sotib oldi."
+    }
+   ],
+   "eslatma": "«أَمْسِ أَذْهَبُ» — xato. أَمْسِ bilan o'tgan zamon keladi: أَمْسِ ذَهَبْتُ."
+  },
+  {
+   "id": "a1-mozi-13",
+   "bolim": "A1 · 15-dars",
+   "nom": "O'tgan zamon: 13 shakl",
+   "ar": "الْمَاضِي: أَنْتَ ... هُنَّ",
+   "qisqa": "O'tgan zamonda shaxs fe'l oxiridagi qo'shimcha bilan bildiriladi: ذَهَبْتَ, ذَهَبُوا, ذَهَبْنَ.",
+   "matn": [
+    "Sen / sizlar: أَنْتَ ذَهَبْتَ, أَنْتِ ذَهَبْتِ, أَنْتُمَا ذَهَبْتُمَا, أَنْتُمْ ذَهَبْتُمْ, أَنْتُنَّ ذَهَبْتُنَّ.",
+    "Ular: هُمَا ذَهَبَا (erkak), هُمَا ذَهَبَتَا (ayol), هُمْ ذَهَبُوا, هُنَّ ذَهَبْنَ.",
+    "Diqqat: نَحْنُ ذَهَبْنَا (biz bordik) ≠ هُنَّ ذَهَبْنَ (ular — ayollar — bordi).",
+    "ذَهَبُوا dagi oxirgi alif yoziladi, lekin o'qilmaydi."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Olmosh",
+     "ذَهَبَ",
+     "Ma'nosi"
+    ],
+    "qatorlar": [
+     [
+      "أَنَا",
+      "ذَهَبْتُ",
+      "bordim"
+     ],
+     [
+      "نَحْنُ",
+      "ذَهَبْنَا",
+      "bordik"
+     ],
+     [
+      "أَنْتَ",
+      "ذَهَبْتَ",
+      "bording (erkak)"
+     ],
+     [
+      "أَنْتِ",
+      "ذَهَبْتِ",
+      "bording (ayol)"
+     ],
+     [
+      "أَنْتُمَا",
+      "ذَهَبْتُمَا",
+      "ikkovingiz bordingiz"
+     ],
+     [
+      "أَنْتُمْ",
+      "ذَهَبْتُمْ",
+      "bordingizlar (erkaklar)"
+     ],
+     [
+      "أَنْتُنَّ",
+      "ذَهَبْتُنَّ",
+      "bordingizlar (ayollar)"
+     ],
+     [
+      "هُوَ",
+      "ذَهَبَ",
+      "u bordi (erkak)"
+     ],
+     [
+      "هِيَ",
+      "ذَهَبَتْ",
+      "u bordi (ayol)"
+     ],
+     [
+      "هُمَا",
+      "ذَهَبَا",
+      "ular ikkovi bordi (erkak)"
+     ],
+     [
+      "هُمَا",
+      "ذَهَبَتَا",
+      "ular ikkovi bordi (ayol)"
+     ],
+     [
+      "هُمْ",
+      "ذَهَبُوا",
+      "ular bordi (erkaklar)"
+     ],
+     [
+      "هُنَّ",
+      "ذَهَبْنَ",
+      "ular bordi (ayollar)"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "أَيْنَ ذَهَبْتُمَا أَمْسِ؟",
+     "uz": "Kecha ikkovingiz qayerga bordingiz?"
+    },
+    {
+     "ar": "نَعَمْ، هُمْ لَعِبُوا مَعِي.",
+     "uz": "Ha, ular men bilan o'ynashdi."
+    },
+    {
+     "ar": "هُنَّ نَظَّفْنَ الصَّالَةَ.",
+     "uz": "Ular (ayollar) zalni tozalashdi."
+    },
+    {
+     "ar": "مَاذَا أَكَلْتُمْ؟",
+     "uz": "Nima yedingizlar?"
+    }
+   ],
+   "eslatma": "«هُمْ ذَهَبُو» — xato: oxiriga alif yoziladi — ذَهَبُوا."
+  },
+  {
+   "id": "a1-ma-mozi",
+   "bolim": "A1 · 16-dars",
+   "nom": "O'tgan zamon inkori va so'rog'i: مَا, هَلْ",
+   "ar": "مَا + الْمَاضِي · هَلْ + الْمَاضِي",
+   "qisqa": "O'tgan zamonni inkor qilish uchun fe'l oldiga مَا qo'yiladi: ذَهَبْتُ ← مَا ذَهَبْتُ.",
+   "matn": [
+    "«مَا» o'zgarmaydi: مَا ذَهَبْنَا, مَا ذَهَبَتْ, مَا ذَهَبُوا.",
+    "So'roq: هَلْ شَاهَدْتَ الْمُبَارَاةَ؟ — نَعَمْ، شَاهَدْتُ. / لَا، مَا شَاهَدْتُ.",
+    "Uchta inkor so'zi: لَا — hozirgi zamon fe'li bilan, مَا — o'tgan zamon fe'li bilan, لَيْسَ — sifat va ot bilan."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Hozirgi zamon",
+     "O'tgan zamon",
+     "Sifat / ot"
+    ],
+    "qatorlar": [
+     [
+      "لَا أَذْهَبُ",
+      "مَا ذَهَبْتُ",
+      "هُوَ لَيْسَ كَسْلَانَ"
+     ],
+     [
+      "لَا تَلْعَبُ",
+      "مَا لَعِبَتْ",
+      "هِيَ لَيْسَتْ فِي الْبَيْتِ"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "مَا رَأَيْتُ الْكَأْسَ.",
+     "uz": "Kubokni ko'rmadim."
+    },
+    {
+     "ar": "هَلْ أَخَذْتُنَّ الْكَأْسَ؟ — لَا! مَا أَخَذْنَا الْكَأْسَ.",
+     "uz": "Kubokni sizlar oldingizmi? — Yo'q! Biz kubokni olmadik."
+    },
+    {
+     "ar": "مَا فَهِمْتُ الدَّرْسَ.",
+     "uz": "Darsni tushunmadim."
+    }
+   ],
+   "eslatma": "«أَمْسِ لَا ذَهَبْتُ» va «لَيْسَ لَعِبْنَا» — xato. To'g'risi: مَا ذَهَبْتُ, مَا لَعِبْنَا."
+  },
+  {
+   "id": "a1-hikoya",
+   "bolim": "A1 · 17-dars",
+   "nom": "Hikoya qilish: أَوَّلًا, ثُمَّ ... va fe'l + هُ / هَا",
+   "ar": "كَيْفَ نَحْكِي قِصَّةً؟",
+   "qisqa": "Voqealar tartibi: أَوَّلًا — avval, ثُمَّ — keyin, بَعْدَ ذَلِكَ — shundan so'ng, فِي النِّهَايَةِ — oxirida.",
+   "matn": [
+    "Hikoya odatda o'tgan zamonda aytiladi: أَوَّلًا فَتَحَ الْحَارِسُ الْبَابَ. ثُمَّ رَأَيْنَا سَعِيدَةَ.",
+    "Takrorlamaslik uchun otning o'rniga fe'lga olmosh qo'shimchasi qo'shiladi: ـهُ — uni (erkak jinsli ot), ـهَا — uni (ayol jinsli ot).",
+    "أَخَذْتُ الْكَأْسَ ← أَخَذْتُهَا (الْكَأْسُ ayol jinsli); رَأَيْتُ الْحَارِسَ ← رَأَيْتُهُ.",
+    "Har kungi ish — hozirgi zamon (كُلَّ يَوْمٍ أَذْهَبُ), kechagi ish — o'tgan zamon (أَمْسِ ذَهَبْتُ)."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Ot bilan",
+     "Olmosh bilan"
+    ],
+    "qatorlar": [
+     [
+      "أَخَذْتُ الْكَأْسَ.",
+      "أَخَذْتُهَا."
+     ],
+     [
+      "رَأَيْتُ الْحَارِسَ.",
+      "رَأَيْتُهُ."
+     ],
+     [
+      "فَتَحَ الصُّنْدُوقَ.",
+      "فَتَحَهُ."
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "أَوَّلًا فَتَحَ الْحَارِسُ الْبَابَ.",
+     "uz": "Avval qorovul eshikni ochdi."
+    },
+    {
+     "ar": "أَخَذْتُ الْكَأْسَ مِنَ الصَّالَةِ، وَنَظَّفْتُهَا.",
+     "uz": "Kubokni zaldan oldim va uni tozaladim."
+    },
+    {
+     "ar": "بَعْدَ ذَلِكَ نَظَرْنَا إِلَى الْكَأْسِ.",
+     "uz": "Shundan so'ng kubokka qaradik."
+    },
+    {
+     "ar": "فِي النِّهَايَةِ وَضَعْنَا الْكَأْسَ فِي الْخِزَانَةِ.",
+     "uz": "Oxirida kubokni shkafga qo'ydik."
+    }
+   ],
+   "eslatma": "Ot ayol jinsli bo'lsa ـهَا, erkak jinsli bo'lsa ـهُ qo'shiladi."
+  },
+  {
+   "id": "a1-bikam",
+   "bolim": "A1 · 19-dars",
+   "nom": "Narx: بِكَمْ ...؟ va أَلْفٌ",
+   "ar": "بِكَمْ ...؟",
+   "qisqa": "Narx so'rash: بِكَمْ هَذَا الْكِتَابُ؟ — «Bu kitob qancha turadi?» Javob بِـ bilan: بِخَمْسَةَ عَشَرَ أَلْفًا.",
+   "matn": [
+    "1000 — أَلْفٌ, 2000 — أَلْفَانِ.",
+    "3000 dan 10000 gacha son + آلَافٍ: ثَلَاثَةُ آلَافٍ, خَمْسَةُ آلَافٍ, عَشَرَةُ آلَافٍ.",
+    "11000 dan boshlab son + أَلْفًا: أَحَدَ عَشَرَ أَلْفًا, خَمْسَةَ عَشَرَ أَلْفًا, عِشْرُونَ أَلْفًا.",
+    "غَالٍ — qimmat, رَخِيصٌ — arzon. Ayol jinsida: غَالِيَةٌ, رَخِيصَةٌ."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Son",
+     "Arabcha"
+    ],
+    "qatorlar": [
+     [
+      "1000",
+      "أَلْفٌ"
+     ],
+     [
+      "2000",
+      "أَلْفَانِ"
+     ],
+     [
+      "3000",
+      "ثَلَاثَةُ آلَافٍ"
+     ],
+     [
+      "10000",
+      "عَشَرَةُ آلَافٍ"
+     ],
+     [
+      "11000",
+      "أَحَدَ عَشَرَ أَلْفًا"
+     ],
+     [
+      "15000",
+      "خَمْسَةَ عَشَرَ أَلْفًا"
+     ],
+     [
+      "20000",
+      "عِشْرُونَ أَلْفًا"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "بِكَمْ هَذَا الْكِتَابُ؟ — بِخَمْسَةَ عَشَرَ أَلْفًا.",
+     "uz": "Bu kitob qancha? — O'n besh ming."
+    },
+    {
+     "ar": "الْكِتَابُ غَالٍ، وَالْقَلَمُ رَخِيصٌ.",
+     "uz": "Kitob qimmat, ruchka esa arzon."
+    },
+    {
+     "ar": "الْحَقِيبَةُ غَالِيَةٌ، وَالْوَرْدَةُ رَخِيصَةٌ.",
+     "uz": "Sumka qimmat, atirgul esa arzon."
+    }
+   ],
+   "eslatma": "«بِخَمْسَةَ عَشَرَ آلَافٍ» va «الْحَقِيبَةُ غَالٍ» — xato. To'g'risi: بِخَمْسَةَ عَشَرَ أَلْفًا, الْحَقِيبَةُ غَالِيَةٌ."
+  },
+  {
+   "id": "a1-kam",
+   "bolim": "A1 · 20-dars",
+   "nom": "Sonlar 10–100 va كَمْ + ot",
+   "ar": "كَمْ + اسْمٌ مَنْصُوبٌ",
+   "qisqa": "كَمْ dan keyingi ot birlikda va ـًا bilan keladi: كَمْ أَخًا لَكَ؟ — «Nechta akang bor?»",
+   "matn": [
+    "O'nliklar: عِشْرُونَ (20), ثَلَاثُونَ (30), أَرْبَعُونَ (40), خَمْسُونَ (50), سِتُّونَ, سَبْعُونَ, ثَمَانُونَ, تِسْعُونَ, مِائَةٌ (100).",
+    "Murakkab son avval birlik, keyin وَ + o'nlik bilan aytiladi: ٢٥ — خَمْسَةٌ وَعِشْرُونَ (عِشْرُونَ وَخَمْسَةٌ emas).",
+    "Sondan keyingi ot: 3–10 — ko'plik, kasra bilan (ثَلَاثَةُ إِخْوَةٍ); 11–99 — birlik, ـًا bilan (ثَلَاثُونَ حَفِيدًا); 100 — birlik, kasra bilan (مِائَةُ عَامٍ).",
+    "Yosh so'rash: كَمْ عُمْرُكَ؟ — عُمْرِي سِتَّةَ عَشَرَ عَامًا."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Son",
+     "Ot shakli",
+     "Misol"
+    ],
+    "qatorlar": [
+     [
+      "3 – 10",
+      "ko'plik + ـٍ",
+      "ثَلَاثَةُ إِخْوَةٍ · عَشَرَةُ أَشْخَاصٍ"
+     ],
+     [
+      "11 – 99",
+      "birlik + ـًا",
+      "خَمْسَةٌ وَعِشْرُونَ شَخْصًا"
+     ],
+     [
+      "100",
+      "birlik + ـٍ",
+      "مِائَةُ عَامٍ"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "كَمْ طَالِبًا فِي الْفَصْلِ؟",
+     "uz": "Sinfda nechta o'quvchi bor?"
+    },
+    {
+     "ar": "عُمْرُ جَدِّي ثَمَانُونَ عَامًا.",
+     "uz": "Bobomning yoshi sakson."
+    },
+    {
+     "ar": "عُمْرُ هَذِهِ الْخَرِيطَةِ مِائَةُ عَامٍ.",
+     "uz": "Bu xaritaning yoshi yuz yil."
+    }
+   ],
+   "eslatma": "«كَمْ إِخْوَةٍ؟» — xato. To'g'risi: كَمْ أَخًا؟"
+  },
+  {
+   "id": "a1-izofa",
+   "bolim": "A1 · 21-dars",
+   "nom": "Izofa: بَيْتُ الْجَدِّ",
+   "ar": "الْإِضَافَةُ",
+   "qisqa": "Ikki ot «...ning ...i» ma'nosida birikadi: بَيْتٌ + الْجَدُّ ← بَيْتُ الْجَدِّ (boboning uyi).",
+   "matn": [
+    "Birinchi so'z «الْ» va tanvinsiz bo'ladi: بَيْتُ (الْبَيْتُ ham, بَيْتٌ ham emas).",
+    "Ikkinchi so'z oxiri kasra oladi: بَيْتُ الْجَدِّ, بَابُ الْبَيْتِ.",
+    "Ikkinchi so'z o'rniga olmosh qo'shimchasi ham kelishi mumkin: بَيْتُ الْجَدِّ = بَيْتُهُ.",
+    "ـَةٌ bilan tugagan so'zda ة ← ت: غُرْفَةٌ ← غُرْفَتُهَا, سَيَّارَةٌ ← سَيَّارَتُهُ.",
+    "«Kimning?» — ... مَنْ؟: غُرْفَةُ مَنْ هَذِهِ؟ — هَذِهِ غُرْفَةُ أَخِي."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Ot bilan",
+     "Mening ...",
+     "Olmosh bilan"
+    ],
+    "qatorlar": [
+     [
+      "بَيْتُ الْجَدِّ",
+      "بَيْتُ جَدِّي",
+      "بَيْتُهُ"
+     ],
+     [
+      "غُرْفَةُ الْبِنْتِ",
+      "غُرْفَةُ أُخْتِي",
+      "غُرْفَتُهَا"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "هَذَا مِفْتَاحُ الصُّنْدُوقِ.",
+     "uz": "Bu sandiqning kaliti."
+    },
+    {
+     "ar": "غُرْفَةُ مَنْ هَذِهِ؟ — هَذِهِ غُرْفَةُ أَخِي.",
+     "uz": "Bu kimning xonasi? — Bu akamning xonasi."
+    },
+    {
+     "ar": "فِي الصُّورَةِ فِنَاءُ الْبَيْتِ، وَبِئْرُ الْعَائِلَةِ.",
+     "uz": "Suratda uyning hovlisi va oilaning qudug'i bor."
+    }
+   ],
+   "eslatma": "«الْبَيْتُ الْجَدِّ», «غُرْفَةٌ أَخِي», «بَابُ الْبَيْتُ» — xato. To'g'risi: بَيْتُ الْجَدِّ, غُرْفَةُ أَخِي, بَابُ الْبَيْتِ."
+  },
+  {
+   "id": "a1-joy",
+   "bolim": "A1 · 22-dars",
+   "nom": "Joy bildiruvchi so'zlar: تَحْتَ, فَوْقَ, أَمَامَ ...",
+   "ar": "أَيْنَ ...؟ — ظُرُوفُ الْمَكَانِ",
+   "qisqa": "أَيْنَ الْقِطَّةُ؟ — الْقِطَّةُ تَحْتَ السَّرِيرِ. Joy so'zidan keyingi ot kasra oladi.",
+   "matn": [
+    "فِي — ichida, عَلَى — ustida, تَحْتَ — ostida, فَوْقَ — tepasida, أَمَامَ — oldida, خَلْفَ — orqasida, بَيْنَ ... وَ... — ... bilan ... orasida, بِجَانِبِ — yonida.",
+    "Ulardan keyingi ot izofadagidek kasra bilan tugaydi: تَحْتَ الطَّاوِلَةِ, بَيْنَ الْبِئْرِ وَالْجِدَارِ.",
+    "Olmosh qo'shimchasi ham qo'shiladi: تَحْتَ الْحَجَرِ ← تَحْتَهُ; أَمَامَكِ, بِجَانِبِي, خَلْفَهَا."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "So'z",
+     "Ma'nosi",
+     "Misol"
+    ],
+    "qatorlar": [
+     [
+      "تَحْتَ",
+      "ostida",
+      "الْقِطَّةُ تَحْتَ السَّرِيرِ."
+     ],
+     [
+      "فَوْقَ",
+      "tepasida",
+      "الْقِطَّةُ فَوْقَ الْخِزَانَةِ."
+     ],
+     [
+      "أَمَامَ",
+      "oldida",
+      "الْكُرْسِيُّ أَمَامَ الْخِزَانَةِ."
+     ],
+     [
+      "خَلْفَ",
+      "orqasida",
+      "الْحَدِيقَةُ خَلْفَ الْبَيْتِ."
+     ],
+     [
+      "بِجَانِبِ",
+      "yonida",
+      "الْمِصْبَاحُ بِجَانِبِ السَّرِيرِ."
+     ],
+     [
+      "بَيْنَ",
+      "orasida",
+      "الْحَجَرُ بَيْنَ الْبِئْرِ وَالْجِدَارِ."
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "الْمِصْبَاحُ بِجَانِبِ السَّرِيرِ.",
+     "uz": "Chiroq karavotning yonida."
+    },
+    {
+     "ar": "هُوَ وَضَعَ الْحَجَرَ خَلْفَ الْبِئْرِ.",
+     "uz": "U toshni quduqning orqasiga qo'ydi."
+    },
+    {
+     "ar": "تَحْتَهُ صُنْدُوقٌ صَغِيرٌ.",
+     "uz": "Uning ostida kichkina sandiq bor."
+    }
+   ],
+   "eslatma": "«تَحْتَ الطَّاوِلَةُ» — xato. To'g'risi: تَحْتَ الطَّاوِلَةِ."
+  },
+  {
+   "id": "a1-ishora",
+   "bolim": "A1 · 23-dars",
+   "nom": "Ko'rsatish olmoshlari: هَذَا — ذَلِكَ",
+   "ar": "أَسْمَاءُ الْإِشَارَةِ",
+   "qisqa": "Yaqindagi narsa uchun هَذَا / هَذِهِ (bu), uzoqdagi uchun ذَلِكَ / تِلْكَ (u, ana u).",
+   "matn": [
+    "Erkak jinsli: هَذَا الْبَابُ — ذَلِكَ الْبَابُ.",
+    "Ayol jinsli: هَذِهِ الْبَوَّابَةُ — تِلْكَ الْبَوَّابَةُ.",
+    "Ko'plik (odamlar): هَؤُلَاءِ السُّيَّاحُ — أُولَئِكَ السُّيَّاحُ.",
+    "هَذَا الْبَابُ — «bu eshik» (birikma); هَذَا بَابٌ — «bu — eshik» (to'liq gap)."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "",
+     "Yaqin",
+     "Uzoq"
+    ],
+    "qatorlar": [
+     [
+      "Erkak",
+      "هَذَا الْبَابُ",
+      "ذَلِكَ الْبَابُ"
+     ],
+     [
+      "Ayol",
+      "هَذِهِ الْبَوَّابَةُ",
+      "تِلْكَ الْبَوَّابَةُ"
+     ],
+     [
+      "Ko'plik (odamlar)",
+      "هَؤُلَاءِ السُّيَّاحُ",
+      "أُولَئِكَ السُّيَّاحُ"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "هَذَا الْبَابُ فِي الدَّفْتَرِ!",
+     "uz": "Bu eshik daftarda bor!"
+    },
+    {
+     "ar": "النَّجَّارُ رَحِيمٌ صَنَعَ ذَلِكَ الْبَابَ.",
+     "uz": "Duradgor Rahim ana u eshikni yasagan."
+    },
+    {
+     "ar": "هَؤُلَاءِ السُّيَّاحُ يُصَوِّرُونَ بَابَ جَدِّي!",
+     "uz": "Bu sayyohlar bobomning eshigini suratga olishyapti!"
+    }
+   ],
+   "eslatma": "«هَذَا السُّيَّاحُ» va «ذَلِكَ الْبَوَّابَةُ» — xato. To'g'risi: هَؤُلَاءِ السُّيَّاحُ, تِلْكَ الْبَوَّابَةُ."
+  },
+  {
+   "id": "a1-jar",
+   "bolim": "A1 · 23-dars",
+   "nom": "Old ko'makchilar (حُرُوفُ الْجَرِّ)",
+   "ar": "حُرُوفُ الْجَرِّ",
+   "qisqa": "مِنْ, إِلَى, فِي, عَلَى, عَنْ, بِـ, لِـ dan keyingi ot kasra oladi: إِلَى الْمَدْرَسَةِ.",
+   "matn": [
+    "مِنْ — -dan, إِلَى — -ga, فِي — -da, عَلَى — ustida, عَنْ — haqida, مَعَ — bilan (birga), بِـ — bilan (vosita), لِـ — uchun.",
+    "«الْ» bilan qo'shilganda: مِنْ + الْـ ← مِنَ الْ (مِنَ الْبَيْتِ), عَنْ + الْـ ← عَنِ الْ (عَنِ الْمَدِينَةِ).",
+    "لِـ + الْـ ← لِلْـ: لِلْمَدْرَسَةِ, لِلسُّيَّاحِ (لِالسُّيَّاحِ emas).",
+    "Transport bilan بِـ ishlatiladi: بِالْحَافِلَةِ — avtobusda, بِالسَّيَّارَةِ — mashinada."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Harf",
+     "Ma'nosi",
+     "Misol"
+    ],
+    "qatorlar": [
+     [
+      "مِنْ",
+      "-dan",
+      "مِنَ الْبَيْتِ"
+     ],
+     [
+      "إِلَى",
+      "-ga",
+      "إِلَى الْمَدْرَسَةِ"
+     ],
+     [
+      "فِي",
+      "-da",
+      "فِي الْمَدِينَةِ"
+     ],
+     [
+      "عَلَى",
+      "ustida",
+      "عَلَى الطَّاوِلَةِ"
+     ],
+     [
+      "عَنْ",
+      "haqida",
+      "عَنِ الْمَدِينَةِ"
+     ],
+     [
+      "مَعَ",
+      "bilan",
+      "مَعَ الْجَدِّ"
+     ],
+     [
+      "بِـ",
+      "bilan (vosita)",
+      "بِالْحَافِلَةِ"
+     ],
+     [
+      "لِـ",
+      "uchun",
+      "لِلسُّيَّاحِ"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "ذَهَبَتِ الْعَائِلَةُ بِالسَّيَّارَةِ إِلَى وَسَطِ الْمَدِينَةِ.",
+     "uz": "Oila mashinada shahar markaziga bordi."
+    },
+    {
+     "ar": "نَذْهَبُ بِالْحَافِلَةِ.",
+     "uz": "Avtobusda boramiz."
+    },
+    {
+     "ar": "هَذَا قَرِيبٌ مِنَ الْمَدْرَسَةِ.",
+     "uz": "Bu maktabga yaqin."
+    }
+   ],
+   "eslatma": "مِنْ va عَنْ «الْ» oldidan harakat oladi: مِنَ الْ, عَنِ الْ."
+  },
+  {
+   "id": "a1-kelasi",
+   "bolim": "A1 · 25-dars",
+   "nom": "Kelasi zamon: سَـ / سَوْفَ",
+   "ar": "الْمُسْتَقْبَلُ: سَـ / سَوْفَ + الْمُضَارِعُ",
+   "qisqa": "Kelasi zamon uchun hozirgi zamon fe'li oldiga سَـ yoki سَوْفَ qo'yiladi: سَأَذْهَبُ — boraman (keyin).",
+   "matn": [
+    "أَمْسِ — ذَهَبْتُ (o'tgan), الْيَوْمَ / الْآنَ — أَذْهَبُ (hozirgi), غَدًا — سَأَذْهَبُ (kelasi).",
+    "سَـ fe'lga qo'shib yoziladi: سَأَذْهَبُ, سَنَذْهَبُ. سَوْفَ alohida yoziladi: سَوْفَ أَذْهَبُ.",
+    "Vaqt so'zlari: غَدًا — ertaga, بَعْدَ غَدٍ — indinga, الْأُسْبُوعَ الْقَادِمَ — kelasi hafta, الشَّهْرَ الْقَادِمَ — kelasi oy, الْعَامَ الْقَادِمَ — kelasi yil."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Olmosh",
+     "Kelasi zamon"
+    ],
+    "qatorlar": [
+     [
+      "أَنَا",
+      "سَأَذْهَبُ"
+     ],
+     [
+      "نَحْنُ",
+      "سَنَذْهَبُ"
+     ],
+     [
+      "أَنْتَ",
+      "سَتَذْهَبُ"
+     ],
+     [
+      "أَنْتِ",
+      "سَتَذْهَبِينَ"
+     ],
+     [
+      "هُوَ",
+      "سَيَذْهَبُ"
+     ],
+     [
+      "هِيَ",
+      "سَتَذْهَبُ"
+     ],
+     [
+      "هُمْ",
+      "سَيَذْهَبُونَ"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "سَأُسَافِرُ غَدًا. = سَوْفَ أُسَافِرُ غَدًا.",
+     "uz": "Ertaga sayohatga chiqaman."
+    },
+    {
+     "ar": "فِي الْيَوْمِ الثَّانِي سَنَصْعَدُ الْجَبَلَ.",
+     "uz": "Ikkinchi kuni toqqa chiqamiz."
+    },
+    {
+     "ar": "فِي الْمَسَاءِ سَأَطْبُخُ الْبَلُوفَ لِلْجَمِيعِ!",
+     "uz": "Kechqurun hammaga palov pishiraman!"
+    }
+   ],
+   "eslatma": "«سَذَهَبْتُ» — xato: سَـ faqat hozirgi zamon fe'liga qo'shiladi."
+  },
+  {
+   "id": "a1-kana",
+   "bolim": "A1 · 26-dars",
+   "nom": "كَانَ va سَيَكُونُ: «edi» va «bo'ladi»",
+   "ar": "كَانَ — سَيَكُونُ",
+   "qisqa": "O'tgan holat uchun كَانَ (edi), kelasi holat uchun سَيَكُونُ (bo'ladi). Ulardan keyingi sifat ـًا oladi: كَانَ الطَّقْسُ حَارًّا.",
+   "matn": [
+    "Hozir: الطَّقْسُ حَارٌّ. Kecha: كَانَ الطَّقْسُ حَارًّا. Ertaga: سَيَكُونُ الطَّقْسُ حَارًّا.",
+    "Ayol jinsli ot bilan كَانَتْ: كَانَتِ الشَّمْسُ حَارَّةً.",
+    "كَانَ shakllari: كُنْتُ, كُنَّا, كُنْتَ, كُنْتِ, كَانَ, كَانَتْ, كَانُوا. Kelasi: سَأَكُونُ, سَنَكُونُ, سَيَكُونُ ...",
+    "Ob-havo: كَيْفَ الطَّقْسُ؟ — مُشْمِسٌ (quyoshli), غَائِمٌ (bulutli), مُمْطِرٌ (yomg'irli), فِيهِ رِيَاحٌ (shamolli), حَارٌّ (issiq), بَارِدٌ (sovuq)."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Olmosh",
+     "أَمْسِ",
+     "غَدًا"
+    ],
+    "qatorlar": [
+     [
+      "أَنَا",
+      "كُنْتُ",
+      "سَأَكُونُ"
+     ],
+     [
+      "نَحْنُ",
+      "كُنَّا",
+      "سَنَكُونُ"
+     ],
+     [
+      "أَنْتَ",
+      "كُنْتَ",
+      "سَتَكُونُ"
+     ],
+     [
+      "أَنْتِ",
+      "كُنْتِ",
+      "سَتَكُونِينَ"
+     ],
+     [
+      "هُوَ",
+      "كَانَ",
+      "سَيَكُونُ"
+     ],
+     [
+      "هِيَ",
+      "كَانَتْ",
+      "سَتَكُونُ"
+     ],
+     [
+      "هُمْ",
+      "كَانُوا",
+      "سَيَكُونُونَ"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "كَانَ الطَّقْسُ بَارِدًا جِدًّا.",
+     "uz": "Havo juda sovuq edi."
+    },
+    {
+     "ar": "كَانَتِ السَّمَاءُ زَرْقَاءَ، وَكَانَتِ الشَّمْسُ حَارَّةً.",
+     "uz": "Osmon moviy, quyosh issiq edi."
+    },
+    {
+     "ar": "غَدًا سَيَكُونُ الطَّقْسُ مُشْمِسًا!",
+     "uz": "Ertaga havo quyoshli bo'ladi!"
+    },
+    {
+     "ar": "كُنْتُ فِي الْبَيْتِ.",
+     "uz": "Men uyda edim."
+    }
+   ],
+   "eslatma": "«كَانَ الطَّقْسُ بَارِدٌ» — xato. To'g'risi: كَانَ الطَّقْسُ بَارِدًا."
+  },
+  {
+   "id": "a1-urid",
+   "bolim": "A1 · 27-dars",
+   "nom": "أُرِيدُ + ot va أُرِيدُ أَنْ + fe'l",
+   "ar": "أُرِيدُ أَنْ ...",
+   "qisqa": "أُرِيدُ — «istayman». Ot bilan: أُرِيدُ تَذْكِرَةً. Fe'l bilan: أُرِيدُ أَنْ أَذْهَبَ — «bormoqchiman».",
+   "matn": [
+    "أُرِيدُ dan keyingi ot ـًا oladi: أُرِيدُ غُرْفَةً.",
+    "أَنْ dan keyingi fe'l oxiri o'zgaradi: ـُ ← ـَ (أَذْهَبُ ← أَنْ أَذْهَبَ), ـِينَ ← ـِي (تَذْهَبِينَ ← أَنْ تَذْهَبِي), ـُونَ ← ـُوا (يَذْهَبُونَ ← أَنْ يَذْهَبُوا), ـَانِ ← ـَا.",
+    "أُرِيدُ va أَنْ dan keyingi fe'l bir shaxsda bo'ladi: تُرِيدِينَ أَنْ تَذْهَبِي.",
+    "Inkor: لَا أُرِيدُ أَنْ أَنَامَ — «uxlashni istamayman»."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Olmosh",
+     "أَرَادَ",
+     "أَنْ + fe'l"
+    ],
+    "qatorlar": [
+     [
+      "أَنَا",
+      "أُرِيدُ",
+      "أَنْ أَذْهَبَ"
+     ],
+     [
+      "نَحْنُ",
+      "نُرِيدُ",
+      "أَنْ نَذْهَبَ"
+     ],
+     [
+      "أَنْتَ",
+      "تُرِيدُ",
+      "أَنْ تَذْهَبَ"
+     ],
+     [
+      "أَنْتِ",
+      "تُرِيدِينَ",
+      "أَنْ تَذْهَبِي"
+     ],
+     [
+      "هُوَ",
+      "يُرِيدُ",
+      "أَنْ يَذْهَبَ"
+     ],
+     [
+      "هِيَ",
+      "تُرِيدُ",
+      "أَنْ تَذْهَبَ"
+     ],
+     [
+      "هُمْ",
+      "يُرِيدُونَ",
+      "أَنْ يَذْهَبُوا"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "أُرِيدُ تَذْكِرَةً.",
+     "uz": "Menga chipta kerak."
+    },
+    {
+     "ar": "أُرِيدُ أَنْ أَلْعَبَ بِالثَّلْجِ!",
+     "uz": "Qor o'ynamoqchiman!"
+    },
+    {
+     "ar": "نُرِيدُ أَنْ نَصْعَدَ إِلَى الْقِمَّةِ.",
+     "uz": "Cho'qqiga chiqmoqchimiz."
+    },
+    {
+     "ar": "أَنَا لَا أُرِيدُ أَنْ أَصْعَدَ.",
+     "uz": "Men chiqishni istamayman."
+    }
+   ],
+   "eslatma": "«أُرِيدُ أَنْ أَذْهَبُ» va «أُرِيدُ أَشْرَبُ» — xato. To'g'risi: أُرِيدُ أَنْ أَذْهَبَ, أُرِيدُ أَنْ أَشْرَبَ."
+  },
+  {
+   "id": "a1-amr",
+   "bolim": "A1 · 28-dars",
+   "nom": "Buyruq fe'li: اِفْعَلْ!",
+   "ar": "الْأَمْرُ",
+   "qisqa": "Buyruq hozirgi zamondan yasaladi: تَذْهَبُ ← اِذْهَبْ! (bor!), تَكْتُبُ ← اُكْتُبْ! (yoz!).",
+   "matn": [
+    "1) تَـ olib tashlanadi va oxiri sukun bo'ladi: تَذْهَبُ ← ذْهَبْ.",
+    "2) Boshi sukunli bo'lsa, oldiga اِ qo'shiladi: اِذْهَبْ, اِجْلِسْ. O'rtadagi harf damma bo'lsa — اُ: اُكْتُبْ, اُنْظُرْ.",
+    "تُـ bilan boshlangan fe'lda faqat تُـ tushadi: تُقَطِّعُ ← قَطِّعْ.",
+    "Ayolga ـِي, ko'pchilikka ـُوا qo'shiladi: اِجْلِسْ — اِجْلِسِي — اِجْلِسُوا.",
+    "Yodlang: يَأْخُذُ ← خُذْ, يَأْكُلُ ← كُلْ, يَضَعُ ← ضَعْ, تَعَالَ / تَعَالَيْ / تَعَالَوْا (kel!).",
+    "وَ yoki فَ dan keyin buyruq boshidagi alif o'qilmaydi: وَاكْتُبْ, فَاذْهَبْ."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "أَنْتَ",
+     "أَنْتِ",
+     "أَنْتُمْ"
+    ],
+    "qatorlar": [
+     [
+      "اِذْهَبْ",
+      "اِذْهَبِي",
+      "اِذْهَبُوا"
+     ],
+     [
+      "اُكْتُبْ",
+      "اُكْتُبِي",
+      "اُكْتُبُوا"
+     ],
+     [
+      "اِجْلِسْ",
+      "اِجْلِسِي",
+      "اِجْلِسُوا"
+     ],
+     [
+      "اِغْسِلْ",
+      "اِغْسِلِي",
+      "اِغْسِلُوا"
+     ],
+     [
+      "قَطِّعْ",
+      "قَطِّعِي",
+      "قَطِّعُوا"
+     ],
+     [
+      "خُذْ",
+      "خُذِي",
+      "خُذُوا"
+     ],
+     [
+      "كُلْ",
+      "كُلِي",
+      "كُلُوا"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "يَا أَوْلَادُ، اِغْسِلُوا الْأَرُزَّ.",
+     "uz": "Bolalar, guruchni yuvinglar."
+    },
+    {
+     "ar": "يَا آنَّا، قَطِّعِي الْبَصَلَ.",
+     "uz": "Anna, piyozni to'g'ra."
+    },
+    {
+     "ar": "يَا إِبْرَاهِيمُ، ضَعِ الزَّيْتَ فِي الْقِدْرِ.",
+     "uz": "Ibrohim, yog'ni qozonga sol."
+    },
+    {
+     "ar": "اِفْتَحِ الْكِتَابَ!",
+     "uz": "Kitobni och!"
+    }
+   ],
+   "eslatma": "«تَجْلِسْ!» va «يَا مَلِيكَةُ، اُكْتُبِينَ!» — xato. To'g'risi: اِجْلِسْ!, اُكْتُبِي!"
+  },
+  {
+   "id": "a1-nahy",
+   "bolim": "A1 · 29-dars",
+   "nom": "Taqiq: لَا تَفْعَلْ! va يُؤْلِمُنِي",
+   "ar": "النَّهْيُ: لَا + تَفْعَلْ",
+   "qisqa": "Biror ishni qilmaslikni aytish uchun لَا + hozirgi zamon (oxiri sukun): تَأْكُلُ ← لَا تَأْكُلْ! (yema!).",
+   "matn": [
+    "Oxiri o'zgaradi: ـُ ← ـْ (لَا تَأْكُلْ), ـِينَ ← ـِي (لَا تَأْكُلِي), ـُونَ ← ـُوا (لَا تَأْكُلُوا).",
+    "Buyruq ✔ va taqiq ✖ juftliklari: كُلْ — لَا تَأْكُلْ, اِشْرَبْ — لَا تَشْرَبْ, اِلْعَبْ — لَا تَلْعَبْ, اُخْرُجْ — لَا تَخْرُجْ.",
+    "Shifokorda: رَأْسِي يُؤْلِمُنِي — boshim og'riyapti. Ayol jinsli a'zo bilan تُؤْلِمُنِي: عَيْنِي تُؤْلِمُنِي.",
+    "Ayol jinsli a'zolar: عَيْنٌ, أُذُنٌ, سِنٌّ, يَدٌ, رِجْلٌ."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "✔ Buyruq",
+     "✖ Taqiq"
+    ],
+    "qatorlar": [
+     [
+      "كُلْ",
+      "لَا تَأْكُلْ"
+     ],
+     [
+      "اِشْرَبْ",
+      "لَا تَشْرَبْ"
+     ],
+     [
+      "اِلْعَبْ",
+      "لَا تَلْعَبْ"
+     ],
+     [
+      "اُخْرُجْ",
+      "لَا تَخْرُجْ"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "اِشْرَبْ، وَلَا تَلْعَبْ بِالثَّلْجِ الْيَوْمَ!",
+     "uz": "Ich, bugun qor o'ynama!"
+    },
+    {
+     "ar": "لَا تَأْكُلْ شَيْئًا الْيَوْمَ!",
+     "uz": "Bugun hech narsa yema!"
+    },
+    {
+     "ar": "لَا تَضَعِي مِلْحًا كَثِيرًا!",
+     "uz": "Ko'p tuz solma! (qizga)"
+    },
+    {
+     "ar": "رَأْسِي يُؤْلِمُنِي.",
+     "uz": "Boshim og'riyapti."
+    }
+   ],
+   "eslatma": "Taqiq har doim تَـ bilan boshlanadi va oxiri sukunli bo'ladi: لَا تَلْعَبْ."
+  },
+  {
+   "id": "a1-lianna",
+   "bolim": "A1 · 31-dars",
+   "nom": "Sabab: لِمَاذَا؟ — لِأَنَّ ...",
+   "ar": "لِأَنَّ",
+   "qisqa": "لِمَاذَا؟ (nega?) savoliga لِأَنَّ (chunki) bilan javob beriladi. لِأَنَّ dan keyingi ot fatha oladi: لِأَنَّ الطَّقْسَ جَمِيلٌ.",
+   "matn": [
+    "لِأَنَّ + ot (ـَ): لِأَنَّ السِّبَاقَ قَرِيبٌ.",
+    "لِأَنَّ + olmosh qo'shimchasi: لِأَنَّنِي (chunki men), لِأَنَّنَا, لِأَنَّكَ, لِأَنَّكِ, لِأَنَّهُ, لِأَنَّهَا, لِأَنَّهُمْ.",
+    "Olmosh otning jinsiga mos tanlanadi: الشِّطْرَنْجُ — لِأَنَّهُ; كُرَةُ السَّلَّةِ — لِأَنَّهَا."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Olmosh",
+     "لِأَنَّ"
+    ],
+    "qatorlar": [
+     [
+      "أَنَا",
+      "لِأَنَّنِي"
+     ],
+     [
+      "نَحْنُ",
+      "لِأَنَّنَا"
+     ],
+     [
+      "أَنْتَ",
+      "لِأَنَّكَ"
+     ],
+     [
+      "أَنْتِ",
+      "لِأَنَّكِ"
+     ],
+     [
+      "هُوَ",
+      "لِأَنَّهُ"
+     ],
+     [
+      "هِيَ",
+      "لِأَنَّهَا"
+     ],
+     [
+      "هُمْ",
+      "لِأَنَّهُمْ"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "لِمَاذَا تَرْكَبِينَ الدَّرَّاجَةَ؟ — لِأَنَّ الْهَوَاءَ جَمِيلٌ.",
+     "uz": "Nega velosiped minyapsan? — Chunki havo yaxshi."
+    },
+    {
+     "ar": "أُحِبُّ الشِّطْرَنْجَ، لِأَنَّهُ رِيَاضَةُ الرَّأْسِ.",
+     "uz": "Shaxmatni yaxshi ko'raman, chunki u aql sporti."
+    },
+    {
+     "ar": "ضَحِكَ الطُّلَّابُ، لِأَنَّ سَرْدَارَ لَا يُحِبُّ الرِّيَاضَةَ.",
+     "uz": "Talabalar kulishdi, chunki Sardor sportni yoqtirmaydi."
+    }
+   ],
+   "eslatma": "«لِأَنَّ الطَّقْسُ جَمِيلٌ» va «لِأَنَّ أُحِبُّ» — xato. To'g'risi: لِأَنَّ الطَّقْسَ جَمِيلٌ, لِأَنَّنِي أُحِبُّ."
+  },
+  {
+   "id": "a1-qiyos",
+   "bolim": "A1 · 32-dars",
+   "nom": "Qiyoslash: أَكْبَرُ مِنْ ...",
+   "ar": "اسْمُ التَّفْضِيلِ: أَفْعَلُ مِنْ",
+   "qisqa": "Qiyoslash uchun sifat أَفْعَلُ qolipiga o'tadi va مِنْ (-dan) bilan keladi: كَبِيرٌ ← أَكْبَرُ مِنْ (-dan kattaroq).",
+   "matn": [
+    "فَعِيلٌ ← أَفْعَلُ: كَبِيرٌ ← أَكْبَرُ, صَغِيرٌ ← أَصْغَرُ, طَوِيلٌ ← أَطْوَلُ, سَرِيعٌ ← أَسْرَعُ, جَمِيلٌ ← أَجْمَلُ.",
+    "أَفْعَلُ erkak va ayol uchun bir xil: الزَّرَافَةُ أَطْوَلُ مِنَ الْفِيلِ.",
+    "Yodlang: حَارٌّ ← أَحَرُّ, خَفِيفٌ ← أَخَفُّ, قَلِيلٌ ← أَقَلُّ, غَالٍ ← أَغْلَى, قَوِيٌّ ← أَقْوَى, كَثِيرٌ ← أَكْثَرُ. أَغْلَى, أَقْوَى oxiridagi «ى» «ا» deb o'qiladi.",
+    "مِنْ + olmosh: مِنِّي, مِنَّا, مِنْكَ, مِنْكِ, مِنْهُ, مِنْهَا, مِنْهُمْ."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Sifat",
+     "Qiyosiy"
+    ],
+    "qatorlar": [
+     [
+      "كَبِيرٌ",
+      "أَكْبَرُ"
+     ],
+     [
+      "صَغِيرٌ",
+      "أَصْغَرُ"
+     ],
+     [
+      "طَوِيلٌ",
+      "أَطْوَلُ"
+     ],
+     [
+      "سَرِيعٌ",
+      "أَسْرَعُ"
+     ],
+     [
+      "جَمِيلٌ",
+      "أَجْمَلُ"
+     ],
+     [
+      "قَدِيمٌ",
+      "أَقْدَمُ"
+     ],
+     [
+      "ثَقِيلٌ",
+      "أَثْقَلُ"
+     ],
+     [
+      "بَعِيدٌ",
+      "أَبْعَدُ"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "الْفِيلُ أَكْبَرُ مِنَ الْحِصَانِ.",
+     "uz": "Fil otdan kattaroq."
+    },
+    {
+     "ar": "خَالِدٌ أَسْرَعُ مِنِّي.",
+     "uz": "Xolid mendan tezroq."
+    },
+    {
+     "ar": "أَكْمَلُ أَطْوَلُ مِنْ سَرْدَارَ.",
+     "uz": "Akmal Sardordan baland bo'yliroq."
+    }
+   ],
+   "eslatma": "«أَطْوَلَةُ» va «أَسْرَعُ مِنْ أَنَا» — xato. To'g'risi: أَطْوَلُ, أَسْرَعُ مِنِّي."
+  },
+  {
+   "id": "a1-afzal",
+   "bolim": "A1 · 33-dars",
+   "nom": "Eng ...: أَطْوَلُ نَهْرٍ",
+   "ar": "الْأَفْضَلُ: أَفْعَلُ + اسْمٌ نَكِرَةٌ",
+   "qisqa": "«Eng ...» ma'nosi uchun أَفْعَلُ dan keyin tanvinsiz noaniq ot kasra bilan keladi: أَطْوَلُ نَهْرٍ — eng uzun daryo.",
+   "matn": [
+    "Uch daraja: طَوِيلٌ (uzun) ← أَطْوَلُ مِنْ (-dan uzunroq) ← أَطْوَلُ نَهْرٍ / النَّهْرُ الْأَطْوَلُ (eng uzun daryo).",
+    "أَفْعَلُ + noaniq ot (ـٍ): أَكْبَرُ مَدِينَةٍ (أَكْبَرُ الْمَدِينَةِ emas).",
+    "Yodlang: جَيِّدٌ ← أَفْضَلُ (eng yaxshi), عَالٍ ← أَعْلَى (eng baland), مُهِمٌّ ← أَهَمُّ (eng muhim).",
+    "Tartib: الْأَوَّلُ — الثَّانِي — الثَّالِثُ — الْأَخِيرُ (oxirgi)."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Sifat",
+     "Qiyosiy",
+     "Eng ..."
+    ],
+    "qatorlar": [
+     [
+      "طَوِيلٌ",
+      "أَطْوَلُ مِنْ",
+      "أَطْوَلُ نَهْرٍ"
+     ],
+     [
+      "كَبِيرٌ",
+      "أَكْبَرُ مِنْ",
+      "أَكْبَرُ مَدِينَةٍ"
+     ],
+     [
+      "سَرِيعٌ",
+      "أَسْرَعُ مِنْ",
+      "أَسْرَعُ طَالِبٍ"
+     ],
+     [
+      "جَيِّدٌ",
+      "أَفْضَلُ مِنْ",
+      "أَفْضَلُ طَبَّاخٍ"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "النِّيلُ أَطْوَلُ نَهْرٍ فِي الْعَالَمِ.",
+     "uz": "Nil — dunyodagi eng uzun daryo."
+    },
+    {
+     "ar": "«إِيفِرِسْتُ» أَعْلَى جَبَلٍ فِي الْعَالَمِ.",
+     "uz": "Everest — dunyodagi eng baland tog'."
+    },
+    {
+     "ar": "أَكْمَلُ أَسْرَعُ طَالِبٍ.",
+     "uz": "Akmal — eng tez o'quvchi."
+    }
+   ],
+   "eslatma": "«أَكْبَرُ الْمَدِينَةِ» — xato. To'g'risi: أَكْبَرُ مَدِينَةٍ yoki الْمَدِينَةُ الْأَكْبَرُ."
+  },
+  {
+   "id": "a1-marra",
+   "bolim": "A1 · 34-dars",
+   "nom": "Qanchalik tez-tez: عَادَةً, نَادِرًا, لَا ... أَبَدًا, مَرَّةً",
+   "ar": "كَمْ مَرَّةً؟",
+   "qisqa": "كَمْ مَرَّةً؟ — «Necha marta?» Javob: مَرَّةً فِي الْيَوْمِ (kuniga bir marta), مَرَّتَيْنِ فِي الْأُسْبُوعِ (haftasiga ikki marta).",
+   "matn": [
+    "دَائِمًا — doim (100%), عَادَةً — odatda (80%), أَحْيَانًا — ba'zan (50%), نَادِرًا — kamdan-kam (10%), لَا ... أَبَدًا — hech qachon (0%).",
+    "لَا ... أَبَدًا da لَا fe'l oldidan, أَبَدًا gap oxirida keladi: لَا آكُلُ السَّمَكَ أَبَدًا.",
+    "Marta: مَرَّةً (1), مَرَّتَيْنِ (2), ثَلَاثَ مَرَّاتٍ (3) + فِي الْيَوْمِ / فِي الْأُسْبُوعِ / فِي الشَّهْرِ.",
+    "كُلَّ صَبَاحٍ — har kuni ertalab, كُلَّ يَوْمٍ — har kuni."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "So'z",
+     "Ma'nosi",
+     "Foiz"
+    ],
+    "qatorlar": [
+     [
+      "دَائِمًا",
+      "doim",
+      "100%"
+     ],
+     [
+      "عَادَةً",
+      "odatda",
+      "80%"
+     ],
+     [
+      "أَحْيَانًا",
+      "ba'zan",
+      "50%"
+     ],
+     [
+      "نَادِرًا",
+      "kamdan-kam",
+      "10%"
+     ],
+     [
+      "لَا ... أَبَدًا",
+      "hech qachon",
+      "0%"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "أَنَا دَائِمًا آكُلُ الْفُطُورَ.",
+     "uz": "Men doim nonushta qilaman."
+    },
+    {
+     "ar": "أَنَا لَا آكُلُ السَّمَكَ أَبَدًا.",
+     "uz": "Men hech qachon baliq yemayman."
+    },
+    {
+     "ar": "الْآنَ يَسْتَيْقِظُ مُبَكِّرًا، وَيَجْرِي كُلَّ صَبَاحٍ.",
+     "uz": "Endi u erta uyg'onadi va har kuni ertalab yuguradi."
+    }
+   ],
+   "eslatma": "«آكُلُ السَّمَكَ أَبَدًا» — xato: أَبَدًا faqat لَا bilan keladi. «ثَلَاثُ مَرَّةٍ» ham xato — ثَلَاثَ مَرَّاتٍ."
+  },
+  {
+   "id": "a2-lam-muzori",
+   "bolim": "A2 · 1-dars",
+   "nom": "لَمْ + hozirgi zamon: o'tgan zamon inkori",
+   "ar": "لَمْ + الْمُضَارِعُ",
+   "qisqa": "لَمْ hozirgi zamon fe'lidan oldin kelib, o'tgan zamonni inkor qiladi: لَمْ أَشْرَبْ = مَا شَرِبْتُ (ichmadim).",
+   "matn": [
+    "O'tgan zamonda bir ish bo'lmaganini ikki xil aytish mumkin: مَا + o'tgan zamon (مَا شَرِبْتُ) yoki لَمْ + hozirgi zamon (لَمْ أَشْرَبْ). Ma'nosi bir xil — «ichmadim».",
+    "لَمْ dan keyin fe'l oxiri o'zgaradi: domma sukunga aylanadi (أَشْرَبُ ← لَمْ أَشْرَبْ). Nunli qo'shimchalarda nun tushadi: ـِينَ ← ـِي, ـَانِ ← ـَا, ـُونَ ← ـُوا.",
+    "Sukunli fe'ldan keyin «ال» bilan boshlangan so'z kelsa, sukun kasraga aylanadi: لَمْ أَشْرَبِ الدَّوَاءَ."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Olmosh",
+     "Hozirgi zamon",
+     "لَمْ bilan",
+     "Tarjima"
+    ],
+    "qatorlar": [
+     [
+      "أَنَا",
+      "أَشْرَبُ",
+      "لَمْ أَشْرَبْ",
+      "ichmadim"
+     ],
+     [
+      "نَحْنُ",
+      "نَشْرَبُ",
+      "لَمْ نَشْرَبْ",
+      "ichmadik"
+     ],
+     [
+      "أَنْتَ",
+      "تَشْرَبُ",
+      "لَمْ تَشْرَبْ",
+      "ichmading (erkak)"
+     ],
+     [
+      "أَنْتِ",
+      "تَشْرَبِينَ",
+      "لَمْ تَشْرَبِي",
+      "ichmading (ayol)"
+     ],
+     [
+      "هُوَ",
+      "يَشْرَبُ",
+      "لَمْ يَشْرَبْ",
+      "u ichmadi (erkak)"
+     ],
+     [
+      "هِيَ",
+      "تَشْرَبُ",
+      "لَمْ تَشْرَبْ",
+      "u ichmadi (ayol)"
+     ],
+     [
+      "هُمْ",
+      "يَشْرَبُونَ",
+      "لَمْ يَشْرَبُوا",
+      "ular ichmadi"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "لَا، لَمْ أَذْهَبْ إِلَى الطَّبِيبِ.",
+     "uz": "Yo'q, shifokorga bormadim."
+    },
+    {
+     "ar": "حَقًّا؟ لَمْ أَعْرِفْ ذَلِكَ!",
+     "uz": "Rostdanmi? Buni bilmagan ekanman!"
+    },
+    {
+     "ar": "الْأَطْفَالُ لَمْ يَغْسِلُوا أَيْدِيَهُمْ.",
+     "uz": "Bolalar qo'llarini yuvmadi."
+    },
+    {
+     "ar": "هِيَ لَمْ تَأْكُلِ الْفُطُورَ الْيَوْمَ.",
+     "uz": "U (ayol) bugun nonushta qilmadi."
+    }
+   ],
+   "eslatma": "لَمْ dan keyin o'tgan zamon fe'li kelmaydi: لَمْ أَذْهَبْ ✔, لَمْ ذَهَبْتُ ✖. Farqni eslang: أَنْ dan keyin oxiri fatha (أَنْ أَشْرَبَ), لَمْ dan keyin sukun (لَمْ أَشْرَبْ)."
+  },
+  {
+   "id": "a2-tinish",
+   "bolim": "A2 · 1-dars",
+   "nom": "Tinish belgilari va xatboshi",
+   "ar": "عَلَامَاتُ التَّرْقِيمِ",
+   "qisqa": "Arab yozuvida ham nuqta, vergul, so'roq, undov, ikki nuqta va qo'shtirnoq bor. Vergul va so'roq belgisi teskari yoziladi: ، ؟",
+   "matn": [
+    "Nuqta (.) — gap oxirida. Vergul (،) — narsalar orasida va qisqa gaplar orasida. Arabcha vergul teskari: ، (« , » emas).",
+    "So'roq belgisi (؟) — savoldan keyin, u ham teskari yoziladi. Undov (!) — xursandlik, hayrat va buyruqdan keyin.",
+    "Ikki nuqta (:) — «قَالَ» dan keyin va ro'yxatdan oldin. Qo'shtirnoq (« ») — birovning so'zi atrofida.",
+    "Har bir yangi fikr yangi xatboshida (فِقْرَةٌ) yoziladi: yangi qatordan, boshida kichik bo'sh joy qoldirib."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Belgi",
+     "Nomi",
+     "Qachon qo'yiladi"
+    ],
+    "qatorlar": [
+     [
+      ".",
+      "النُّقْطَةُ",
+      "gap oxirida"
+     ],
+     [
+      "،",
+      "الْفَاصِلَةُ",
+      "narsalar va qisqa gaplar orasida"
+     ],
+     [
+      "؟",
+      "عَلَامَةُ الِاسْتِفْهَامِ",
+      "savoldan keyin"
+     ],
+     [
+      "!",
+      "عَلَامَةُ التَّعَجُّبِ",
+      "hayrat, xursandlik, buyruqdan keyin"
+     ],
+     [
+      ":",
+      "النُّقْطَتَانِ",
+      "«قَالَ» dan keyin, ro'yxatdan oldin"
+     ],
+     [
+      "« »",
+      "عَلَامَتَا التَّنْصِيصِ",
+      "birovning so'zi atrofida"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "اِشْتَرَيْتُ عَسَلًا، وَخُبْزًا، وَحَلِيبًا.",
+     "uz": "Asal, non va sut sotib oldim."
+    },
+    {
+     "ar": "هَلْ تُحِبُّ الْعَسَلَ؟",
+     "uz": "Asalni yaxshi ko'rasanmi?"
+    },
+    {
+     "ar": "جَدَّتِي تَقُولُ دَائِمًا: «فِي الْعَسَلِ شِفَاءٌ».",
+     "uz": "Buvim doim aytadi: «Asalda shifo bor»."
+    },
+    {
+     "ar": "عَجِيبٌ جِدًّا!",
+     "uz": "Juda ajoyib!"
+    }
+   ],
+   "eslatma": "Kitobda: 1-dars — nuqta va vergul; 2-dars — so'roq va undov; 3-dars — ikki nuqta va qo'shtirnoq; 4-dars — xatboshi."
+  },
+  {
+   "id": "a2-lam-xos",
+   "bolim": "A2 · 2-dars",
+   "nom": "لَمْ + maxsus fe'llar: uzun harf tushadi",
+   "ar": "لَمْ + أَفْعَالٌ خَاصَّةٌ",
+   "qisqa": "Ichida yoki oxirida uzun harf (ا، و، ي) bo'lgan fe'llarda لَمْ dan keyin shu uzun harf tushib qoladi: يَكُونُ ← لَمْ يَكُنْ, يَنْسَى ← لَمْ يَنْسَ.",
+   "matn": [
+    "1) Uzun harf o'rtada bo'lsa, u tushadi: يَنَامُ ← لَمْ يَنَمْ, يَقُولُ ← لَمْ يَقُلْ, يَزُورُ ← لَمْ يَزُرْ, يَكُونُ ← لَمْ يَكُنْ.",
+    "2) Uzun harf oxirida bo'lsa, u tushadi, oldingi harakat qoladi: يَنْسَى ← لَمْ يَنْسَ, يَأْتِي ← لَمْ يَأْتِ, يَمْشِي ← لَمْ يَمْشِ, يَدْعُو ← لَمْ يَدْعُ.",
+    "«نَامَ» kabi fe'llarda ـِي va ـُوا qo'shimchalari bilan hech narsa tushmaydi: لَمْ تَنَامِي, لَمْ يَنَامُوا."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Fe'l",
+     "أَنَا",
+     "هُوَ",
+     "أَنْتِ",
+     "هُمْ"
+    ],
+    "qatorlar": [
+     [
+      "كَانَ (يَكُونُ)",
+      "لَمْ أَكُنْ",
+      "لَمْ يَكُنْ",
+      "لَمْ تَكُونِي",
+      "لَمْ يَكُونُوا"
+     ],
+     [
+      "نَامَ (يَنَامُ)",
+      "لَمْ أَنَمْ",
+      "لَمْ يَنَمْ",
+      "لَمْ تَنَامِي",
+      "لَمْ يَنَامُوا"
+     ],
+     [
+      "قَالَ (يَقُولُ)",
+      "لَمْ أَقُلْ",
+      "لَمْ يَقُلْ",
+      "لَمْ تَقُولِي",
+      "لَمْ يَقُولُوا"
+     ],
+     [
+      "نَسِيَ (يَنْسَى)",
+      "لَمْ أَنْسَ",
+      "لَمْ يَنْسَ",
+      "لَمْ تَنْسَيْ",
+      "لَمْ يَنْسَوْا"
+     ],
+     [
+      "أَتَى (يَأْتِي)",
+      "لَمْ آتِ",
+      "لَمْ يَأْتِ",
+      "لَمْ تَأْتِي",
+      "لَمْ يَأْتُوا"
+     ],
+     [
+      "دَعَا (يَدْعُو)",
+      "لَمْ أَدْعُ",
+      "لَمْ يَدْعُ",
+      "لَمْ تَدْعِي",
+      "لَمْ يَدْعُوا"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "لَمْ أَنَمْ جَيِّدًا أَمْسِ.",
+     "uz": "Kecha yaxshi uxlamadim."
+    },
+    {
+     "ar": "لَمْ يَكُنْ عِنْدِي وَقْتٌ.",
+     "uz": "Vaqtim bo'lmadi."
+    },
+    {
+     "ar": "لَمْ أَنْسَ الدَّوَاءَ.",
+     "uz": "Dorini unutmadim."
+    },
+    {
+     "ar": "لِمَاذَا لَمْ تَأْتِ؟",
+     "uz": "Nega kelmading?"
+    }
+   ],
+   "eslatma": "✔ لَمْ يَكُنْ — ✖ لَمْ يَكُونْ; ✔ لَمْ أَنْسَ — ✖ لَمْ أَنْسَى; ✔ لَمْ تَنَامِي — ✖ لَمْ تَنَمِي."
+  },
+  {
+   "id": "a2-qabla-bada",
+   "bolim": "A2 · 3-dars",
+   "nom": "قَبْلَ — بَعْدَ — مُنْذُ",
+   "ar": "قَبْلَ — بَعْدَ — مُنْذُ",
+   "qisqa": "قَبْلَ — «oldin», بَعْدَ — «keyin», مُنْذُ — «...dan beri». Ulardan keyingi ot kasra bilan o'qiladi.",
+   "matn": [
+    "قَبْلَ / بَعْدَ + ot: ot kasrali bo'ladi: قَبْلَ الرِّيَاضَةِ (sportdan oldin), بَعْدَ الْجَرْيِ (yugurishdan keyin).",
+    "قَبْلَ / بَعْدَ + vaqt: قَبْلَ سَاعَةٍ (bir soat oldin), بَعْدَ يَوْمَيْنِ (ikki kundan keyin).",
+    "مُنْذُ — ish qachondan beri davom etayotganini bildiradi: أَجْرِي كُلَّ يَوْمٍ مُنْذُ شَهْرَيْنِ. Savol: مُنْذُ مَتَى؟",
+    "قَبْلَ أَنْ + hozirgi zamon fe'li (oxiri fatha): قَبْلَ أَنْ أَنَامَ — uxlashdan oldin."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "So'z",
+     "Ma'nosi",
+     "Misol"
+    ],
+    "qatorlar": [
+     [
+      "قَبْلَ",
+      "oldin",
+      "قَبْلَ الْمَدْرَسَةِ"
+     ],
+     [
+      "بَعْدَ",
+      "keyin",
+      "بَعْدَ الْمُبَارَاةِ"
+     ],
+     [
+      "مُنْذُ",
+      "...dan beri",
+      "مُنْذُ سَنَةٍ"
+     ],
+     [
+      "قَبْلَ أَنْ",
+      "...dan oldin (fe'l bilan)",
+      "قَبْلَ أَنْ أَجْرِيَ"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "أَقُومُ بِالْإِحْمَاءِ قَبْلَ أَنْ أَجْرِيَ.",
+     "uz": "Yugurishdan oldin badanni qizdiraman."
+    },
+    {
+     "ar": "أَشْرَبُ الْمَاءَ قَبْلَ أَنْ أَنَامَ.",
+     "uz": "Uxlashdan oldin suv ichaman."
+    },
+    {
+     "ar": "مُنْذُ مَتَى تَسْبَحُ؟ — مُنْذُ سَنَةٍ.",
+     "uz": "Qachondan beri suzasan? — Bir yildan beri."
+    },
+    {
+     "ar": "أَجْرِي كُلَّ يَوْمٍ مُنْذُ شَهْرَيْنِ.",
+     "uz": "Ikki oydan beri har kuni yuguraman."
+    }
+   ],
+   "eslatma": "✔ مُنْذُ شَهْرَيْنِ — ✖ مِنْ شَهْرَيْنِ; ✔ قَبْلَ الرِّيَاضَةِ — ✖ قَبْلَ الرِّيَاضَةُ; ✔ قَبْلَ أَنْ أَسْبَحَ — ✖ قَبْلَ أَسْبَحُ."
+  },
+  {
+   "id": "a2-tarix",
+   "bolim": "A2 · 4-dars",
+   "nom": "Sana: oylar va tartib sonlar",
+   "ar": "التَّارِيخُ",
+   "qisqa": "Sana shunday aytiladi: tartib son + مِنْ + oy nomi: الْيَوْمُ السَّابِعُ مِنْ نُوفَمْبِرَ — bugun 7-noyabr.",
+   "matn": [
+    "Savol: مَا تَارِيخُ الْيَوْمِ؟ (Bugun nechanchi sana?) Javob: الْيَوْمُ + tartib son + مِنْ + oy.",
+    "«Qachon?» savoliga فِي + sana (kasra bilan): فِي السَّابِعِ مِنْ نُوفَمْبِرَ. Faqat oy bo'lsa: فِي نُوفَمْبِرَ.",
+    "Tartib sonlar: الْأَوَّلُ، الثَّانِي، الثَّالِثُ، الرَّابِعُ، الْخَامِسُ ... الْعَاشِرُ. 11 — الْحَادِيَ عَشَرَ, 12 — الثَّانِيَ عَشَرَ, 15 — الْخَامِسَ عَشَرَ, 20 — الْعِشْرُونَ, 21 — الْحَادِي وَالْعِشْرُونَ, 31 — الْحَادِي وَالثَّلَاثُونَ."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "№",
+     "Oy"
+    ],
+    "qatorlar": [
+     [
+      "1",
+      "يَنَايِرُ"
+     ],
+     [
+      "2",
+      "فِبْرَايِرُ"
+     ],
+     [
+      "3",
+      "مَارِسُ"
+     ],
+     [
+      "4",
+      "أَبْرِيلُ"
+     ],
+     [
+      "5",
+      "مَايُو"
+     ],
+     [
+      "6",
+      "يُونْيُو"
+     ],
+     [
+      "7",
+      "يُولْيُو"
+     ],
+     [
+      "8",
+      "أُغُسْطُسُ"
+     ],
+     [
+      "9",
+      "سِبْتَمْبِرُ"
+     ],
+     [
+      "10",
+      "أُكْتُوبَرُ"
+     ],
+     [
+      "11",
+      "نُوفَمْبِرُ"
+     ],
+     [
+      "12",
+      "دِيسَمْبِرُ"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "مَا تَارِيخُ الْيَوْمِ؟ — الْيَوْمُ السَّابِعُ مِنْ نُوفَمْبِرَ.",
+     "uz": "Bugun nechanchi sana? — Bugun 7-noyabr."
+    },
+    {
+     "ar": "مَتَى مَوْعِدُكَ؟ — فِي السَّابِعِ مِنْ نُوفَمْبِرَ.",
+     "uz": "Qabuling qachon? — 7-noyabrda."
+    },
+    {
+     "ar": "فِي أَيِّ شَهْرٍ؟ — فِي نُوفَمْبِرَ.",
+     "uz": "Qaysi oyda? — Noyabrda."
+    },
+    {
+     "ar": "فِي الْعَاشِرِ مِنْ مَارِسَ",
+     "uz": "10-martda"
+    }
+   ],
+   "eslatma": "Sanada oddiy son emas, tartib son ishlatiladi: ✔ فِي الْعَاشِرِ مِنْ مَارِسَ — ✖ فِي عَشَرَةِ مَارِسَ; ✔ الْيَوْمُ الْحَادِيَ عَشَرَ — ✖ الْيَوْمُ الْوَاحِدَ عَشَرَ."
+  },
+  {
+   "id": "a2-daraja",
+   "bolim": "A2 · 5-dars",
+   "nom": "Daraja so'zlari: جِدًّا، قَلِيلًا، إِلَى حَدٍّ مَا",
+   "ar": "جِدًّا — قَلِيلًا — إِلَى حَدٍّ مَا",
+   "qisqa": "Sifat qanchalik kuchli ekanini bildiruvchi so'zlar sifatdan KEYIN keladi: اللَّيْمُونُ حَامِضٌ جِدًّا — limon juda nordon.",
+   "matn": [
+    "Darajalar: لِلْغَايَةِ (nihoyatda) — جِدًّا (juda) — إِلَى حَدٍّ مَا (ma'lum darajada) — قَلِيلًا (sal, ozgina) — لَيْسَ ... أَبَدًا (umuman ... emas).",
+    "Bu so'zlar sifatdan keyin turadi: هُوَ حُلْوٌ جِدًّا ✔, هُوَ جِدًّا حُلْوٌ ✖.",
+    "جِدًّا sifat bilan, كَثِيرًا fe'l bilan ishlatiladi: الْعَسَلُ حُلْوٌ جِدًّا, lekin أُحِبُّ الْفَوَاكِهَ كَثِيرًا."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Daraja",
+     "So'z",
+     "Misol"
+    ],
+    "qatorlar": [
+     [
+      "100%",
+      "لِلْغَايَةِ",
+      "الْعَسَلُ حُلْوٌ لِلْغَايَةِ."
+     ],
+     [
+      "75%",
+      "جِدًّا",
+      "الشِّيبْسُ مَالِحٌ جِدًّا."
+     ],
+     [
+      "50%",
+      "إِلَى حَدٍّ مَا",
+      "الْبُرْتُقَالُ حَامِضٌ إِلَى حَدٍّ مَا."
+     ],
+     [
+      "25%",
+      "قَلِيلًا",
+      "الشَّايُ الْأَخْضَرُ مُرٌّ قَلِيلًا."
+     ],
+     [
+      "0%",
+      "لَيْسَ ... أَبَدًا",
+      "الْمَشْرُوبُ الْغَازِيُّ لَيْسَ مُفِيدًا أَبَدًا."
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "الْعَسَلُ حُلْوٌ لِلْغَايَةِ.",
+     "uz": "Asal nihoyatda shirin."
+    },
+    {
+     "ar": "الْبُرْتُقَالُ حَامِضٌ إِلَى حَدٍّ مَا.",
+     "uz": "Apelsin biroz nordon."
+    },
+    {
+     "ar": "الشَّايُ الْأَخْضَرُ مُرٌّ قَلِيلًا.",
+     "uz": "Ko'k choy salgina taxir."
+    },
+    {
+     "ar": "أُحِبُّ الْعَسَلَ كَثِيرًا.",
+     "uz": "Asalni juda yaxshi ko'raman."
+    }
+   ],
+   "eslatma": "لَيْسَ dan keyin sifat fatha-tanvin oladi: لَيْسَ مُفِيدًا أَبَدًا ✔ (لَيْسَ مُفِيدٌ ✖). Ta'mlar: حُلْوٌ — shirin, مَالِحٌ — sho'r, حَامِضٌ — nordon, مُرٌّ — taxir, حَارٌّ — achchiq (qalampirdek)."
+  },
+  {
+   "id": "a2-allazi",
+   "bolim": "A2 · 7-dars",
+   "nom": "الَّذِي — الَّتِي: «...gan / ...yotgan»",
+   "ar": "الَّذِي — الَّتِي",
+   "qisqa": "الَّذِي (muzakkar) va الَّتِي (muannas) ikki gapni bitta qiladi: الرَّجُلُ الَّذِي يَقْرَأُ جَدِّي — o'qiyotgan kishi bobom.",
+   "matn": [
+    "الَّذِي — muzakkar otdan keyin, الَّتِي — muannas otdan keyin keladi. O'zbekchada «...gan / ...yotgan» qo'shimchasiga to'g'ri keladi.",
+    "Ikki gap → bitta gap: الرَّجُلُ يَقْرَأُ. الرَّجُلُ جَدِّي. ← الرَّجُلُ الَّذِي يَقْرَأُ جَدِّي.",
+    "Ot «ال» bilan bo'lsa — الَّذِي / الَّتِي qo'yiladi; «ال» siz bo'lsa — qo'yilmaydi: رَأَيْتُ الرَّجُلَ الَّذِي يَقْرَأُ. — رَأَيْتُ رَجُلًا يَقْرَأُ.",
+    "Fe'l shu otga qaytsa, qaytuvchi olmosh qo'shiladi: الْكِتَابُ الَّذِي قَرَأْتُهُ، الْقِصَّةُ الَّتِي سَمِعْتُهَا."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Ot",
+     "So'z",
+     "Misol"
+    ],
+    "qatorlar": [
+     [
+      "muzakkar (ال bilan)",
+      "الَّذِي",
+      "الرَّجُلُ الَّذِي يَجْلِسُ فِي الْحَدِيقَةِ"
+     ],
+     [
+      "muannas (ال bilan)",
+      "الَّتِي",
+      "الْمَرْأَةُ الَّتِي تَطْبُخُ"
+     ],
+     [
+      "ال siz",
+      "—",
+      "رَجُلٌ يَقْرَأُ"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "الرَّجُلُ الَّذِي يَجْلِسُ فِي الْحَدِيقَةِ جَدِّي.",
+     "uz": "Bog'da o'tirgan kishi — bobom."
+    },
+    {
+     "ar": "الْمَرْأَةُ الَّتِي تَطْبُخُ جَدَّتِي.",
+     "uz": "Ovqat pishirayotgan ayol — buvim."
+    },
+    {
+     "ar": "الْبِنْتُ الَّتِي تُسَاعِدُ الْجَدَّةَ أُخْتِي.",
+     "uz": "Buviga yordam berayotgan qiz — singlim."
+    },
+    {
+     "ar": "الْكِتَابُ الَّذِي قَرَأْتُهُ جَمِيلٌ.",
+     "uz": "Men o'qigan kitob chiroyli."
+    }
+   ],
+   "eslatma": "الَّذِي va الَّتِي da «ل» — quyosh harfi, lam shaddali o'qiladi. ✖ الْمَرْأَةُ الَّذِي تَطْبُخُ; ✖ رَجُلٌ الَّذِي يَقْرَأُ; ✖ الْقِصَّةُ الَّتِي سَمِعْتُهُ."
+  },
+  {
+   "id": "a2-allazina",
+   "bolim": "A2 · 8-dars",
+   "nom": "الَّذِينَ: ko'p odamlar uchun",
+   "ar": "الَّذِينَ",
+   "qisqa": "Ko'p odamlar uchun الَّذِينَ ishlatiladi, undan keyingi fe'l ham ko'plikda bo'ladi: الطُّلَّابُ الَّذِينَ يَلْعَبُونَ مَعًا.",
+   "matn": [
+    "الَّذِي — bitta erkak (yoki narsa), الَّتِي — bitta ayol (yoki narsa), الَّذِينَ — ko'p odam.",
+    "الَّذِينَ faqat odamlar uchun! Narsalar ko'pligida الَّتِي ishlatiladi: الْكُتُبُ الَّتِي قَرَأْتُهَا.",
+    "Qaytuvchi olmosh: الَّذِي ... ـهُ, الَّتِي ... ـهَا, الَّذِينَ ... ـهُمْ: الْأَصْدِقَاءُ الَّذِينَ أَثِقُ بِهِمْ."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "So'z",
+     "Kim uchun",
+     "Misol"
+    ],
+    "qatorlar": [
+     [
+      "الَّذِي",
+      "bitta (muzakkar)",
+      "الصَّدِيقُ الَّذِي يُسَاعِدُنِي"
+     ],
+     [
+      "الَّتِي",
+      "bitta (muannas) / narsalar",
+      "الصَّدِيقَةُ الَّتِي تُسَاعِدُنِي"
+     ],
+     [
+      "الَّذِينَ",
+      "ko'p odamlar",
+      "الْأَصْدِقَاءُ الَّذِينَ يُسَاعِدُونَنِي"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "الْأَصْدِقَاءُ الَّذِينَ يَحْفَظُونَ السِّرَّ وَفِيُّونَ.",
+     "uz": "Sir saqlaydigan do'stlar sodiq bo'ladi."
+    },
+    {
+     "ar": "الزُّمَلَاءُ الَّذِينَ أَعْرِفُهُمْ",
+     "uz": "men taniydigan sinfdoshlar"
+    },
+    {
+     "ar": "الصَّدِيقُ الَّذِي أَثِقُ بِهِ",
+     "uz": "men ishonadigan do'st"
+    },
+    {
+     "ar": "الْكُتُبُ الَّتِي قَرَأْتُهَا",
+     "uz": "men o'qigan kitoblar"
+    }
+   ],
+   "eslatma": "✖ الطُّلَّابُ الَّذِي; ✖ الَّذِينَ يَلْعَبُ; ✖ الْكُتُبُ الَّذِينَ."
+  },
+  {
+   "id": "a2-musanna",
+   "bolim": "A2 · 9-dars",
+   "nom": "Ikkilik son (الْمُثَنَّى): ـَانِ / ـَيْنِ",
+   "ar": "الْمُثَنَّى",
+   "qisqa": "Ikkita narsa uchun otga ـَانِ yoki ـَيْنِ qo'shiladi: وَلَدٌ ← وَلَدَانِ / وَلَدَيْنِ.",
+   "matn": [
+    "ـَانِ — ega va fe'lning egasida: هُنَا وَلَدَانِ. جَاءَ وَلَدَانِ.",
+    "ـَيْنِ — to'ldiruvchida va فِي، مَعَ، قَبْلَ kabi so'zlardan keyin: رَأَيْتُ وَلَدَيْنِ، قَبْلَ سَاعَتَيْنِ.",
+    "ة bilan tugagan so'zda ة → ت bo'ladi: سَاعَةٌ ← سَاعَتَانِ. Sifat ham ikkilikda: هَاتَانِ بِنْتَانِ صَغِيرَتَانِ.",
+    "«Ular ikkovi» — هُمَا: هُمَا يَلْعَبَانِ (erkak), هُمَا تَلْعَبَانِ (ayol); «sizlar ikkovingiz» — أَنْتُمَا تَلْعَبَانِ."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Birlik",
+     "ـَانِ",
+     "ـَيْنِ"
+    ],
+    "qatorlar": [
+     [
+      "وَلَدٌ",
+      "وَلَدَانِ",
+      "وَلَدَيْنِ"
+     ],
+     [
+      "بِنْتٌ",
+      "بِنْتَانِ",
+      "بِنْتَيْنِ"
+     ],
+     [
+      "سَاعَةٌ",
+      "سَاعَتَانِ",
+      "سَاعَتَيْنِ"
+     ],
+     [
+      "تَوْأَمٌ",
+      "تَوْأَمَانِ",
+      "تَوْأَمَيْنِ"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "هَذَانِ وَلَدَانِ مُتَشَابِهَانِ.",
+     "uz": "Bular — bir-biriga o'xshash ikki bola."
+    },
+    {
+     "ar": "رَأَيْتُ وَلَدَيْنِ.",
+     "uz": "Ikki bolani ko'rdim."
+    },
+    {
+     "ar": "هُمَا يَلْعَبَانِ فِي الْمَلْعَبِ.",
+     "uz": "Ular ikkovi stadionda o'ynaydi."
+    },
+    {
+     "ar": "لَهُمَا نَفْسُ الْجِينَاتِ.",
+     "uz": "Ularning genlari bir xil."
+    }
+   ],
+   "eslatma": "Ikkilikdan keyin «اثْنَانِ» kerak emas: ✔ كِتَابَانِ — ✖ اثْنَانِ كِتَابٌ. ✖ رَأَيْتُ وَلَدَانِ."
+  },
+  {
+   "id": "a2-mozi-musanna",
+   "bolim": "A2 · 10-dars",
+   "nom": "O'tgan zamon ikkilikda: ذَهَبَا — ذَهَبَتَا — ذَهَبْتُمَا",
+   "ar": "الْمَاضِي مَعَ الْمُثَنَّى",
+   "qisqa": "Ikki kishi haqida o'tgan zamonda: هُمَا ذَهَبَا (erkaklar), هُمَا ذَهَبَتَا (ayollar), أَنْتُمَا ذَهَبْتُمَا (sizlar ikkovingiz).",
+   "matn": [
+    "هُوَ ذَهَبَ ← هُمَا ذَهَبَا; هِيَ ذَهَبَتْ ← هُمَا ذَهَبَتَا; أَنْتَ / أَنْتِ ← أَنْتُمَا ذَهَبْتُمَا; «biz ikkovimiz» — نَحْنُ ذَهَبْنَا.",
+    "Ot oldin kelsa — fe'l ikkilikda: أَنْوَرُ وَأَكْبَرُ ذَهَبَا. الْبِنْتَانِ رَتَّبَتَا الْغُرْفَةَ.",
+    "Fe'l oldin kelsa — fe'l birlikda: ذَهَبَ أَنْوَرُ وَأَكْبَرُ. رَتَّبَتِ الْبِنْتَانِ الْغُرْفَةَ.",
+    "Uch shakl: كَنَسَا (supurdi) — يَكْنُسَانِ (supuradi) — لَمْ يَكْنُسَا (supurmadi)."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Birlik",
+     "Fe'l",
+     "Ikkilik",
+     "Fe'l"
+    ],
+    "qatorlar": [
+     [
+      "هُوَ",
+      "ذَهَبَ",
+      "هُمَا (erkak)",
+      "ذَهَبَا"
+     ],
+     [
+      "هِيَ",
+      "ذَهَبَتْ",
+      "هُمَا (ayol)",
+      "ذَهَبَتَا"
+     ],
+     [
+      "أَنْتَ / أَنْتِ",
+      "ذَهَبْتَ / ذَهَبْتِ",
+      "أَنْتُمَا",
+      "ذَهَبْتُمَا"
+     ],
+     [
+      "أَنَا",
+      "ذَهَبْتُ",
+      "نَحْنُ",
+      "ذَهَبْنَا"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "أَنْوَرُ وَأَكْبَرُ ذَهَبَا.",
+     "uz": "Anvar va Akbar ketishdi."
+    },
+    {
+     "ar": "الْبِنْتَانِ رَتَّبَتَا الْغُرْفَةَ.",
+     "uz": "Ikki qiz xonani yig'ishtirdi."
+    },
+    {
+     "ar": "رَتَّبَتِ الْبِنْتَانِ الْغُرْفَةَ.",
+     "uz": "Ikki qiz xonani yig'ishtirdi (fe'l oldin)."
+    },
+    {
+     "ar": "هُمَا لَمْ يَكْنُسَا الْأَرْضَ.",
+     "uz": "Ular ikkovi polni supurmadi."
+    }
+   ],
+   "eslatma": "Nuqsonli fe'llarda: اِشْتَرَى ← اِشْتَرَيَا, اِشْتَرَتْ ← اِشْتَرَتَا. ✖ الْوَلَدَانِ ذَهَبَ; ✖ ذَهَبَا الْوَلَدَانِ."
+  },
+  {
+   "id": "a2-lan",
+   "bolim": "A2 · 11-dars",
+   "nom": "لَنْ + hozirgi zamon: kelasi zamon inkori",
+   "ar": "لَنْ + الْمُضَارِعُ",
+   "qisqa": "لَنْ kelajakda bir ish bo'lmasligini bildiradi: سَأَتَأَخَّرُ ← لَنْ أَتَأَخَّرَ (kechikmayman).",
+   "matn": [
+    "Uch inkor: لَا — hozir yoki doim (لَا أَتَأَخَّرُ), لَمْ — o'tgan zamon (لَمْ أَتَأَخَّرْ), لَنْ — kelasi zamon (لَنْ أَتَأَخَّرَ).",
+    "لَنْ bilan سَـ / سَوْفَ birga ishlatilmaydi: ✖ لَنْ سَأَنْسَى.",
+    "لَنْ dan keyin fe'l أَنْ dan keyingidek o'zgaradi: oxiri fatha (ـُ ← ـَ), ـِينَ ← ـِي, ـَانِ ← ـَا, ـُونَ ← ـُوا."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Zamon",
+     "Inkor",
+     "Tarjima"
+    ],
+    "qatorlar": [
+     [
+      "الْآنَ / دَائِمًا",
+      "لَا أَتَأَخَّرُ",
+      "kechikmayman (odatda)"
+     ],
+     [
+      "أَمْسِ",
+      "لَمْ أَتَأَخَّرْ",
+      "kechikmadim"
+     ],
+     [
+      "غَدًا",
+      "لَنْ أَتَأَخَّرَ",
+      "kechikmayman (kelajakda)"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "لَنْ أَتَأَخَّرَ غَدًا.",
+     "uz": "Ertaga kechikmayman."
+    },
+    {
+     "ar": "لَنْ أَنْسَى.",
+     "uz": "Unutmayman."
+    },
+    {
+     "ar": "أَنْتِ لَنْ تَكْسِرِي الْكُوبَ.",
+     "uz": "Sen (qiz) stakanni sindirmaysan."
+    },
+    {
+     "ar": "هُمْ لَنْ يَتَأَخَّرُوا.",
+     "uz": "Ular kechikmaydi."
+    },
+    {
+     "ar": "أَنَا آسِفٌ، أَعْتَذِرُ عَنِ التَّأَخُّرِ.",
+     "uz": "Kechirasiz, kechikkanim uchun uzr so'rayman."
+    }
+   ],
+   "eslatma": "يَنْسَى kabi fe'llarda لَنْ bilan ى o'zgarmaydi: لَنْ أَنْسَى. Uzr so'zlari: أَنَا آسِفٌ / آسِفَةٌ، أَعْتَذِرُ، لَا بَأْسَ، سَامَحْتُكَ / سَامَحْتُكِ."
+  },
+  {
+   "id": "a2-kana",
+   "bolim": "A2 · 13-dars",
+   "nom": "كَانَ + xabar: «edi»",
+   "ar": "كَانَ + الْخَبَرُ",
+   "qisqa": "كَانَ gapni o'tgan zamonga o'tkazadi; xabar fatha-tanvin oladi: الشَّارِعُ ضَيِّقٌ ← كَانَ الشَّارِعُ ضَيِّقًا (ko'cha tor edi).",
+   "matn": [
+    "كَانَ + ega (ـُ) + xabar (ـَ / ـً). Ma'nosi: «edi».",
+    "Muannas ot va narsalar ko'pligi bilan كَانَتْ: كَانَتِ الْمَدِينَةُ صَغِيرَةً، كَانَتِ الْبُيُوتُ قَدِيمَةً.",
+    "Yozilishi: ـً + ا (جَمِيلًا، كَبِيرًا); ة bo'lsa alifsiz (صَغِيرَةً); ـَاءٌ ← ـَاءً (سَمَاءً); ko'plikda ـُونَ ← ـِينَ (نَشِيطُونَ ← نَشِيطِينَ)."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Olmosh",
+     "كَانَ",
+     "Tarjima"
+    ],
+    "qatorlar": [
+     [
+      "أَنَا",
+      "كُنْتُ",
+      "edim"
+     ],
+     [
+      "نَحْنُ",
+      "كُنَّا",
+      "edik"
+     ],
+     [
+      "أَنْتَ",
+      "كُنْتَ",
+      "eding (erkak)"
+     ],
+     [
+      "أَنْتِ",
+      "كُنْتِ",
+      "eding (ayol)"
+     ],
+     [
+      "هُوَ",
+      "كَانَ",
+      "edi (erkak)"
+     ],
+     [
+      "هِيَ",
+      "كَانَتْ",
+      "edi (ayol)"
+     ],
+     [
+      "هُمَا",
+      "كَانَا",
+      "ikkovi edi"
+     ],
+     [
+      "هُمْ",
+      "كَانُوا",
+      "ular edi"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "كَانَ الشَّارِعُ ضَيِّقًا.",
+     "uz": "Ko'cha tor edi."
+    },
+    {
+     "ar": "كَانَتِ الْمَدِينَةُ صَغِيرَةً.",
+     "uz": "Shahar kichik edi."
+    },
+    {
+     "ar": "كَانَتِ الْبُيُوتُ قَدِيمَةً.",
+     "uz": "Uylar eski edi."
+    },
+    {
+     "ar": "كَانَ الْجَوُّ جَمِيلًا.",
+     "uz": "Havo yaxshi edi."
+    }
+   ],
+   "eslatma": "✖ كَانَ الْجَوُّ جَمِيلٌ; ✖ كَانَ الْمَدِينَةُ صَغِيرَةً. كَانَ xuddi لَيْسَ kabi ishlaydi: لَيْسَ الشَّارِعُ ضَيِّقًا."
+  },
+  {
+   "id": "a2-amr",
+   "bolim": "A2 · 14-dars",
+   "nom": "Buyruq fe'li (الْأَمْرُ)",
+   "ar": "الْأَمْرُ",
+   "qisqa": "Buyruq hozirgi zamondan yasaladi: تَـ olib tashlanadi, oxiri sukun bo'ladi, boshiga اِ yoki اُ qo'shiladi: تَذْهَبُ ← اِذْهَبْ.",
+   "matn": [
+    "3 qadam: 1) تَذْهَبُ dan تَـ olib tashlanadi → ذْهَبُ; 2) oxiri sukun bo'ladi → ذْهَبْ; 3) boshidagi sukun uchun alif qo'shiladi → اِذْهَبْ.",
+    "Ikkinchi harf dommali bo'lsa — اُ: تَدْخُلُ ← اُدْخُلْ, تَكْتُبُ ← اُكْتُبْ. Boshqa hollarda — اِ: تَجْلِسُ ← اِجْلِسْ.",
+    "Maxsus fe'llar: تَأْخُذُ ← خُذْ, تَأْكُلُ ← كُلْ; تَصِلُ ← صِلْ, تَقِفُ ← قِفْ; تَقُولُ ← قُلْ, تَنَامُ ← نَمْ; تَمْشِي ← اِمْشِ, تَنْسَى ← اِنْسَ.",
+    "أَنْتِ uchun ـِي, أَنْتُمْ uchun ـُوا: اِمْشِ — اِمْشِي — اِمْشُوا; قُلْ — قُولِي — قُولُوا. Taqiq: لَا + تَفْعَلْ: لَا تَعْبُرْ هُنَا!"
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Hozirgi zamon",
+     "Buyruq",
+     "Izoh"
+    ],
+    "qatorlar": [
+     [
+      "تَذْهَبُ",
+      "اِذْهَبْ",
+      "oddiy"
+     ],
+     [
+      "تَجْلِسُ",
+      "اِجْلِسْ",
+      "oddiy"
+     ],
+     [
+      "تَدْخُلُ",
+      "اُدْخُلْ",
+      "ikkinchi harf dommali → اُ"
+     ],
+     [
+      "تَأْخُذُ / تَأْكُلُ",
+      "خُذْ / كُلْ",
+      "hamza tushadi"
+     ],
+     [
+      "تَصِلُ / تَقِفُ",
+      "صِلْ / قِفْ",
+      "birinchi harf harakatli → alifsiz"
+     ],
+     [
+      "تَقُولُ / تَنَامُ",
+      "قُلْ / نَمْ",
+      "o'rtadagi uzun harf tushadi"
+     ],
+     [
+      "تَمْشِي / تَنْسَى",
+      "اِمْشِ / اِنْسَ",
+      "oxirgi uzun harf tushadi"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "خُذِ الْخَرِيطَةَ.",
+     "uz": "Xaritani ol."
+    },
+    {
+     "ar": "اِمْشِ مُسْتَقِيمًا.",
+     "uz": "To'g'riga yur."
+    },
+    {
+     "ar": "لَا تَعْبُرْ هُنَا!",
+     "uz": "Bu yerdan o'tma!"
+    },
+    {
+     "ar": "لَا تَنْسَ الْخَرِيطَةَ!",
+     "uz": "Xaritani unutma!"
+    },
+    {
+     "ar": "قِفْ عِنْدَ إِشَارَةِ الْمُرُورِ.",
+     "uz": "Svetofor oldida to'xta."
+    }
+   ],
+   "eslatma": "Gap o'rtasida buyruq alifi o'qilmaydi: وَادْخُلْ، ثُمَّ اذْهَبْ. ✖ أُؤْخُذِ الْخَرِيطَةَ; ✖ يَا تَيْمُورُ، اِمْشِي (bu shakl ayolga)."
+  },
+  {
+   "id": "a2-kull",
+   "bolim": "A2 · 15-dars",
+   "nom": "كُلُّ — بَعْضُ — أَيُّ",
+   "ar": "كُلُّ — بَعْضُ — أَيُّ",
+   "qisqa": "كُلُّ — «har / hamma», بَعْضُ — «ba'zi», أَيُّ — «qaysi?». Ulardan keyingi so'z kasra bilan o'qiladi (izofa).",
+   "matn": [
+    "كُلُّ + «ال» siz birlik = har bir: كُلُّ مُسَافِرٍ. كُلُّ + «ال» li ko'plik = hammasi: كُلُّ الْمُسَافِرِينَ. كُلُّ + «ال» li birlik = butun: كُلُّ الْيَوْمِ (kun bo'yi).",
+    "بَعْضُ + «ال» li ko'plik = ba'zi(lari): بَعْضُ الْمَقَاعِدِ فَارِغَةٌ.",
+    "أَيُّ + «ال» siz birlik = qaysi?: أَيُّ بَوَّابَةٍ؟ مِنْ أَيِّ مَطَارٍ؟",
+    "«Qachon?» javobida كُلَّ fatha bilan: كُلَّ يَوْمٍ، كُلَّ صَبَاحٍ، كُلَّ أُسْبُوعٍ، كُلَّ سَنَةٍ."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Shakl",
+     "Misol",
+     "Ma'nosi"
+    ],
+    "qatorlar": [
+     [
+      "كُلُّ + birlik (ال siz)",
+      "كُلُّ مُسَافِرٍ",
+      "har bir yo'lovchi"
+     ],
+     [
+      "كُلُّ + ko'plik (ال bilan)",
+      "كُلُّ الْمُسَافِرِينَ",
+      "hamma yo'lovchilar"
+     ],
+     [
+      "كُلُّ + birlik (ال bilan)",
+      "كُلُّ الْيَوْمِ",
+      "kun bo'yi"
+     ],
+     [
+      "بَعْضُ + ko'plik",
+      "بَعْضُ الطُّلَّابِ",
+      "ba'zi talabalar"
+     ],
+     [
+      "أَيُّ + birlik",
+      "أَيُّ بَوَّابَةٍ؟",
+      "qaysi gate?"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "كُلُّ الْمَقَاعِدِ مَحْجُوزَةٌ.",
+     "uz": "Hamma o'rindiqlar band."
+    },
+    {
+     "ar": "بَعْضُ الْمَقَاعِدِ فَارِغَةٌ.",
+     "uz": "Ba'zi o'rindiqlar bo'sh."
+    },
+    {
+     "ar": "أَيَّ مَقْعَدٍ تُرِيدُ؟",
+     "uz": "Qaysi o'rindiqni xohlaysan?"
+    },
+    {
+     "ar": "أُسَافِرُ إِلَى بُخَارَى كُلَّ صَيْفٍ.",
+     "uz": "Har yozda Buxoroga boraman."
+    }
+   ],
+   "eslatma": "✖ كُلُّ مُسَافِرٌ; ✖ بَعْضُ طَالِبٍ (to'g'risi: بَعْضُ الطُّلَّابِ)."
+  },
+  {
+   "id": "a2-ranglar",
+   "bolim": "A2 · 16-dars",
+   "nom": "Ranglar: أَفْعَلُ — فَعْلَاءُ",
+   "ar": "الْأَلْوَانُ",
+   "qisqa": "Asosiy ranglar muzakkarda أَفْعَلُ, muannasda فَعْلَاءُ shaklida bo'ladi: أَحْمَرُ — حَمْرَاءُ (qizil).",
+   "matn": [
+    "Rang otdan keyin keladi va unga moslashadi: قَمِيصٌ أَحْمَرُ، حَقِيبَةٌ حَمْرَاءُ; الْقَمِيصُ الْأَحْمَرُ، الْحَقِيبَةُ الْحَمْرَاءُ.",
+    "Boshqa ranglar ـِيٌّ / ـِيَّةٌ bilan: بُنِّيٌّ (jigarrang)، رَمَادِيٌّ (kulrang)، بُرْتُقَالِيٌّ (to'q sariq)، وَرْدِيٌّ (pushti) — xuddi أُوزْبَكِيٌّ / أُوزْبَكِيَّةٌ kabi.",
+    "Narsalar ko'pligi muannas birlik kabi: حَقَائِبُ سَوْدَاءُ.",
+    "أَفْعَلُ va فَعْلَاءُ tanvin olmaydi: حِذَاءٌ أَبْيَضُ (✖ أَبْيَضٌ)."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Rang",
+     "Muzakkar",
+     "Muannas"
+    ],
+    "qatorlar": [
+     [
+      "qizil",
+      "أَحْمَرُ",
+      "حَمْرَاءُ"
+     ],
+     [
+      "ko'k",
+      "أَزْرَقُ",
+      "زَرْقَاءُ"
+     ],
+     [
+      "yashil",
+      "أَخْضَرُ",
+      "خَضْرَاءُ"
+     ],
+     [
+      "sariq",
+      "أَصْفَرُ",
+      "صَفْرَاءُ"
+     ],
+     [
+      "qora",
+      "أَسْوَدُ",
+      "سَوْدَاءُ"
+     ],
+     [
+      "oq",
+      "أَبْيَضُ",
+      "بَيْضَاءُ"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "مَا لَوْنُ حَقِيبَتِكَ؟ — حَقِيبَتِي زَرْقَاءُ.",
+     "uz": "Sumkang qanday rangda? — Sumkam ko'k."
+    },
+    {
+     "ar": "مِظَلَّةٌ حَمْرَاءُ",
+     "uz": "qizil soyabon"
+    },
+    {
+     "ar": "حِذَاءٌ أَبْيَضُ",
+     "uz": "oq poyabzal"
+    },
+    {
+     "ar": "حَقَائِبُ سَوْدَاءُ",
+     "uz": "qora sumkalar"
+    }
+   ],
+   "eslatma": "✖ مِظَلَّةٌ حَمْرَاءٌ; ✖ حِذَاءٌ أَبْيَضٌ. Nega tanvin olmasligi keyingi darajada o'rganiladi."
+  },
+  {
+   "id": "a2-inna",
+   "bolim": "A2 · 17-dars",
+   "nom": "إِنَّ va singillari: إِنَّ، أَنَّ، لَكِنَّ، لِأَنَّ",
+   "ar": "إِنَّ وَأَخَوَاتُهَا",
+   "qisqa": "إِنَّ dan keyin ega fatha oladi, xabar dommada qoladi: الْمَدِينَةُ جَمِيلَةٌ ← إِنَّ الْمَدِينَةَ جَمِيلَةٌ.",
+   "matn": [
+    "إِنَّ — ta'kid («haqiqatan»). Undan keyingi ega (اسْمُ إِنَّ) fatha oladi, xabar (خَبَرُ إِنَّ) domma bilan qoladi.",
+    "Singillari: لَكِنَّ — lekin; لِأَنَّ — chunki; أَنَّ — «...ki, ...ekanini» (سَمِعْتُ، عَرَفْتُ، وَجَدْتُ dan keyin).",
+    "كَانَ bilan farqi: كَانَ da xabar o'zgaradi (كَانَ الْجَوُّ جَمِيلًا), إِنَّ da ega o'zgaradi (إِنَّ الْجَوَّ جَمِيلٌ).",
+    "Olmosh bilan: إِنَّهُ، إِنَّهَا، إِنَّهُمْ، لِأَنَّهُ، لَكِنَّهَا."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "So'z",
+     "Ma'nosi",
+     "Misol"
+    ],
+    "qatorlar": [
+     [
+      "إِنَّ",
+      "ta'kid (haqiqatan)",
+      "إِنَّ الْمَدِينَةَ جَمِيلَةٌ."
+     ],
+     [
+      "لَكِنَّ",
+      "lekin",
+      "خِيوَةُ صَغِيرَةٌ، لَكِنَّ تَارِيخَهَا كَبِيرٌ."
+     ],
+     [
+      "لِأَنَّ",
+      "chunki",
+      "لَا سَيَّارَاتِ هُنَاكَ لِأَنَّ الشَّوَارِعَ مَاءٌ."
+     ],
+     [
+      "أَنَّ",
+      "...ekanini",
+      "سَمِعْتُ أَنَّ الْبَتْرَاءَ وَرْدِيَّةٌ."
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "إِنَّ الْمَدِينَةَ جَمِيلَةٌ.",
+     "uz": "Shahar haqiqatan chiroyli."
+    },
+    {
+     "ar": "خِيوَةُ صَغِيرَةٌ، لَكِنَّ تَارِيخَهَا كَبِيرٌ.",
+     "uz": "Xiva kichik, lekin tarixi katta."
+    },
+    {
+     "ar": "سَمِعْتُ أَنَّ الْبَتْرَاءَ وَرْدِيَّةٌ.",
+     "uz": "Petra pushti rangda ekanini eshitdim."
+    },
+    {
+     "ar": "زُرْتُ خِيوَةَ. إِنَّهَا رَائِعَةٌ!",
+     "uz": "Xivaga bordim. U ajoyib!"
+    }
+   ],
+   "eslatma": "✖ إِنَّ الْقَلْعَةُ قَدِيمَةٌ; ✖ إِنَّ الْقَلْعَةَ قَدِيمَةً. To'g'risi: إِنَّ الْقَلْعَةَ قَدِيمَةٌ."
+  },
+  {
+   "id": "a2-afalu-min",
+   "bolim": "A2 · 19-dars",
+   "nom": "Qiyosiy daraja: أَفْعَلُ مِنْ",
+   "ar": "أَفْعَلُ مِنْ",
+   "qisqa": "Ikki narsani solishtirishda sifat أَفْعَلُ shakliga o'tadi + مِنْ: رَخِيصٌ ← أَرْخَصُ مِنْ (...dan arzonroq).",
+   "matn": [
+    "فَعِيلٌ ← أَفْعَلُ: كَبِيرٌ ← أَكْبَرُ، صَغِيرٌ ← أَصْغَرُ، رَخِيصٌ ← أَرْخَصُ، جَمِيلٌ ← أَجْمَلُ، كَثِيرٌ ← أَكْثَرُ.",
+    "أَفْعَلُ o'zgarmaydi — muzakkar uchun ham, muannas uchun ham: الطَّبَقُ أَغْلَى مِنَ الْكُوبِ. الْحَقِيبَةُ أَغْلَى مِنَ الْقُبَّعَةِ.",
+    "Maxsus so'zlar: غَالٍ ← أَغْلَى (oxiri ى); قَلِيلٌ ← أَقَلُّ, خَفِيفٌ ← أَخَفُّ (ikki bir xil harf → shadda); جَيِّدٌ ← أَحْسَنُ / أَفْضَلُ."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Sifat",
+     "أَفْعَلُ",
+     "Tarjima"
+    ],
+    "qatorlar": [
+     [
+      "كَبِيرٌ",
+      "أَكْبَرُ",
+      "kattaroq"
+     ],
+     [
+      "صَغِيرٌ",
+      "أَصْغَرُ",
+      "kichikroq"
+     ],
+     [
+      "رَخِيصٌ",
+      "أَرْخَصُ",
+      "arzonroq"
+     ],
+     [
+      "جَمِيلٌ",
+      "أَجْمَلُ",
+      "chiroyliroq"
+     ],
+     [
+      "غَالٍ",
+      "أَغْلَى",
+      "qimmatroq"
+     ],
+     [
+      "قَلِيلٌ",
+      "أَقَلُّ",
+      "kamroq"
+     ],
+     [
+      "جَيِّدٌ",
+      "أَحْسَنُ / أَفْضَلُ",
+      "yaxshiroq"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "الطَّبَقُ الصَّغِيرُ أَرْخَصُ مِنَ الْكَبِيرِ.",
+     "uz": "Kichik likopcha kattasidan arzonroq."
+    },
+    {
+     "ar": "بِكَمْ هَذَا؟ — هَذَا غَالٍ! هَلْ عِنْدَكَ أَرْخَصُ؟",
+     "uz": "Bu qancha? — Bu qimmat! Arzonrog'i bormi?"
+    },
+    {
+     "ar": "الْحَقِيبَةُ أَغْلَى مِنَ الْقُبَّعَةِ.",
+     "uz": "Sumka shlyapadan qimmatroq."
+    },
+    {
+     "ar": "سَلْمَى أَطْوَلُ مِنْ زَرِينَةَ.",
+     "uz": "Salmaning bo'yi Zarinanikidan baland."
+    }
+   ],
+   "eslatma": "✖ هَذَا أَكْثَرُ رَخِيصٌ مِنْ ذَلِكَ; ✖ سَلْمَى طُولَى مِنْ زَرِينَةَ. Bozorda: بِكَمْ هَذَا؟ — Bu qancha?; أَدْفَعُ بِالْبِطَاقَةِ — karta bilan to'layman."
+  },
+  {
+   "id": "a2-jazr",
+   "bolim": "A2 · 20-dars",
+   "nom": "Ildiz (الْجَذْرُ): joy va kasb nomlari",
+   "ar": "الْجَذْرُ",
+   "qisqa": "Ko'p arabcha so'zlarning 3 ta asl harfi — ildizi bor. Bir ildizdan bo'lgan so'zlarning ma'nosi yaqin: خُبْزٌ، يَخْبِزُ، مَخْبَزٌ، خَبَّازٌ (خ ب ز).",
+   "matn": [
+    "Ildiz — so'zning asosiy 3 harfi. Masalan: ك ت ب → كِتَابٌ، يَكْتُبُ، مَكْتَبَةٌ، كَاتِبٌ.",
+    "Joy nomi: مَـ + ildiz: مَدْرَسَةٌ (د ر س)، مَطْعَمٌ (ط ع م)، مَسْبَحٌ (س ب ح)، مَتْجَرٌ (ت ج ر)، مَخْبَزٌ (خ ب ز).",
+    "Kasb nomi — فَعَّالٌ: ikkinchi harf shaddali + ا: خَبَّازٌ، خَيَّاطٌ، حَلَّاقٌ، طَبَّاخٌ، نَجَّارٌ، طَيَّارٌ.",
+    "Lug'atda so'z ildizi bo'yicha qidiriladi: «مَكْتَبَةٌ» ni «م» dan emas, «ك ت ب» dan qidiring."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Ildiz",
+     "Ot",
+     "Fe'l",
+     "Joy",
+     "Shaxs"
+    ],
+    "qatorlar": [
+     [
+      "خ ب ز",
+      "خُبْزٌ",
+      "يَخْبِزُ",
+      "مَخْبَزٌ",
+      "خَبَّازٌ"
+     ],
+     [
+      "ط ب خ",
+      "طَبْخٌ",
+      "يَطْبُخُ",
+      "مَطْبَخٌ",
+      "طَبَّاخٌ"
+     ],
+     [
+      "ك ت ب",
+      "كِتَابٌ",
+      "يَكْتُبُ",
+      "مَكْتَبَةٌ",
+      "كَاتِبٌ"
+     ],
+     [
+      "ل ع ب",
+      "لُعْبَةٌ",
+      "يَلْعَبُ",
+      "مَلْعَبٌ",
+      "لَاعِبٌ"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "الْخَبَّازُ يَخْبِزُ الْخُبْزَ فِي الْمَخْبَزِ.",
+     "uz": "Novvoy novvoyxonada non yopadi."
+    },
+    {
+     "ar": "الطَّبَّاخُ يَطْبُخُ فِي الْمَطْبَخِ.",
+     "uz": "Oshpaz oshxonada ovqat pishiradi."
+    },
+    {
+     "ar": "اللَّاعِبُ يَلْعَبُ فِي الْمَلْعَبِ.",
+     "uz": "O'yinchi stadionda o'ynaydi."
+    },
+    {
+     "ar": "سِبَاحَةٌ — مَسْبَحٌ — يَسْبَحُ ← س ب ح",
+     "uz": "suzish — basseyn — suzadi: ildizi س ب ح"
+    }
+   ],
+   "eslatma": "Mashq: مَطْعَمٌ — طَعَامٌ ← ط ع م; عَمَلٌ — يَعْمَلُ — عَامِلٌ ← ع م ل."
+  },
+  {
+   "id": "a2-fel-foil",
+   "bolim": "A2 · 21-dars",
+   "nom": "Fe'l va ega (الْفِعْلُ وَالْفَاعِلُ): moslashuv",
+   "ar": "الْفِعْلُ وَالْفَاعِلُ",
+   "qisqa": "Fe'l egadan oldin kelsa — doim birlikda; ega oldin kelsa — fe'l egaga moslashadi: ذَهَبَ الطُّلَّابُ / الطُّلَّابُ ذَهَبُوا.",
+   "matn": [
+    "Fe'l oldin: ذَهَبَ الطَّالِبُ، ذَهَبَ الطَّالِبَانِ، ذَهَبَ الطُّلَّابُ — fe'l o'zgarmaydi.",
+    "Ot oldin: الطَّالِبُ ذَهَبَ، الطَّالِبَانِ ذَهَبَا، الطُّلَّابُ ذَهَبُوا — fe'l ikkilik yoki ko'plikka o'tadi.",
+    "Fe'l oldin kelsa ham jins saqlanadi: يَطْلُبُ الزَّبُونُ — تَطْلُبُ الزَّبُونَةُ; ذَهَبَتِ الْبَنَاتُ."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Fe'l oldin",
+     "Ot oldin"
+    ],
+    "qatorlar": [
+     [
+      "ذَهَبَ الطَّالِبُ.",
+      "الطَّالِبُ ذَهَبَ."
+     ],
+     [
+      "ذَهَبَ الطَّالِبَانِ.",
+      "الطَّالِبَانِ ذَهَبَا."
+     ],
+     [
+      "ذَهَبَ الطُّلَّابُ.",
+      "الطُّلَّابُ ذَهَبُوا."
+     ],
+     [
+      "يَشْتَرِي النَّاسُ.",
+      "النَّاسُ يَشْتَرُونَ."
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "يَشْتَرِي النَّاسُ.",
+     "uz": "Odamlar sotib oladi."
+    },
+    {
+     "ar": "تَطْلُبُ الزَّبُونَاتُ.",
+     "uz": "Xaridor ayollar buyurtma beradi."
+    },
+    {
+     "ar": "جَاءَتِ الْبِنْتُ.",
+     "uz": "Qiz keldi."
+    },
+    {
+     "ar": "الْأُمَّهَاتُ ذَهَبْنَ إِلَى السُّوقِ.",
+     "uz": "Onalar bozorga ketishdi."
+    }
+   ],
+   "eslatma": "✖ يَشْتَرُونَ النَّاسُ; ✖ الطُّلَّابُ كَتَبَ; ✖ جَاءَ الْبِنْتُ."
+  },
+  {
+   "id": "a2-afzal",
+   "bolim": "A2 · 22-dars",
+   "nom": "Orttirma daraja: أَفْعَلُ + ot («eng ...»)",
+   "ar": "الْأَفْضَلُ",
+   "qisqa": "«Eng ...» ma'nosi uchun أَفْعَلُ dan keyin ot keladi: أَفْضَلُ طَالِبٍ (eng yaxshi talaba), أَكْثَرُ النَّاسِ (odamlarning ko'pchiligi).",
+   "matn": [
+    "أَفْعَلُ مِنْ — ikkitasini solishtirish: تَيْمُورُ أَطْوَلُ مِنْ كِينْجِي. أَفْعَلُ + ot — hammasidan: تَيْمُورُ أَطْوَلُ طَالِبٍ فِي الْفَصْلِ.",
+    "3 usul: أَفْعَلُ + «ال» siz birlik (أَفْضَلُ طَالِبٍ، أَطْوَلُ نَهْرٍ); أَفْعَلُ + «ال» li ko'plik (أَكْثَرُ النَّاسِ، أَفْضَلُ الطُّلَّابِ); ot + الْ + أَفْعَلُ (الطَّالِبُ الْأَفْضَلُ).",
+    "أَفْعَلُ dan keyingi ot kasrali bo'ladi. أَفْعَلُ o'zgarmaydi: هُوَ أَفْضَلُ طَالِبٍ، هِيَ أَفْضَلُ طَالِبَةٍ."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Usul",
+     "Misol"
+    ],
+    "qatorlar": [
+     [
+      "أَفْعَلُ + birlik (ال siz)",
+      "أَفْضَلُ طَالِبٍ، أَطْوَلُ نَهْرٍ"
+     ],
+     [
+      "أَفْعَلُ + ال + ko'plik",
+      "أَكْثَرُ النَّاسِ، أَفْضَلُ الطُّلَّابِ"
+     ],
+     [
+      "ot + ال + أَفْعَلُ",
+      "الطَّالِبُ الْأَفْضَلُ"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "تَيْمُورُ أَطْوَلُ طَالِبٍ فِي الْفَصْلِ.",
+     "uz": "Taymur sinfdagi eng baland bo'yli o'quvchi."
+    },
+    {
+     "ar": "أَعْلَى جَبَلٍ فِي الْعَالَمِ: إِيفِرِسْت.",
+     "uz": "Dunyodagi eng baland tog' — Everest."
+    },
+    {
+     "ar": "أَكْبَرُ مَدِينَةٍ فِي أُوزْبَكِسْتَانَ: طَشْقَنْدُ.",
+     "uz": "O'zbekistondagi eng katta shahar — Toshkent."
+    },
+    {
+     "ar": "هِيَ أَفْضَلُ طَالِبَةٍ.",
+     "uz": "U eng yaxshi talaba qiz."
+    }
+   ],
+   "eslatma": "✖ أَكْبَرُ مَدِينَةٌ; ✖ أَطْوَلُ النَّهْرِ فِي الْعَالَمِ (to'g'risi: أَطْوَلُ نَهْرٍ فِي الْعَالَمِ)."
+  },
+  {
+   "id": "a2-an-nasb",
+   "bolim": "A2 · 23-dars",
+   "nom": "أَنْ + hozirgi zamon: أُرِيدُ أَنْ، يَجِبُ أَنْ، يُمْكِنُ أَنْ",
+   "ar": "أَنْ + الْفِعْلُ الْمُضَارِعُ",
+   "qisqa": "أُرِيدُ أَنْ (xohlayman), يَجِبُ أَنْ (kerak), يُمْكِنُ أَنْ (mumkin) dan keyin fe'l oxiri fatha bo'ladi: أَكْتُبُ ← أَنْ أَكْتُبَ.",
+   "matn": [
+    "أَنْ dan keyin oxirgi domma fathaga aylanadi: أَكْتُبُ ← أَنْ أَكْتُبَ.",
+    "Nunli qo'shimchalarda nun tushadi: تَكْتُبِينَ ← أَنْ تَكْتُبِي; تَكْتُبُونَ ← أَنْ تَكْتُبُوا; يَكْتُبَانِ ← أَنْ يَكْتُبَا.",
+    "Boshqa fe'llardan keyin ham shunday: أُحِبُّ أَنْ أَقْرَأَ، أَسْتَطِيعُ أَنْ أَسْبَحَ، أَخَافُ أَنْ أَتَأَخَّرَ."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Hozirgi zamon",
+     "أَنْ dan keyin"
+    ],
+    "qatorlar": [
+     [
+      "أَكْتُبُ",
+      "أَنْ أَكْتُبَ"
+     ],
+     [
+      "تَكْتُبِينَ",
+      "أَنْ تَكْتُبِي"
+     ],
+     [
+      "تَكْتُبُونَ",
+      "أَنْ تَكْتُبُوا"
+     ],
+     [
+      "يَكْتُبَانِ",
+      "أَنْ يَكْتُبَا"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "أُرِيدُ أَنْ أَشْتَرِيَ هَدِيَّةً.",
+     "uz": "Sovg'a sotib olmoqchiman."
+    },
+    {
+     "ar": "يَجِبُ أَنْ نُغَلِّفَ الْهَدِيَّةَ.",
+     "uz": "Sovg'ani o'rashimiz kerak."
+    },
+    {
+     "ar": "يُمْكِنُ أَنْ أَصْنَعَ أَلْبُومًا.",
+     "uz": "Albom yasashim mumkin."
+    },
+    {
+     "ar": "يَجِبُ أَنْ تَدْرُسُوا.",
+     "uz": "Sizlar o'qishingiz kerak."
+    }
+   ],
+   "eslatma": "يَشْتَرِي kabi fe'llarda ي fatha oladi: ✔ أَنْ أَشْتَرِيَ — ✖ أَنْ أَشْتَرِي. ✖ يَجِبُ أَنْ تَدْرُسُونَ."
+  },
+  {
+   "id": "a2-sara",
+   "bolim": "A2 · 25-dars",
+   "nom": "صَارَ va أَصْبَحَ: «bo'ldi, aylandi»",
+   "ar": "صَارَ وَأَصْبَحَ",
+   "qisqa": "صَارَ va أَصْبَحَ xuddi كَانَ kabi ishlaydi: ega dommali, xabar fathali. Ma'nosi — o'zgarish: صَارَ أَخِي مُتَرْجِمًا (akam tarjimon bo'ldi).",
+   "matn": [
+    "كَانَ — avval qanday edi; صَارَ / أَصْبَحَ — keyin nimaga aylandi: كَانَ أَخِي طَالِبًا. صَارَ أَخِي مُتَرْجِمًا.",
+    "Hozirgi zamoni: أَصِيرُ، يَصِيرُ — أُصْبِحُ، يُصْبِحُ: سَأُصْبِحُ طَبِيبًا.",
+    "Ko'plikda xabar ـُونَ ← ـِينَ bo'ladi: الطُّلَّابُ نَاجِحُونَ ← أَصْبَحَ الطُّلَّابُ نَاجِحِينَ."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Olmosh",
+     "صَارَ",
+     "أَصْبَحَ"
+    ],
+    "qatorlar": [
+     [
+      "أَنَا",
+      "صِرْتُ",
+      "أَصْبَحْتُ"
+     ],
+     [
+      "أَنْتَ",
+      "صِرْتَ",
+      "أَصْبَحْتَ"
+     ],
+     [
+      "أَنْتِ",
+      "صِرْتِ",
+      "أَصْبَحْتِ"
+     ],
+     [
+      "هُوَ",
+      "صَارَ",
+      "أَصْبَحَ"
+     ],
+     [
+      "هِيَ",
+      "صَارَتْ",
+      "أَصْبَحَتْ"
+     ],
+     [
+      "هُمْ",
+      "صَارُوا",
+      "أَصْبَحُوا"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "صَارَ الْجَوُّ بَارِدًا.",
+     "uz": "Havo sovuq bo'lib qoldi."
+    },
+    {
+     "ar": "أَصْبَحَتْ طَبِيبَةً.",
+     "uz": "U shifokor bo'ldi."
+    },
+    {
+     "ar": "سَأُصْبِحُ طَبِيبًا.",
+     "uz": "Men shifokor bo'laman."
+    },
+    {
+     "ar": "ثُمَّ صَارَتْ جَرَّاحَةً مَشْهُورَةً.",
+     "uz": "Keyin u mashhur jarroh bo'ldi."
+    }
+   ],
+   "eslatma": "✖ صَارَ الْجَوُّ بَارِدٌ; ✖ أَصْبَحَتْ طَبِيبَةٌ."
+  },
+  {
+   "id": "a2-laysa",
+   "bolim": "A2 · 26-dars",
+   "nom": "لَيْسَ: «... emas»",
+   "ar": "لَيْسَ",
+   "qisqa": "لَيْسَ hozirgi zamonda inkor qiladi va كَانَ kabi ishlaydi: الْعَمَلُ سَهْلٌ ← لَيْسَ الْعَمَلُ سَهْلًا (ish oson emas).",
+   "matn": [
+    "لَيْسَ + ega (ـُ) + xabar (ـً). Ma'nosi: «... emas».",
+    "لَيْسَ shakli o'tgan zamon fe'liga o'xshaydi, lekin ma'nosi hozirgi zamon; uning hozirgi zamon shakli yo'q.",
+    "Farqi: لَيْسَ + ot / sifat (لَيْسَ الرُّوبُوتُ إِنْسَانًا); لَا + hozirgi zamon fe'li (لَا يَضْحَكُ); لَمْ + hozirgi zamon — o'tgan zamon inkori (لَمْ تَكُنْ)."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Birlik",
+     "Ko'plik"
+    ],
+    "qatorlar": [
+     [
+      "أَنَا لَسْتُ",
+      "نَحْنُ لَسْنَا"
+     ],
+     [
+      "أَنْتَ لَسْتَ",
+      "أَنْتُمْ لَسْتُمْ"
+     ],
+     [
+      "أَنْتِ لَسْتِ",
+      "أَنْتُنَّ لَسْتُنَّ"
+     ],
+     [
+      "هُوَ لَيْسَ",
+      "هُمْ لَيْسُوا"
+     ],
+     [
+      "هِيَ لَيْسَتْ",
+      "هُنَّ لَسْنَ"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "لَسْتُ مُتَأَكِّدًا.",
+     "uz": "Ishonchim komil emas."
+    },
+    {
+     "ar": "هِيَ لَيْسَتْ طَبِيبَةً.",
+     "uz": "U shifokor emas."
+    },
+    {
+     "ar": "لَيْسَ الرُّوبُوتُ إِنْسَانًا.",
+     "uz": "Robot inson emas."
+    },
+    {
+     "ar": "لَيْسَ الْعَمَلُ سَهْلًا.",
+     "uz": "Ish oson emas."
+    }
+   ],
+   "eslatma": "✖ لَسْتُ مُتَأَكِّدٌ; ✖ هِيَ لَيْسَ طَبِيبَةً. Yozilishi: مُتَأَكِّدٌ ← مُتَأَكِّدًا, طَبِيبَةٌ ← طَبِيبَةً (ة bo'lsa alifsiz)."
+  },
+  {
+   "id": "a2-kaanna-layta",
+   "bolim": "A2 · 27-dars",
+   "nom": "كَأَنَّ «go'yo» va لَيْتَ «qani endi»",
+   "ar": "كَأَنَّ وَلَيْتَ",
+   "qisqa": "كَأَنَّ — o'xshatish («go'yo»), لَيْتَ — orzu («qani endi»). Ikkalasi إِنَّ kabi: ega fathali, xabar dommali.",
+   "matn": [
+    "كَأَنَّ الْمَقْهَى بَيْتٌ. — Kafe go'yo uydek.",
+    "لَيْتَ الصَّيْفَ طَوِيلٌ. — Qani endi yoz uzun bo'lsa.",
+    "Olmosh bilan: كَأَنِّي، كَأَنَّكَ، كَأَنَّكِ، كَأَنَّهُ، كَأَنَّهَا، كَأَنَّهُمْ; لَيْتَنِي، لَيْتَكَ، لَيْتَكِ، لَيْتَهُ، لَيْتَهَا، لَيْتَهُمْ.",
+    "Endi ikki oila: كَانَ، صَارَ، أَصْبَحَ، لَيْسَ — xabar mansub; إِنَّ، لَكِنَّ، كَأَنَّ، لَيْتَ — ega mansub."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "So'z",
+     "Ma'nosi",
+     "Misol"
+    ],
+    "qatorlar": [
+     [
+      "كَأَنَّ",
+      "o'xshatish (go'yo)",
+      "كَأَنَّ الْمَقْهَى بَيْتٌ."
+     ],
+     [
+      "لَيْتَ",
+      "orzu (qani endi)",
+      "لَيْتَ الصَّيْفَ طَوِيلٌ."
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "كَأَنَّ الْمَقْهَى بَيْتٌ.",
+     "uz": "Kafe go'yo uydek."
+    },
+    {
+     "ar": "لَيْتَ الصَّيْفَ طَوِيلٌ.",
+     "uz": "Qani endi yoz uzun bo'lsa."
+    },
+    {
+     "ar": "لَيْتَ الْأَجْرَ كَبِيرٌ.",
+     "uz": "Qani endi ish haqi katta bo'lsa."
+    },
+    {
+     "ar": "إِنَّ الْجَوَّ حَارٌّ.",
+     "uz": "Havo haqiqatan issiq."
+    }
+   ],
+   "eslatma": "✖ لَيْتَ الصَّيْفُ طَوِيلٌ; ✖ كَأَنَّ الْمَقْهَى بَيْتًا."
+  },
+  {
+   "id": "a2-kana-axavot",
+   "bolim": "A2 · 28-dars",
+   "nom": "كَانَ va singillari: كَانَ، صَارَ، أَصْبَحَ، لَيْسَ",
+   "ar": "كَانَ وَأَخَوَاتُهَا",
+   "qisqa": "To'rttalasida ham xabar fathali (mansub) bo'ladi: كَانَ الْبَيْتُ ضَيِّقًا، صَارَ الْمَشْغَلُ كَبِيرًا، أَصْبَحَتِ الْجَدَّةُ غَنِيَّةً، لَيْسَ النَّجَاحُ سَهْلًا.",
+   "matn": [
+    "Bir hikoya uch gapda: كَانَتْ خَيَّاطَةً (tikuvchi edi) → أَصْبَحَتْ صَاحِبَةَ مَشْغَلٍ (ustaxona egasi bo'ldi) → لَيْسَتْ فَقِيرَةً (endi kambag'al emas).",
+    "لَمْ يَكُنْ = مَا كَانَ: لَمْ يَكُنْ عِنْدَهَا مَالٌ. — Uning puli yo'q edi.",
+    "كَانَ + hozirgi zamon — o'tmishdagi odat: كَانَتْ تَخِيطُ كُلَّ يَوْمٍ. — U har kuni tikar edi.",
+    "Ko'plikda: كَانَ الْعُمَّالُ فَخُورِينَ (✖ فَخُورُونَ)."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Fe'l",
+     "Misol",
+     "Tarjima"
+    ],
+    "qatorlar": [
+     [
+      "كَانَ",
+      "كَانَ الْبَيْتُ ضَيِّقًا.",
+      "Uy tor edi."
+     ],
+     [
+      "صَارَ",
+      "صَارَ الْمَشْغَلُ كَبِيرًا.",
+      "Ustaxona katta bo'ldi."
+     ],
+     [
+      "أَصْبَحَ",
+      "أَصْبَحَتِ الْجَدَّةُ غَنِيَّةً.",
+      "Buvi boy bo'lib qoldi."
+     ],
+     [
+      "لَيْسَ",
+      "لَيْسَ النَّجَاحُ سَهْلًا.",
+      "Muvaffaqiyat oson emas."
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "كَانَ الْبَيْتُ ضَيِّقًا.",
+     "uz": "Uy tor edi."
+    },
+    {
+     "ar": "أَصْبَحَتِ الْجَدَّةُ غَنِيَّةً.",
+     "uz": "Buvi boy bo'lib qoldi."
+    },
+    {
+     "ar": "لَمْ يَكُنْ عِنْدَهَا مَالٌ.",
+     "uz": "Uning puli yo'q edi."
+    },
+    {
+     "ar": "كَانَ الْعُمَّالُ فَخُورِينَ.",
+     "uz": "Ishchilar faxrlanishar edi."
+    }
+   ],
+   "eslatma": "Qo'shilib yoziladi: عَنْ + مَنْ = عَمَّنْ، مِنْ + مَنْ = مِمَّنْ، عَنْ + مَا = عَمَّا، مِنْ + مَا = مِمَّا. Misol: مِمَّنْ هَذِهِ الرِّسَالَةُ؟ — Bu xat kimdan?"
+  },
+  {
+   "id": "a2-mustaqbal",
+   "bolim": "A2 · 29-dars",
+   "nom": "Kelasi zamon: سَـ / سَوْفَ va لَنْ",
+   "ar": "الْمُسْتَقْبَلُ وَ«لَنْ»",
+   "qisqa": "Kelajak: سَـ / سَوْفَ + hozirgi zamon (سَأَكْتُبُ — yozaman). Uning inkori: لَنْ + oxiri fatha (لَنْ أَكْتُبَ — yozmayman).",
+   "matn": [
+    "سَأَكْتُبُ = سَوْفَ أَكْتُبُ — yozaman (kelajakda).",
+    "لَنْ dan keyin fe'l xuddi أَنْ dan keyingidek: domma → fatha, nun tushadi: سَتَتْرُكِينَ ← لَنْ تَتْرُكِي; سَيَفْتَحُونَ ← لَنْ يَفْتَحُوا.",
+    "أَنْ va لَنْ — opa-singil: أُرِيدُ أَنْ أُسَافِرَ. — لَنْ أُسَافِرَ."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "",
+     "O'tgan",
+     "Hozirgi",
+     "Kelasi"
+    ],
+    "qatorlar": [
+     [
+      "Tasdiq",
+      "كَتَبْتُ",
+      "أَكْتُبُ",
+      "سَأَكْتُبُ"
+     ],
+     [
+      "Inkor",
+      "مَا كَتَبْتُ / لَمْ أَكْتُبْ",
+      "لَا أَكْتُبُ",
+      "لَنْ أَكْتُبَ"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "لَنْ أَسْتَسْلِمَ.",
+     "uz": "Taslim bo'lmayman."
+    },
+    {
+     "ar": "لَنْ يَتْرُكُوا الرِّيَاضَةَ.",
+     "uz": "Ular sportni tashlamaydi."
+    },
+    {
+     "ar": "سَأَكْتُبُ رِسَالَةً إِلَى نَفْسِي.",
+     "uz": "O'zimga xat yozaman."
+    },
+    {
+     "ar": "أُرِيدُ أَنْ أُسَافِرَ.",
+     "uz": "Sayohat qilmoqchiman."
+    }
+   ],
+   "eslatma": "✖ لَنْ أَسْتَسْلِمُ; ✖ لَنْ يَتْرُكُونَ الرِّيَاضَةَ; ✖ لَنْ سَأَنْسَى."
+  },
+  {
+   "id": "a2-taajjub",
+   "bolim": "A2 · 31-dars",
+   "nom": "Hayrat: مَا أَفْعَلَ ...!",
+   "ar": "مَا أَفْعَلَ!",
+   "qisqa": "Hayratni bildirish: مَا + أَفْعَلَ + ot (fatha bilan) + !: مَا أَجْمَلَ الْمَنْظَرَ! — Manzara naqadar go'zal!",
+   "matn": [
+    "Uch daraja (takror): عَالٍ — أَعْلَى مِنْ — أَعْلَى قِمَّةٍ: «تْشِيمْغَانُ» عَالٍ. «فُوجِي» أَعْلَى مِنْ «تْشِيمْغَانَ». «إِفِرِسْتُ» أَعْلَى قِمَّةٍ فِي الْعَالَمِ.",
+    "Yangi: الْمَنْظَرُ جَمِيلٌ جِدًّا ← مَا أَجْمَلَ الْمَنْظَرَ!",
+    "Qolip: مَا + أَفْعَلَ (oxiri fatha) + ot (mansub, fatha) + !"
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Sifat",
+     "أَفْعَلُ مِنْ",
+     "أَفْعَلُ + ot",
+     "Hayrat"
+    ],
+    "qatorlar": [
+     [
+      "جَمِيلٌ",
+      "أَجْمَلُ مِنْ",
+      "أَجْمَلُ مَكَانٍ",
+      "مَا أَجْمَلَ الْمَكَانَ!"
+     ],
+     [
+      "عَالٍ",
+      "أَعْلَى مِنْ",
+      "أَعْلَى قِمَّةٍ",
+      "مَا أَعْلَى الْجَبَلَ!"
+     ],
+     [
+      "بَارِدٌ",
+      "أَبْرَدُ مِنْ",
+      "أَبْرَدُ مَاءٍ",
+      "مَا أَبْرَدَ الْمَاءَ!"
+     ],
+     [
+      "نَقِيٌّ",
+      "أَنْقَى مِنْ",
+      "أَنْقَى هَوَاءٍ",
+      "مَا أَنْقَى الْهَوَاءَ!"
+     ],
+     [
+      "صَعْبٌ",
+      "أَصْعَبُ مِنْ",
+      "أَصْعَبُ طَرِيقٍ",
+      "مَا أَصْعَبَ الطَّرِيقَ!"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "مَا أَجْمَلَ الْمَنْظَرَ!",
+     "uz": "Manzara naqadar go'zal!"
+    },
+    {
+     "ar": "مَا أَبْرَدَ الْمَاءَ!",
+     "uz": "Suv naqadar sovuq!"
+    },
+    {
+     "ar": "مَا أَجْمَلَ الشَّلَّالَ!",
+     "uz": "Sharshara naqadar chiroyli!"
+    },
+    {
+     "ar": "سَلْمَى أَشْجَعُ طَالِبَةٍ.",
+     "uz": "Salma eng jasur o'quvchi qiz."
+    }
+   ],
+   "eslatma": "✖ هَذَا الْجَبَلُ أَكْثَرُ عَالٍ مِنْ ذَلِكَ; ✖ سَلْمَى أَشْجَعُ الطَّالِبَةِ; ✖ مَا الْأَجْمَلُ الشَّلَّالَ!"
+  },
+  {
+   "id": "a2-ikki-oila",
+   "bolim": "A2 · 32-dars",
+   "nom": "Ikki oila: كَانَ va إِنَّ (takror)",
+   "ar": "كَانَ وَإِنَّ — مُرَاجَعَةٌ",
+   "qisqa": "كَانَ oilasida xabar o'zgaradi (ـً), إِنَّ oilasida ega o'zgaradi (ـَ): كَانَ الْعَدَدُ قَلِيلًا / إِنَّ الْعَدَدَ قَلِيلٌ.",
+   "matn": [
+    "كَانَ وَأَخَوَاتُهَا: كَانَ، صَارَ، أَصْبَحَ، لَيْسَ — ega marfu' (ـُ), xabar mansub (ـً).",
+    "إِنَّ وَأَخَوَاتُهَا: إِنَّ، أَنَّ، لَكِنَّ، لِأَنَّ، كَأَنَّ، لَيْتَ — ega mansub (ـَ), xabar marfu' (ـُ).",
+    "Olmosh bilan: كَانَ ← كَانَتْ، كَانُوا; إِنَّ ← إِنَّهُ، إِنَّهَا; لِأَنَّ ← لِأَنَّهُمْ; لَكِنَّ ← لَكِنَّهُ."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Oila",
+     "So'zlar",
+     "Ega",
+     "Xabar"
+    ],
+    "qatorlar": [
+     [
+      "كَانَ وَأَخَوَاتُهَا",
+      "كَانَ، صَارَ، أَصْبَحَ، لَيْسَ",
+      "marfu' (ـُ)",
+      "mansub (ـً)"
+     ],
+     [
+      "إِنَّ وَأَخَوَاتُهَا",
+      "إِنَّ، أَنَّ، لَكِنَّ، لِأَنَّ، كَأَنَّ، لَيْتَ",
+      "mansub (ـَ)",
+      "marfu' (ـُ)"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "الْعَدَدُ قَلِيلٌ.",
+     "uz": "Soni kam."
+    },
+    {
+     "ar": "كَانَ الْعَدَدُ قَلِيلًا.",
+     "uz": "Soni kam edi."
+    },
+    {
+     "ar": "إِنَّ الْعَدَدَ قَلِيلٌ.",
+     "uz": "Soni haqiqatan kam."
+    },
+    {
+     "ar": "لِأَنَّ الصَّيَّادِينَ كَثِيرُونَ.",
+     "uz": "Chunki ovchilar ko'p."
+    },
+    {
+     "ar": "أَصْبَحَ النَّمِرُ مُنْقَرِضًا.",
+     "uz": "Qoplon yo'qolib ketdi."
+    }
+   ],
+   "eslatma": "✖ لِأَنَّ الصَّيَّادُونَ كَثِيرُونَ; ✖ أَصْبَحَ النَّمِرُ مُنْقَرِضٌ."
+  },
+  {
+   "id": "a2-linafal",
+   "bolim": "A2 · 33-dars",
+   "nom": "اِفْعَلْ — لَا تَفْعَلْ — لِنَفْعَلْ",
+   "ar": "اِفْعَلْ — لَا تَفْعَلْ — لِنَفْعَلْ",
+   "qisqa": "Buyruq (اِفْعَلْ), taqiq (لَا تَفْعَلْ) va «keling, ...aylik» ma'nosidagi لِنَفْعَلْ: لِنَحْمِ الْأَرْضَ! — Keling, Yerni asraylik!",
+   "matn": [
+    "Taqiqda لَا xuddi لَمْ kabi ishlaydi: oxirgi uzun harf tushadi — تَرْمِي ← لَا تَرْمِ, تَنْسَى ← لَا تَنْسَ.",
+    "Yangi: لِـ + نَفْعَلْ = «keling, ...aylik!»: نَعْمَلُ ← لِنَعْمَلْ مَعًا! نَبْدَأُ ← لِنَبْدَأْ! نَحْمِي ← لِنَحْمِ الْأَرْضَ! Fe'l oxiri لَمْ dagidek bo'ladi.",
+    "Maslahat: يَجِبُ أَنْ / مِنَ الْمُهِمِّ أَنْ / مَمْنُوعٌ أَنْ + fe'l (oxiri fatha): يَجِبُ أَنْ نُوَفِّرَ الْمَاءَ."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Hozirgi zamon",
+     "Buyruq",
+     "Taqiq"
+    ],
+    "qatorlar": [
+     [
+      "تَرْمِي",
+      "اِرْمِ",
+      "لَا تَرْمِ"
+     ],
+     [
+      "تَنْسَى",
+      "اِنْسَ",
+      "لَا تَنْسَ"
+     ],
+     [
+      "تَشْتَرِي",
+      "اِشْتَرِ",
+      "لَا تَشْتَرِ"
+     ],
+     [
+      "تُطْفِئُ",
+      "أَطْفِئْ",
+      "لَا تُطْفِئْ"
+     ],
+     [
+      "تَأْخُذُ",
+      "خُذْ",
+      "لَا تَأْخُذْ"
+     ],
+     [
+      "تَضَعُ",
+      "ضَعْ",
+      "لَا تَضَعْ"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "لِنَحْمِ الْأَرْضَ!",
+     "uz": "Keling, Yerni himoya qilaylik!"
+    },
+    {
+     "ar": "لِنَعْمَلْ مَعًا!",
+     "uz": "Keling, birga ishlaylik!"
+    },
+    {
+     "ar": "يَا سَرْدَارُ، لَا تَرْمِ الْكِيسَ!",
+     "uz": "Sardor, paketni tashlama!"
+    },
+    {
+     "ar": "مِنَ الْمُهِمِّ أَنْ نَزْرَعَ الْأَشْجَارَ.",
+     "uz": "Daraxt ekishimiz muhim."
+    },
+    {
+     "ar": "مَمْنُوعٌ أَنْ تَرْمِيَ النُّفَايَاتِ.",
+     "uz": "Chiqindi tashlash taqiqlanadi."
+    }
+   ],
+   "eslatma": "✖ يَا سَرْدَارُ، لَا تَرْمِي الْكِيسَ! ✖ يَجِبُ أَنْ نُوَفِّرُ الْكَهْرَبَاءَ."
+  },
+  {
+   "id": "a2-kana-yafal",
+   "bolim": "A2 · 34-dars",
+   "nom": "كَانَ + hozirgi zamon: o'tmishdagi odat",
+   "ar": "كَانَ + الْمُضَارِعُ",
+   "qisqa": "O'tmishda ko'p marta takrorlangan ish: كَانَ + hozirgi zamon fe'li: كُنْتُ أَلْعَبُ عَلَى الْأُرْجُوحَةِ — arg'imchoqda uchar edim.",
+   "matn": [
+    "O'tgan zamon — bir marta: لَعِبْتُ عَلَى الْأُرْجُوحَةِ أَمْسِ. كَانَ + hozirgi zamon — ko'p marta, odat: كُنْتُ أَلْعَبُ عَلَى الْأُرْجُوحَةِ.",
+    "Ikkala fe'l ham bir olmoshga moslashadi: كُنْتُ أَلْعَبُ، كَانَ يَلْعَبُ، كُنَّا نَلْعَبُ، كَانُوا يَلْعَبُونَ.",
+    "Takror: الَّذِي — الَّتِي — الَّذِينَ: الطَّعَامُ الَّذِي نَطْبُخُهُ، الْجِيرَانُ الَّذِينَ يَسْكُنُونَ قُرْبَنَا."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Olmosh",
+     "كَانَ",
+     "Fe'l",
+     "Tarjima"
+    ],
+    "qatorlar": [
+     [
+      "أَنَا",
+      "كُنْتُ",
+      "أَلْعَبُ",
+      "o'ynar edim"
+     ],
+     [
+      "أَنْتَ",
+      "كُنْتَ",
+      "تَلْعَبُ",
+      "o'ynar eding"
+     ],
+     [
+      "هُوَ",
+      "كَانَ",
+      "يَلْعَبُ",
+      "o'ynar edi (erkak)"
+     ],
+     [
+      "هِيَ",
+      "كَانَتْ",
+      "تَلْعَبُ",
+      "o'ynar edi (ayol)"
+     ],
+     [
+      "نَحْنُ",
+      "كُنَّا",
+      "نَلْعَبُ",
+      "o'ynar edik"
+     ],
+     [
+      "هُمْ",
+      "كَانُوا",
+      "يَلْعَبُونَ",
+      "o'ynar edilar"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "كُنْتُ أَلْعَبُ عَلَى الْأُرْجُوحَةِ.",
+     "uz": "Arg'imchoqda uchar edim."
+    },
+    {
+     "ar": "كُنَّا نُغَنِّي وَنَرْقُصُ مَعَ الطَّبْلِ.",
+     "uz": "Nog'ora bilan qo'shiq aytib, raqsga tushar edik."
+    },
+    {
+     "ar": "كَانَتْ تَخِيطُ كُلَّ يَوْمٍ.",
+     "uz": "U har kuni tikar edi."
+    },
+    {
+     "ar": "الْجِيرَانُ الَّذِينَ يَسْكُنُونَ قُرْبَنَا",
+     "uz": "yaqinimizda yashaydigan qo'shnilar"
+    }
+   ],
+   "eslatma": "Odat uchun o'tgan zamon emas, hozirgi zamon kerak: ✔ كُنَّا نَزُورُ الْجِيرَانَ — ✖ كُنَّا زُرْنَا الْجِيرَانَ. ✖ الْجِيرَانُ الَّذِي يَسْكُنُونَ."
+  },
+  {
+   "id": "a2-musanna-takror",
+   "bolim": "A2 · 35-dars",
+   "nom": "Ikkilik va fe'l (takror) + ikkilik «mening»",
+   "ar": "الْمُثَنَّى وَالْفِعْلُ — مُرَاجَعَةٌ",
+   "qisqa": "Ikkilikka «mening» (ـِي) qo'shilsa, nun tushadi: أَخَوَانِ ← أَخَوَايَ (ikki akam), جَدَّانِ ← جَدَّايَ (bobom va buvim).",
+   "matn": [
+    "Takror: صَنَعَهَا فَنَّانَانِ. طَبَخَتَا طَبَقَيْنِ. الْعُطْلَةُ يَوْمَانِ.",
+    "Yangi: ikkilik + ـِي → nun tushadi va ـَايَ bo'ladi: أَخَوَايَ، جَدَّايَ.",
+    "Ot oldin — fe'l unga moslashadi: الْأَخَوَانِ عَزَفَا / يَعْزِفَانِ; الطَّالِبَاتُ عَزَفْنَ / يَعْزِفْنَ. Fe'l oldin — birlikda: عَزَفَ الْأَخَوَانِ، عَزَفَتِ الْأُخْتَانِ، جَاءَ الطُّلَّابُ."
+   ],
+   "jadval": {
+    "ustunlar": [
+     "Ot oldin",
+     "O'tgan zamon",
+     "Hozirgi zamon"
+    ],
+    "qatorlar": [
+     [
+      "الْأَخَوَانِ",
+      "عَزَفَا",
+      "يَعْزِفَانِ"
+     ],
+     [
+      "الْأُخْتَانِ",
+      "عَزَفَتَا",
+      "تَعْزِفَانِ"
+     ],
+     [
+      "الطُّلَّابُ",
+      "عَزَفُوا",
+      "يَعْزِفُونَ"
+     ],
+     [
+      "الطَّالِبَاتُ",
+      "عَزَفْنَ",
+      "يَعْزِفْنَ"
+     ]
+    ]
+   },
+   "misollar": [
+    {
+     "ar": "جَدَّايَ يَسْكُنَانِ قُرْبَ النِّيلِ.",
+     "uz": "Bobom va buvim Nil bo'yida yashaydi."
+    },
+    {
+     "ar": "جَاءَ الطُّلَّابُ مِنْ سَبْعِ دُوَلٍ.",
+     "uz": "Talabalar yetti davlatdan kelishdi."
+    },
+    {
+     "ar": "عَزَفَتِ الْأُخْتَانِ.",
+     "uz": "Ikki opa-singil cholg'u chaldi."
+    },
+    {
+     "ar": "طَبَخَتَا طَبَقَيْنِ.",
+     "uz": "Ular (ikki ayol) ikki xil taom pishirdi."
+    }
+   ],
+   "eslatma": "✖ جَدَّايَ يَسْكُنُ قُرْبَ النِّيلِ; ✖ جَاءُوا الطُّلَّابُ مِنْ سَبْعِ دُوَلٍ."
   }
  ],
  "hikoyalar": [

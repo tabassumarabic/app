@@ -855,15 +855,23 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   function ktOqildi(){ try { return JSON.parse(get("tb_hikoya_oqildi") || "{}"); } catch(e){ return {}; } }
   function ktOch(){
     $("o-kutubxona").hidden = false;
-    var yukla = KT.d ? Promise.resolve() : fetch("kutubxona.json?v=4").then(function(r){ return r.json(); }).then(function(d){ KT.d = d; });
+    var yukla = KT.d ? Promise.resolve() : fetch("kutubxona.json?v=5").then(function(r){ return r.json(); }).then(function(d){ KT.d = d; });
     yukla.then(ktChiz).catch(function(){ $("kt").innerHTML = '<p class="soft">Internet bilan bog\'lanib bo\'lmadi.</p>'; });
   }
   function ktChiz(){
     document.querySelectorAll("#o-kutubxona [data-kt]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-kt") === KT.bolim); });
     var h = "";
     if (KT.bolim === "qoida"){
-      var b0 = null;
-      h = '<div class="card">' + KT.d.qoidalar.map(function(q, i){
+      var b0 = null, qdar = [], qd = function(q){ return String(q.bolim || "").split(" ")[0]; };
+      KT.d.qoidalar.forEach(function(q){ if (qdar.indexOf(qd(q)) < 0) qdar.push(qd(q)); });
+      if (!KT.qdar){   // talabaning o'z darajasi (guruh kursi) bo'yicha
+        var yk = KD && KD.d && KD.d.yol ? KD.d.yol.kurs : "";
+        KT.qdar = /^A1/.test(yk) ? "A1" : yk === "A2" ? "A2" : /^B1/.test(yk) ? "B1" : "A0";
+        if (qdar.indexOf(KT.qdar) < 0) KT.qdar = qdar[0];
+      }
+      h = (qdar.length > 1 ? '<div class="kt-chip">' + qdar.map(function(d){ return '<button type="button" data-kqd="' + d + '" class="' + (KT.qdar === d ? "on" : "") + '">' + d + '</button>'; }).join("") + '</div>' : "") +
+        '<div class="card">' + KT.d.qoidalar.map(function(q, i){
+        if (qdar.length > 1 && qd(q) !== KT.qdar) return "";
         var x = (q.bolim !== b0 ? '</div><div class="kt-bolim">' + esc(q.bolim) + '</div><div class="card">' : "") +
           '<button type="button" class="kt-qator" data-kq="' + i + '"><span class="ar">' + esc(q.ar) + '</span><span class="g"><b>' + esc(q.nom) + '</b><small>' + esc(q.qisqa) + '</small></span><span class="soft">›</span></button>';
         b0 = q.bolim; return x;
@@ -871,7 +879,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       h = h.replace('<div class="card"></div>', "");
     } else if (KT.bolim === "fel"){
       if (!KT.fl){ $("kt").innerHTML = '<p class="soft">Yuklanmoqda…</p>';
-        fetch("fellar.json?v=3").then(function(r){ return r.json(); }).then(function(d){ KT.fl = d; ktChiz(); }).catch(function(){ $("kt").innerHTML = '<p class="soft">Internet bilan bog\'lanib bo\'lmadi.</p>'; }); return; }
+        fetch("fellar.json?v=4").then(function(r){ return r.json(); }).then(function(d){ KT.fl = d; ktChiz(); }).catch(function(){ $("kt").innerHTML = '<p class="soft">Internet bilan bog\'lanib bo\'lmadi.</p>'; }); return; }
       if (!KT.fd){
         h = '<p class="soft" style="margin:0 0 10px">Fe\'llar darajalar bo\'yicha papkalarda. Darajani tanlang.</p><div class="fl-papkalar">' + KT.fl.darajalar.map(function(d){
           var n = KT.fl.fellar.filter(function(f){ return f.daraja === d; }).length;
@@ -955,6 +963,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     if (t.getAttribute("data-flz")){ KT.flz = t.getAttribute("data-flz"); flJadval(KT.fli); return; }
     if (t.getAttribute("data-fd") != null){ KT.fd = t.getAttribute("data-fd") || null; KT.flq = ""; ktChiz(); return; }
     if (t.getAttribute("data-kd") != null){ KT.daraja = t.getAttribute("data-kd"); ktChiz(); return; }
+    if (t.getAttribute("data-kqd")){ KT.qdar = t.getAttribute("data-kqd"); ktChiz(); return; }
     if (t.getAttribute("data-kh") != null){ ktHikoya(+t.getAttribute("data-kh")); return; }
     if (t.id === "kt-tarjima"){ KT.h.tarjima = !KT.h.tarjima; document.querySelectorAll("#kt .kt-gap .uz").forEach(function(u){ u.hidden = !KT.h.tarjima; }); t.textContent = KT.h.tarjima ? "🙈 Tarjimani yashirish" : "👁 Tarjimani ko'rsatish"; return; }
     if (t.classList.contains("w")){
