@@ -304,6 +304,40 @@ input:focus{border-color:var(--accent)}
 .xt-row .em{font-size:28px;width:38px;text-align:center}
 .xt-row .ar{font-family:"Noto Naskh Arabic",serif;font-size:22px;direction:rtl}
 .xt-row .nuq{margin-left:auto;letter-spacing:2px;color:#58CC02;font-size:13px}
+/* ===== Xarita: Toshkentdan Andalusgacha (2026-11-30) ===== */
+.xr{background:#F1E9DA;color:#2B2A33;border-radius:24px;padding:12px 10px 16px;--ok:#1D5B47;--oltin:#E9A93B}
+.xr-bosh{display:flex;align-items:center;gap:10px;background:#FFFFFFcc;border:1px solid #E2D8C4;border-radius:18px;padding:8px 12px}
+.xr-bosh .g{flex:1;min-width:0}.xr-bosh b{display:block;font-weight:900}.xr-bosh small{color:#7D776C;font-weight:800;font-size:12px}
+.xr-kompas{width:38px;height:38px;border-radius:50%;background:var(--ok);display:grid;place-items:center;font-size:20px;flex:none}
+.xr-dav{margin-top:12px;border-radius:20px;padding:12px;background:#FBF6EC;border:1px solid #E2D8C4;position:relative;overflow:hidden}
+.xr-dh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.xr-dh i{display:block;font-style:normal;font-size:11px;font-weight:900;letter-spacing:.08em;color:var(--c1);text-transform:uppercase}
+.xr-dh b{font-size:19px;font-weight:900}
+.xr-dh .ar{font-family:"Noto Naskh Arabic",serif;font-size:20px;color:var(--c1);direction:rtl}
+.xr-izoh{margin:6px 0 8px;color:#7D776C;font-weight:800;font-size:13px}
+.xr-qator{display:flex;gap:5px;overflow-x:auto;padding-bottom:2px}
+.xr-kich{flex:none;width:44px;height:44px;border-radius:12px;background:#DAD6CF center/cover;border:2px solid #fff}
+.xr-kich.yop{filter:grayscale(1);opacity:.55}
+.xr-bar{height:8px;border-radius:6px;background:#0000000f;margin-top:10px;overflow:hidden}.xr-bar u{display:block;height:100%;background:var(--c1);border-radius:6px}
+.xr-yol{position:relative;margin-top:6px}
+.xr-yol svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.xr-v{position:absolute;transform:translate(-50%,-50%);width:132px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.xr-rasm{width:76px;height:76px;border-radius:20px;border:3px solid #fff;background:#DAD6CF center/cover;box-shadow:0 5px 12px #0000002a;position:relative;cursor:pointer;padding:0}
+.xr-v.ok .xr-rasm::after{content:"✓";position:absolute;right:-7px;bottom:-7px;width:24px;height:24px;border-radius:50%;background:var(--ok);color:#fff;font-size:13px;font-weight:900;display:grid;place-items:center;border:2px solid #FBF6EC}
+.xr-v.hoz .xr-rasm{width:94px;height:94px;border-radius:24px;border-color:var(--oltin);box-shadow:0 0 0 5px #E9A93B40,0 8px 20px #E9A93B66}
+.xr-v.yop .xr-rasm{filter:grayscale(1);opacity:.5}
+.xr-rasm .q{position:absolute;left:-8px;bottom:-8px;width:26px;height:26px;border-radius:50%;background:#8D8A84;display:grid;place-items:center;font-size:12px}
+.xr-n{font-size:13px;font-weight:900;text-align:center;line-height:1.2;text-shadow:0 0 6px #FBF6EC,0 0 3px #FBF6EC}
+.xr-na{font-family:"Noto Naskh Arabic",serif;font-size:14px;color:#7D776C;line-height:1.2;text-shadow:0 0 6px #FBF6EC}
+.xr-v.yop .xr-n,.xr-v.yop .xr-na{opacity:.55}
+.xr-d{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;max-width:132px;margin-top:2px}
+.xr-d button{min-width:22px;height:22px;padding:0 4px;border-radius:11px;border:0;background:#E2DCCF;color:#8D8A84;font:900 10px/22px system-ui,sans-serif;cursor:pointer}
+.xr-d button.ok{background:var(--ok);color:#fff}
+.xr-d button.hoz{background:var(--oltin);color:#3A2500;box-shadow:0 0 0 3px #E9A93B55}
+.xr-d button.imt{border-radius:6px}
+.xr-bayroq{position:absolute;top:-28px;background:#2B2A33;color:#fff;font-size:11px;font-weight:900;padding:3px 9px;border-radius:8px;white-space:nowrap;z-index:1}
+.xr-mualliflar{margin:10px 4px 0;font-size:11px;color:#7D776C;font-weight:700;text-align:center}
+.xr-katta{width:100%;aspect-ratio:16/10;border-radius:18px;background:#DAD6CF center/cover}
 /* ===== Duel: dunyo xaritasi ===== */
 .dunyo{position:relative;height:58vh;min-height:340px;margin:0 -16px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;
   background:radial-gradient(ellipse at center,#D3DFD7 0%,#AFC2B7 100%);border-top:3px double #6B4F2A;border-bottom:3px double #6B4F2A}
@@ -1155,7 +1189,9 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     return ("0" + t.getDate()).slice(-2) + "." + ("0" + (t.getMonth() + 1)).slice(-2);
   }
   var DX = null;
-  function dxYukla(){ return rpc("p_kunlik_xarita", { p_token: token }).then(function(r){ DX = r; dxChiz(); }); }
+  var XR = null;   // 2026-11-30: «Toshkentdan Andalusgacha» — daraja = davlat, kitob darslari viloyatlarga teng bo'linadi
+  function xrYukla(){ return XR ? Promise.resolve(XR) : fetch("xarita.json?v=1").then(function(r){ return r.json(); }).then(function(d){ XR = d; return d; }); }
+  function dxYukla(){ return Promise.all([rpc("p_kunlik_xarita", { p_token: token }), xrYukla()]).then(function(r){ DX = r[0]; dxChiz(); }); }
   function dxChiz(){
     if (!DX || KD.rejim !== "xarita") return;
     var kunlar = DX.kunlar, darslar = [], bt = DX.bugun_tartib;
@@ -1174,25 +1210,46 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       if (bajar && !x.imt && x.dars !== "🔁") otgan++;
       x.f = Math.round(x.kunlar.reduce(function(a, k){ return a + (k.bajarildi || 0); }, 0) * 100 / Math.max(1, x.kunlar.reduce(function(a, k){ return a + k.qism; }, 0)));
     });
-    var W = 448, Y0 = 104, DY = 112, X = [0.5, 0.74, 0.5, 0.26], H = Y0 + darslar.length * DY + 30;
-    var pts = darslar.map(function(_, i){ return [W * X[i % 4], Y0 + i * DY]; });
-    var yol = "M" + pts[0][0] + " " + pts[0][1], joriyI = darslar.findIndex(function(x){ return x.holat === "joriy"; });
-    for (var i = 1; i < pts.length; i++){ var a = pts[i - 1], b = pts[i], my = (a[1] + b[1]) / 2; yol += " C" + a[0] + " " + my + " " + b[0] + " " + my + " " + b[0] + " " + b[1]; }
-    var tugadi = joriyI < 0 ? darslar.filter(function(x){ return x.holat === "ot"; }).length - 1 : joriyI;
-    var h = '<div class="dx-osmon"><div class="dx-hudud"><span class="ar">' + (DX.kurs === "A2" ? "الْمُبْتَدِئُ الثَّانِي" : "الْمُسْتَوَى التَّمْهِيدِيُّ") + '</span><small>' + esc((KURSLAR[DX.kurs] || ["", DX.kurs])[1]) + ' · ' + otgan + ' / ' + jamiDars + ' dars</small><div class="bar"><u style="width:' + Math.round(otgan * 100 / Math.max(1, jamiDars)) + '%"></u></div></div>' +
-      '<div class="dx-yol" style="height:' + H + 'px"><svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none"><path d="' + yol + '" stroke="#39407A" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="2 18"/>' +
-      (tugadi > 0 ? '<path d="' + yol.split(" C").slice(0, tugadi + 1).join(" C") + '" stroke="#F2B84B" stroke-width="8" fill="none" stroke-linecap="round" opacity=".85"/>' : "") + '</svg>';
-    darslar.forEach(function(x, i){
-      var dum = x.holat === "ot" ? "✓" : x.holat === "joriy" ? "<b>" + (x.imt ? "🏆" : x.dars) + "</b>" : (x.imt ? "🏆" : "🔒");
-      var bk = x.holat === "joriy" ? x.kunlar.filter(function(k){ return k.tartib === bt; })[0] : null;
-      h += '<button type="button" class="dx-tugun ' + x.holat + (x.imt ? " imt" : "") + '" data-dx="' + i + '" style="left:' + (pts[i][0] / W * 100) + '%;top:' + pts[i][1] + 'px;--f:' + x.f + '%">' +
-        (bk ? '<span class="dx-bayroq">BUGUN' + (bk.dars_kun ? " · " + bk.dars_kun + "-kun" : "") + '</span>' : "") +
-        '<span class="dx-dum">' + dum + '</span><span class="dx-nom"><span class="ar">' + esc(x.imt ? "اِمْتِحَانٌ" : x.nom || "") + '</span><small>' + (x.imt || x.dars === "🔁" ? esc(x.izoh) : x.dars + "-dars · " + esc(x.izoh || "")) + '</small></span></button>';
-    });
-    if (joriyI >= 0) h += '<span style="position:absolute;font-size:32px;left:' + (pts[joriyI][0] / W * 100 + 13) + '%;top:' + (pts[joriyI][1] - 22) + 'px">🐪</span>';
-    h += '</div><p class="soft" style="text-align:center;margin:0;font-size:13px">Keyingi darslar tez orada qo\'shiladi ✨</p></div>';
-    $("kd-xarita").innerHTML = h;
     DX.darslar = darslar;
+    if (!XR){ $("kd-xarita").innerHTML = '<p class="soft">Yuklanmoqda…</p>'; return; }
+    var dv = XR.davlatlar, di = Math.max(0, dv.findIndex(function(d){ return d.kurslar.indexOf(DX.kurs) >= 0; })), D = dv[di], V = D.viloyatlar.length, n = darslar.length;
+    var vil = D.viloyatlar.map(function(v){ return { v: v, x: [] }; });
+    darslar.forEach(function(x, i){ vil[Math.min(V - 1, Math.floor(i * V / Math.max(1, n)))].x.push(i); });
+    vil.forEach(function(g){
+      var hl = g.x.map(function(i){ return darslar[i].holat; });
+      g.holat = !hl.length ? "yop" : hl.every(function(z){ return z === "ot"; }) ? "ok" : hl.indexOf("joriy") >= 0 || hl.indexOf("ot") >= 0 ? "hoz" : "yop";
+    });
+    DX.vil = vil; DX.di = di;
+    var hozI = vil.findIndex(function(g){ return g.holat === "hoz"; }), okN = vil.filter(function(g){ return g.holat === "ok"; }).length;
+    var kesim = hozI >= 0 ? hozI : okN - 1, DY = 150, Y0 = 70, HH = Y0 + V * DY, XP = [50, 76, 50, 24];
+    var pts = vil.map(function(_, i){ return [XP[i % 4], Y0 + i * DY]; });
+    function yolD(m){ var d = "M" + pts[0][0] + " " + pts[0][1]; for (var i = 1; i <= m; i++){ var a = pts[i - 1], b = pts[i], my = (a[1] + b[1]) / 2; d += " C" + a[0] + " " + my + " " + b[0] + " " + my + " " + b[0] + " " + b[1]; } return d; }
+    function kichik(d, cls){ return '<div class="xr-qator">' + d.viloyatlar.map(function(v){ return '<span class="xr-kich ' + cls + '" style="background-image:url(' + v.rasm + ')"></span>'; }).join("") + '</div>'; }
+    var h = '<div class="xr" style="--c1:' + D.c1 + ';--c2:' + D.c2 + '"><div class="xr-bosh"><span class="xr-kompas">🧭</span><span class="g"><b>Toshkentdan Andalusgacha</b><small>' + otgan + ' / ' + jamiDars + ' dars · ' + okN + ' / ' + V + ' viloyat</small></span></div>';
+    dv.slice(0, di).forEach(function(d){ h += '<section class="xr-dav otgan" style="--c1:' + d.c1 + ';--c2:' + d.c2 + '"><div class="xr-dh"><span><i>' + d.k + '</i><b>' + esc(d.uz) + '</b></span><span class="ar">' + d.ar + '</span></div><p class="xr-izoh">✅ O\'tilgan</p>' + kichik(d, "ok") + '</section>'; });
+    h += '<section class="xr-dav joriy"><div class="xr-dh"><span><i>' + D.k + ' · ' + jamiDars + ' dars</i><b>' + esc(D.uz) + '</b></span><span class="ar">' + D.ar + '</span></div><div class="xr-bar"><u style="width:' + Math.round(otgan * 100 / Math.max(1, jamiDars)) + '%"></u></div>' +
+      '<div class="xr-yol" style="height:' + HH + 'px"><svg viewBox="0 0 100 ' + HH + '" preserveAspectRatio="none"><path d="' + yolD(V - 1) + '" fill="none" stroke="#00000024" stroke-dasharray="1 3" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:5px"/>' +
+      (kesim > 0 ? '<path d="' + yolD(kesim) + '" fill="none" stroke="' + D.c1 + '" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:5px"/>' : "") + '</svg>';
+    vil.forEach(function(g, vi){
+      var v = g.v;
+      h += '<div class="xr-v ' + g.holat + '" style="left:' + pts[vi][0] + '%;top:' + pts[vi][1] + 'px">' + (vi === hozI ? '<span class="xr-bayroq">Shu yerdasiz</span>' : "") +
+        '<button type="button" class="xr-rasm" data-xv="' + vi + '" style="background-image:url(' + v.rasm + ')" aria-label="' + esc(v.uz) + '">' + (g.holat === "yop" ? '<span class="q">🔒</span>' : "") + '</button>' +
+        '<span class="xr-n">' + esc(v.uz) + '</span><span class="xr-na">' + v.ar + '</span><span class="xr-d">' +
+        g.x.map(function(i){ var x = darslar[i]; return '<button type="button" data-dx="' + i + '" class="' + (x.holat === "ot" ? "ok" : x.holat === "joriy" ? "hoz" : "") + (x.imt ? " imt" : "") + '">' + (x.imt ? "★" : x.dars === "🔁" ? "↻" : x.dars) + '</button>'; }).join("") + '</span></div>';
+    });
+    h += '</div></section>';
+    dv.slice(di + 1).forEach(function(d, j){ h += '<section class="xr-dav yopiq" style="--c1:' + d.c1 + ';--c2:' + d.c2 + '"><div class="xr-dh"><span><i>' + d.k + '</i><b>' + esc(d.uz) + '</b></span><span class="ar">' + d.ar + '</span></div><p class="xr-izoh">🔒 ' + (d.tez ? "Kitobi tayyorlanmoqda — tez orada" : dv[di + j].k + " darajasini tugatgach ochiladi") + ' · ' + d.viloyatlar.length + ' viloyat</p>' + kichik(d, "yop") + '</section>'; });
+    h += '<p class="xr-mualliflar">Suratlar: Wikimedia Commons mualliflari (viloyatni bosing).</p></div>';
+    $("kd-xarita").innerHTML = h;
+    if (hozI >= 0) setTimeout(function(){ var el = document.querySelector(".xr-v.hoz"); if (el && el.scrollIntoView) el.scrollIntoView({ block: "center" }); }, 60);
+  }
+  function xvVaraq(vi){
+    var g = DX.vil[vi], v = g.v, D = XR.davlatlar[DX.di];
+    var h = '<div class="xr-varaq"><div class="xr-katta" style="background-image:url(' + v.rasm + ')"></div><div class="dv-ar" style="font-size:26px;margin:8px 0 0">' + v.ar + '</div><b style="font-size:18px">' + esc(v.uz) + '</b> <span class="soft">· ' + esc(D.uz) + '</span><div class="soft" style="font-size:14px;margin-top:2px">📍 ' + esc(v.joy) + '</div></div>';
+    if (g.holat === "yop") h += '<p class="soft" style="margin:12px 0 0">🔒 Bu viloyatga hali yetib kelmadingiz.</p>';
+    g.x.forEach(function(i){ var x = DX.darslar[i]; h += '<button type="button" class="dx-kun" data-dx="' + i + '"><span class="kd-ikon kichik">' + (x.imt ? "🏆" : x.dars === "🔁" ? "🔁" : x.dars) + '</span><span class="g"><b>' + (x.imt ? "Imtihon" : x.dars === "🔁" ? "Haftalik takror" : x.dars + "-dars · " + esc(x.izoh || "")) + '</b><small>' + (x.holat === "ot" ? "✅ O'tildi" : x.holat === "joriy" ? "▶ Hozir shu yerda" : "🔒 Hali ochilmagan") + '</small></span><span class="soft">›</span></button>'; });
+    h += '<p class="soft" style="font-size:11px;margin:12px 0 0">Surat: ' + esc(v.muallif || "") + ' · ' + esc(v.litsenziya || "") + (v.manba ? ' · <a href="' + esc(v.manba) + '" target="_blank" rel="noopener">manba</a>' : "") + '</p>';
+    $("dars-varaq").innerHTML = h; $("o-dars").hidden = false;
   }
   function dxVaraq(i){
     var x = DX.darslar[i], h = '<h3 style="margin:0;font-size:13px;color:var(--soft)">' + (x.imt ? "IMTIHON" : x.dars === "🔁" ? "HAFTALIK TAKROR" : x.dars + "-DARS · " + x.kunlar.length + " KUN") + '</h3>' +
@@ -1212,6 +1269,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   }
   $("o-dars").addEventListener("click", function(e){
     if (e.target === $("o-dars") || e.target.closest("[data-yop-dars]")){ $("o-dars").hidden = true; return; }
+    var bx = e.target.closest("[data-dx]"); if (bx){ dxVaraq(+bx.getAttribute("data-dx")); return; }
     var b = e.target.closest("[data-dx-sana]"); if (!b || b.disabled) return;
     $("o-dars").hidden = true; KD.rejim = "bugun"; kdYukla(b.getAttribute("data-dx-sana")).catch(function(){});
   });
@@ -1301,6 +1359,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     if (b.id === "kd-quti"){ $("o-quti").hidden = false; yuklaMashq().catch(function(){}); return; }
     if (b.getAttribute("data-rejim")){ KD.rejim = b.getAttribute("data-rejim"); kdChiz(); return; }
     if (b.getAttribute("data-dx") != null){ dxVaraq(+b.getAttribute("data-dx")); return; }
+    if (b.getAttribute("data-xv") != null){ xvVaraq(+b.getAttribute("data-xv")); return; }
     if (b.id === "kd-imtihon"){ vzOch("imtihon"); return; }
     if (b.id === "kd-yol-ozgar"){
       if (!confirm("Yo'lni o'zgartirasizmi? Yangi yo'l bugundan 1-kundan boshlanadi.")) return;
