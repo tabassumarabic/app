@@ -195,6 +195,7 @@ input:focus{border-color:var(--accent)}
 .kt-misol{padding:8px 0;border-top:1px solid var(--track)}
 .kt-misol .ar{font-family:"Noto Naskh Arabic",serif;font-size:21px;direction:rtl;display:block}
 .kt-misol small{color:var(--soft);font-weight:800}
+#kt p,#kt h2,#kt td,#kt th,.kt-qator .g b,.kt-qator .g small,.fl-qator .g b,.kt-misol small{unicode-bidi:plaintext}
 .kt-chip{display:flex;gap:6px;margin:0 0 10px}
 .kt-chip button{border:0;border-radius:99px;padding:7px 14px;background:var(--card);color:var(--soft);font:inherit;font-weight:900;cursor:pointer}
 .kt-chip button.on{background:var(--accent);color:var(--btnInk)}
@@ -855,7 +856,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   function ktOqildi(){ try { return JSON.parse(get("tb_hikoya_oqildi") || "{}"); } catch(e){ return {}; } }
   function ktOch(){
     $("o-kutubxona").hidden = false;
-    var yukla = KT.d ? Promise.resolve() : fetch("kutubxona.json?v=5").then(function(r){ return r.json(); }).then(function(d){ KT.d = d; });
+    var yukla = KT.d ? Promise.resolve() : fetch("kutubxona.json?v=6").then(function(r){ return r.json(); }).then(function(d){ KT.d = d; });
     yukla.then(ktChiz).catch(function(){ $("kt").innerHTML = '<p class="soft">Internet bilan bog\'lanib bo\'lmadi.</p>'; });
   }
   function ktChiz(){
@@ -866,7 +867,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       KT.d.qoidalar.forEach(function(q){ if (qdar.indexOf(qd(q)) < 0) qdar.push(qd(q)); });
       if (!KT.qdar){   // talabaning o'z darajasi (guruh kursi) bo'yicha
         var yk = KD && KD.d && KD.d.yol ? KD.d.yol.kurs : "";
-        KT.qdar = /^A1/.test(yk) ? "A1" : yk === "A2" ? "A2" : /^B1/.test(yk) ? "B1" : "A0";
+        KT.qdar = /^A1/.test(yk) ? "A1" : yk === "A2" ? "A2" : /^B1/.test(yk) ? "B1" : /^B2/.test(yk) ? "B2" : "A0";
         if (qdar.indexOf(KT.qdar) < 0) KT.qdar = qdar[0];
       }
       h = (qdar.length > 1 ? '<div class="kt-chip">' + qdar.map(function(d){ return '<button type="button" data-kqd="' + d + '" class="' + (KT.qdar === d ? "on" : "") + '">' + d + '</button>'; }).join("") + '</div>' : "") +
@@ -879,7 +880,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       h = h.replace('<div class="card"></div>', "");
     } else if (KT.bolim === "fel"){
       if (!KT.fl){ $("kt").innerHTML = '<p class="soft">Yuklanmoqda…</p>';
-        fetch("fellar.json?v=4").then(function(r){ return r.json(); }).then(function(d){ KT.fl = d; ktChiz(); }).catch(function(){ $("kt").innerHTML = '<p class="soft">Internet bilan bog\'lanib bo\'lmadi.</p>'; }); return; }
+        fetch("fellar.json?v=5").then(function(r){ return r.json(); }).then(function(d){ KT.fl = d; ktChiz(); }).catch(function(){ $("kt").innerHTML = '<p class="soft">Internet bilan bog\'lanib bo\'lmadi.</p>'; }); return; }
       if (!KT.fd){
         h = '<p class="soft" style="margin:0 0 10px">Fe\'llar darajalar bo\'yicha papkalarda. Darajani tanlang.</p><div class="fl-papkalar">' + KT.fl.darajalar.map(function(d){
           var n = KT.fl.fellar.filter(function(f){ return f.daraja === d; }).length;
