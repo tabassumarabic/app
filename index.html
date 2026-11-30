@@ -1205,12 +1205,21 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     var b = e.target.closest("[data-dx-sana]"); if (!b || b.disabled) return;
     $("o-dars").hidden = true; KD.rejim = "bugun"; kdYukla(b.getAttribute("data-dx-sana")).catch(function(){});
   });
+  var YOL_TANLASH_YOPIQ = true;   // true: yo'li yo'q o'quvchi kurs tanlamaydi, guruhni kutadi
   function kdChiz(){
     var d = KD.d, h = "";
     if (!d.yol){
       $("kd-yulduz").hidden = true; $("kd-kurs").textContent = "Kunlik dars · har kuni 5–10 daqiqa";
       var bor = {}; (d.kurslar || []).forEach(function(k){ bor[k.kurs] = k.kunlar; });
       var tav = !d.daraja || d.daraja === "yangi" ? "fonetika" : d.daraja === "A0" || !bor.A1 ? "A0" : "A1";
+      // 2026-11-29 (ustoz): guruhga qo'shilmagan o'quvchi kurs tanlamaydi — ustoz guruhga qo'shadi, vazifalar kitob bo'yicha o'zi ochiladi
+      if (YOL_TANLASH_YOPIQ){
+        h += '<div class="card" style="text-align:center"><div style="font-size:48px">📅</div><b style="font-weight:900;font-size:17px">Darslar 1-dekabr, seshanbadan boshlanadi</b>' +
+          '<p class="soft" style="margin:8px 0 0">Ustoz sizni guruhga qo\'shadi. Shundan keyin har kuni soat 00:00 da shu yerda yangi uy vazifasi ochiladi.</p>' +
+          '<p class="soft" style="margin:8px 0 0">Hozircha 📚 Kutubxona, 🎮 O\'yinlar va ⚔️ Duel bilan mashq qilib turing!</p>' +
+          (d.daraja ? "" : '<p class="soft" style="margin:12px 0 0"><a href="#" id="kd-daraja" style="color:var(--accent);font-weight:900">🎯 Darajangizni bilib oling</a> — ustozga guruh tanlashda yordam beradi.</p>') + '</div>';
+        $("kd").innerHTML = h + KD_QUTI; return;
+      }
       h += '<div class="card kd-yol"><b style="font-weight:900;font-size:17px">🧭 Yo\'lingizni tanlang</b><p class="soft" style="margin:6px 0 0">Har kuni (dushanba–shanba) yangi dars ochiladi: 4 ta qisqa vazifa, 5–10 daqiqa. Yakshanba — Karvon kuni.</p>' +
         Object.keys(KURSLAR).filter(function(k){ return bor[k] && !KURSLAR[k][3]; }).map(function(k){
           return '<button type="button" data-kurs="' + k + '" class="' + (k === tav ? "tavsiya" : "") + '"><span class="kd-ikon kichik">' + KURSLAR[k][0] + '</span><span style="flex:1"><b>' + KURSLAR[k][1] + (k === tav ? ' · <span style="color:var(--accent)">tavsiya</span>' : "") + '</b><br><span class="soft" style="font-size:13px">' + esc(KURSLAR[k][2]) + '</span></span></button>';
