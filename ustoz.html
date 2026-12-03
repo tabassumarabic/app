@@ -193,6 +193,7 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
     </div>
     <nav class="tablar" id="tablar">
       <a href="#foydalanuvchilar" data-b="foydalanuvchilar">👥 O'quvchilar</a>
+      <a href="#otzivlar" data-b="otzivlar">💬 Otzivlar <span id="oz-yangi" class="chip" style="background:#FF4B4B;color:#fff;padding:1px 7px" hidden></span></a>
       <a href="#takliflar" data-b="takliflar">🎁 Takliflar</a>
       <a href="#karvon" data-b="karvon">🐪 Karvon</a>
       <a href="#ovozlar" data-b="ovozlar">🎙 Ovozlar</a>
@@ -216,6 +217,19 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
         <div class="head"><h3>Ro'yxat</h3><div class="sp"><input class="qidir" id="f-qidir" placeholder="🔎 Ism"><button class="btn sm alt" id="f-yangila">↻</button></div></div>
         <div id="foydalanuvchilar"><p class="bosh">Yuklanmoqda…</p></div>
       </div>
+    </section>
+    <!-- OTZIVLAR -->
+    <section data-s="otzivlar" hidden>
+      <div class="top"><div><h1>💬 Otzivlar</h1><p>O'quvchilar ilovada «Profil → 💬 Fikr bildirish» orqali yozgan fikrlari. Fikr va takliflar talabalarga ham ko'rinadi (faqat ismi bilan) — keraksizini «yashirish» mumkin. «Xato» yozuvlari faqat sizga.</p></div></div>
+      <div class="stats">
+        <div class="card stat"><i>⭐</i><div><b id="oz-ort">–</b><span>O'rtacha baho</span></div></div>
+        <div class="card stat"><i>💬</i><div><b id="oz-jami">–</b><span>Jami</span></div></div>
+        <div class="card stat"><i>🆕</i><div><b id="oz-yangi-s">–</b><span>O'qilmagan</span></div></div>
+      </div>
+      <div class="card"><div class="head"><h3>Fikrlar</h3><div class="sp"><select id="oz-filtr" style="padding:8px 10px;border-radius:12px;border:2px solid var(--line);font:inherit;font-weight:700">
+          <option value="">Hammasi</option><option value="fikr">💭 Fikr</option><option value="taklif">💡 Taklif</option><option value="xato">🐞 Xato</option></select>
+          <button class="btn sm alt" id="oz-hammasi">✓ Hammasini o'qildi</button><button class="btn sm alt" id="oz-yangila">↻</button></div></div>
+        <div id="otzivlar"><p class="bosh">Yuklanmoqda…</p></div></div>
     </section>
     <!-- TAKLIFLAR -->
     <section data-s="takliflar" hidden>
@@ -343,7 +357,7 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
 (function(){
   "use strict";
   var SUPA = "https://qubrgtzfjmpyojaltfnf.supabase.co", KEY = "sb_publishable_32_AlXAqmxrZ0pr9UjFZJQ_XiNjsCy_", KALIT = "tb_platforma_panel";
-  var BOLIMLAR = { direktor: ["foydalanuvchilar", "takliflar", "guruhlar", "karvon", "ovozlar", "arizalar", "dars", "imtihon"], administrator: ["foydalanuvchilar", "takliflar", "guruhlar", "karvon", "arizalar", "dars", "imtihon"], ustoz: ["guruhlar", "karvon", "ovozlar", "dars", "imtihon"] };
+  var BOLIMLAR = { direktor: ["foydalanuvchilar", "otzivlar", "takliflar", "guruhlar", "karvon", "ovozlar", "arizalar", "dars", "imtihon"], administrator: ["foydalanuvchilar", "otzivlar", "takliflar", "guruhlar", "karvon", "arizalar", "dars", "imtihon"], ustoz: ["guruhlar", "karvon", "ovozlar", "dars", "imtihon"] };
   var token = null, men = null, ruxsat = [];
   try { token = localStorage.getItem(KALIT); } catch(e){}
   function $(id){ return document.getElementById(id); }
@@ -433,6 +447,38 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
     var qator = e.target.closest("[data-oq]"); if (qator) oqOch(+qator.getAttribute("data-oq"));
   });
 
+
+  // ---------- 💬 otzivlar ----------
+  var OZ = [], OZ_TUR = { fikr: "💭 Fikr", taklif: "💡 Taklif", xato: "🐞 Xato" };
+  function yuklaOtziv(){
+    if (ruxsat.indexOf("otzivlar") < 0) return Promise.resolve();
+    return rpc("p_otzivlar").then(function(d){
+      $("oz-ort").textContent = d.ortacha != null ? d.ortacha + " / 5" : "–"; $("oz-jami").textContent = d.jami; $("oz-yangi-s").textContent = d.yangi;
+      $("oz-yangi").hidden = !d.yangi; $("oz-yangi").textContent = d.yangi;
+      OZ = d.royxat || []; chizOtziv();
+    });
+  }
+  function chizOtziv(){
+    var f = $("oz-filtr").value, l = OZ.filter(function(o){ return !f || o.tur === f; });
+    $("otzivlar").innerHTML = l.length ? l.map(function(o){
+      return '<div class="row"' + (o.korildi ? '' : ' style="background:#FFF6DC;margin:0 -12px;padding:10px 12px;border-radius:12px"') + '><div class="g" style="flex:1;min-width:220px"><b>' +
+        '<span style="color:#F5A300;letter-spacing:1px">' + "★★★★★".slice(0, o.baho) + '<span style="color:#D9D2C3">' + "★★★★★".slice(o.baho) + '</span></span> · ' + OZ_TUR[o.tur] + ' · ' + esc(o.ism) + '</b>' +
+        (o.matn ? '<span style="white-space:pre-wrap;color:var(--ink);font-weight:600;font-size:15px">' + esc(o.matn) + '</span>' : '<span>(matnsiz)</span>') +
+        '<span>' + esc(o.vaqt) + (o.telefon ? ' · 📞 <a href="tel:' + esc(o.telefon) + '">' + esc(o.telefon) + '</a>' : '') + '</span></div>' +
+        (o.tur === "xato" ? '<span class="chip" style="background:#eee;color:#777">🔒 faqat sizga</span>'
+          : '<button class="btn sm alt" data-ozy="' + o.id + '" data-ha="' + (o.yashirin ? 0 : 1) + '">' + (o.yashirin ? "🙈 Yashirin · ko'rsatish" : "👁 Talabalarga ko'rinadi · yashirish") + '</button>') +
+        (o.korildi ? '<span class="chip toxt">✓ o\'qildi</span>' : '<button class="btn sm alt" data-ozk="' + o.id + '">✓ O\'qildi</button>') + '</div>';
+    }).join("") : '<p class="bosh">Hali otziv yo\'q.</p>';
+  }
+  $("oz-filtr").addEventListener("change", chizOtziv);
+  $("oz-yangila").addEventListener("click", function(){ yuklaOtziv().catch(xato); });
+  $("oz-hammasi").addEventListener("click", function(){ rpc("p_otziv_korildi", { p_id: null }).then(yuklaOtziv).catch(xato); });
+  $("otzivlar").addEventListener("click", function(e){
+    var y = e.target.getAttribute("data-ozy");
+    if (y){ rpc("p_otziv_yashir", { p_id: +y, p_ha: e.target.getAttribute("data-ha") === "1" }).then(yuklaOtziv).catch(xato); return; }
+    var id = e.target.getAttribute("data-ozk"); if (!id) return;
+    rpc("p_otziv_korildi", { p_id: +id }).then(yuklaOtziv).catch(xato);
+  });
 
   // ---------- 🎁 takliflar ----------
   function som(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm"; }
@@ -1132,7 +1178,7 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
       document.querySelectorAll("#tablar a").forEach(function(a){ a.hidden = ruxsat.indexOf(a.getAttribute("data-b")) < 0; });
       bolim();
       doChiz();
-      return Promise.all([yuklaFoyd(), yuklaTaklif(), yuklaKarvon(), yuklaOvoz(), yuklaArizalar(), yuklaGuruh()]);
+      return Promise.all([yuklaFoyd(), yuklaOtziv(), yuklaTaklif(),yuklaKarvon(), yuklaOvoz(), yuklaArizalar(), yuklaGuruh()]);
     }).catch(xato);
   }
   boshla();

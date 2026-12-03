@@ -553,6 +553,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     </div>
     <div class="card">
       <button class="setrow" id="p-taklif" type="button" style="color:var(--accent)">🎁 Do'stingni taklif qil<span id="p-taklif-h">›</span></button>
+      <button class="setrow" id="p-otziv" type="button">💬 Fikr bildirish (otziv)<span>›</span></button>
       <button class="setrow" id="o-kartalar-btn" type="button">🃏 Kartalarim<span id="p-kartalar">›</span></button>
       <button class="setrow" id="p-daraja" type="button">🎯 Darajam<span id="p-daraja-h">›</span></button>
       <button class="setrow" id="p-eslatma" type="button">🔔 Eslatmalar<span id="p-eslatma-h">›</span></button>
@@ -593,6 +594,11 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   <div class="dt-qadam" id="dt-qadam"></div>
   <div class="dots" id="dt-dots"></div>
   <div id="dt"></div>
+</div></div>
+
+<div class="olay" id="o-otziv" hidden><div class="in">
+  <div class="top-h"><b style="font-size:19px;font-weight:900">💬 Fikr bildirish</b><button class="x" type="button" data-yopol>✕</button></div>
+  <div id="otziv"></div>
 </div></div>
 
 <div class="olay" id="o-taklif" hidden><div class="in">
@@ -2184,6 +2190,57 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     var k = e.target.closest(".krt[data-audio]"); if (k){ ovoz.src = k.getAttribute("data-audio"); ovoz.play().catch(function(){}); }
     var y = e.target.closest("[data-yopol]"); if (y) y.closest(".olay").hidden = true;
   });
+  // ---- 💬 otziv ----
+  var OZ = { baho: 0, tur: "fikr" };
+  function otzivChiz(){
+    OZ = { baho: 0, tur: "fikr" };
+    $("otziv").innerHTML = '<div class="card" style="text-align:center"><b style="font-size:17px;font-weight:900">Ilova va darslar sizga yoqyaptimi?</b>' +
+      '<div id="oz-yul" style="display:flex;justify-content:center;gap:6px;margin:12px 0 4px">' + [1, 2, 3, 4, 5].map(function(n){
+        return '<button type="button" data-b="' + n + '" style="border:0;background:none;font-size:40px;line-height:1;padding:2px;filter:grayscale(1);opacity:.45;transition:transform .15s">⭐</button>'; }).join("") + '</div>' +
+      '<div class="soft" id="oz-izoh" style="min-height:20px;font-weight:800">Baho qo\'ying</div></div>' +
+      '<div class="card"><b style="font-weight:900">Nima haqida?</b><div id="oz-tur" class="dizayn" style="margin-top:10px">' +
+        [["fikr", "💭 Fikr"], ["taklif", "💡 Taklif"], ["xato", "🐞 Xato topdim"]].map(function(t){ return '<button type="button" style="background:var(--bg);color:var(--ink)" data-t="' + t[0] + '"' + (t[0] === "fikr" ? ' class="on"' : "") + '>' + t[1] + '</button>'; }).join("") + '</div>' +
+      '<textarea id="oz-matn" maxlength="1000" rows="5" placeholder="Fikringizni yozing: nima yoqdi, nima yoqmadi, nimani qo\'shaylik…" style="width:100%;margin-top:12px;padding:12px;border-radius:14px;border:2px solid var(--track);background:var(--bg);color:var(--ink);font:inherit;font-weight:700;resize:vertical"></textarea>' +
+      '<p class="err" id="oz-err" style="color:var(--err);font-weight:800;margin:6px 0 0"></p>' +
+      '<button class="btn wide" type="button" id="oz-yubor" style="margin-top:8px">📨 Yuborish</button></div>' +
+      '<p class="soft" style="font-size:13px;text-align:center">Fikr va takliflaringiz ismingiz bilan boshqa talabalarga ham ko\'rinadi. «Xato topdim» — faqat ustozga.</p>' +
+      '<div id="oz-ochiq"></div>';
+    otzivRoyxat();
+  }
+  function otzivRoyxat(){
+    rpc("p_otzivlar_ochiq", { p_token: token }).then(function(d){
+      if (!$("oz-ochiq")) return;
+      $("oz-ochiq").innerHTML = '<div class="card"><div style="display:flex;align-items:center"><b style="font-weight:900">👥 Talabalar fikri</b>' +
+        (d.soni ? '<span style="margin-left:auto;font-weight:900;color:#E9A23B">⭐ ' + d.ortacha + ' · ' + d.soni + ' ta</span>' : '') + '</div>' +
+        (d.royxat.length ? d.royxat.map(function(o){
+          return '<div style="display:flex;gap:10px;padding:12px 0;border-top:1px solid var(--track)"><span class="ava" style="width:38px;height:38px;flex:none;font-size:20px;display:grid;place-items:center;border-radius:50%;overflow:hidden;background:var(--track)">' + avatarHtml(o.rasm, o.avatar) + '</span>' +
+            '<div style="flex:1;min-width:0"><b>' + esc(o.ism) + '</b> <span style="color:#F5A300;letter-spacing:1px">' + "★★★★★".slice(0, o.baho) + '</span><span style="color:var(--track)">' + "★★★★★".slice(o.baho) + '</span>' +
+            '<div style="white-space:pre-wrap;word-wrap:break-word;margin:3px 0;font-weight:600">' + esc(o.matn) + '</div><small class="soft">' + (o.tur === "taklif" ? "💡 Taklif · " : "") + esc(o.sana) + '</small></div></div>'; }).join("")
+          : '<p class="soft" style="margin:8px 0 0">Hali hech kim yozmagan — birinchi bo\'ling!</p>') + '</div>';
+    }).catch(function(){});
+  }
+  var OZ_IZOH = ["", "😞 Yoqmadi", "😕 Unchalik emas", "🙂 Yaxshi", "😊 Juda yaxshi", "🤩 Zo'r!"];
+  $("p-otziv").addEventListener("click", function(){ otzivChiz(); $("o-otziv").hidden = false; });
+  $("otziv").addEventListener("click", function(e){
+    var b = e.target.closest("[data-b]"), t = e.target.closest("[data-t]");
+    if (b){ OZ.baho = +b.getAttribute("data-b"); $("oz-izoh").textContent = OZ_IZOH[OZ.baho];
+      $("oz-yul").querySelectorAll("[data-b]").forEach(function(x){ var on = +x.getAttribute("data-b") <= OZ.baho; x.style.filter = on ? "none" : "grayscale(1)"; x.style.opacity = on ? 1 : .45; x.style.transform = on ? "scale(1.12)" : "none"; }); }
+    if (t){ OZ.tur = t.getAttribute("data-t"); $("oz-tur").querySelectorAll("[data-t]").forEach(function(x){ x.classList.toggle("on", x === t); }); }
+    if (e.target.id === "oz-yubor"){
+      var matn = $("oz-matn").value.trim(), btn = e.target;
+      if (!OZ.baho){ $("oz-err").textContent = "Avval ⭐ baho qo'ying"; return; }
+      if ((OZ.tur !== "fikr" || OZ.baho < 4) && matn.length < 3){ $("oz-err").textContent = "Iltimos, bir-ikki so'z yozing"; $("oz-matn").focus(); return; }
+      btn.disabled = true; $("oz-err").textContent = "";
+      rpc("p_otziv_yoz", { p_token: token, p_baho: OZ.baho, p_tur: OZ.tur, p_matn: matn }).then(function(r){
+        btn.disabled = false;
+        if (r.xato){ $("oz-err").textContent = r.xato === "kop" ? "Bugun yetarlicha yozdingiz, ertaga yana yozing 🙂" : "Xatolik yuz berdi"; return; }
+        $("otziv").innerHTML = '<div class="card" style="text-align:center"><div style="font-size:56px">🙏</div><b style="font-size:19px;font-weight:900">Rahmat!</b>' +
+          '<p class="soft" style="margin:8px 0 14px">Fikringiz ustozga yetib bordi. Ilovani birga yaxshilaymiz!</p><button class="btn wide" type="button" data-yopol>Yopish</button></div><div id="oz-ochiq"></div>';
+        otzivRoyxat();
+      }, function(){ btn.disabled = false; $("oz-err").textContent = "Internet bilan bog'lanib bo'lmadi"; });
+    }
+  });
+
   // ---- 🎁 do'stingni taklif qil ----
   function som(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm"; }
   $("p-taklif").addEventListener("click", function(){
