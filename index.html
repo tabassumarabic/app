@@ -53,6 +53,22 @@ body.dC .wrap,body.dN .wrap{z-index:1}
 .tag{text-align:center;color:var(--soft);margin:0 0 18px}
 .card{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:var(--shadow);border:var(--border)}
 .hero{background:var(--hero);color:var(--heroInk);position:relative;overflow:hidden}
+.ks{position:relative;border-radius:24px;padding:16px 18px;margin-bottom:14px;color:#fff;overflow:hidden;background:linear-gradient(150deg,#D9734F,#B5502E 55%,#7E3219);box-shadow:0 8px 20px rgba(126,50,25,.25)}
+.ks:before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(rgba(255,220,140,.45),transparent 70%)}
+.ks .ust{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:13px;position:relative}
+.ks .kchip{background:rgba(255,255,255,.2);padding:5px 10px;border-radius:99px}
+.ks .krasm{width:84px;height:84px;position:absolute;right:14px;top:46px;transform:rotate(8deg);filter:drop-shadow(0 8px 12px rgba(0,0,0,.25))}
+.ks .kar{font-family:"Noto Naskh Arabic",serif;font-size:48px;font-weight:700;margin:12px 0 0;line-height:1.5;direction:rtl;text-align:left;position:relative}
+.ks .kuz{font-size:21px;font-weight:900;margin:-4px 0 2px;position:relative}
+.ks .ktop{font-size:12px;opacity:.85;font-weight:800;position:relative}
+.ks .kovoz{display:inline-flex;gap:6px;margin-top:10px;background:#fff;color:#B5502E;border:0;border-radius:99px;padding:8px 14px;font:900 14px Nunito,sans-serif;cursor:pointer;position:relative}
+.ks .ktg{display:flex;gap:8px;margin-top:12px;position:relative}
+.ks .ktg button{flex:1;border:0;border-radius:16px;padding:12px 6px;font:900 14px Nunito,sans-serif;cursor:pointer;background:#fff;color:#B5502E;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.ks .ktg button.b2{background:rgba(255,255,255,.18);color:#fff;box-shadow:none}
+.ks .kok{margin-top:12px;font-weight:900;position:relative}
+.ks-q .kar{font-family:"Noto Naskh Arabic",serif;font-size:42px;font-weight:700;text-align:center;color:#1E4F8A;margin:2px 0 6px;line-height:1.5}
+.ks-q .kv{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:11px 14px;font:800 16px Nunito,sans-serif;margin-top:8px;cursor:pointer}
+.ks-q .kv.ok{border-color:#58CC02;background:#EEFBE3;color:#2E7D00}.ks-q .kv.no{border-color:#E53935;background:#FDECEC;color:#B71C1C}
 .kicker{font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
 .big{font-size:22px;font-weight:900;line-height:1.2;margin:6px 0 4px}
 .soft{color:var(--soft);font-size:13.5px;font-weight:700}
@@ -487,6 +503,8 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       </div>
       <button class="btn wide" type="button" id="b-ornat-btn" style="margin-top:12px">📲 O'rnatish</button>
     </div>
+    <div id="b-kecha" class="card ks-q" hidden></div>
+    <div id="b-kunsoz" class="ks" hidden></div>
     <div class="card hero" id="b-karvon" style="cursor:pointer">
       <div class="kicker">Har yakshanba 20:00</div>
       <div class="big">🐪 Karvon poygasi</div>
@@ -828,7 +846,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 
   var boshla = function(){
     if (!token){ authKor(); return; }
-    yangila().then(function(){ ochish((location.hash || "#bugun").slice(1)); yuklaDaraja().catch(function(){}); return yuklaReyting(); })
+    yangila().then(function(){ ochish((location.hash || "#bugun").slice(1)); yuklaDaraja().catch(function(){}); yuklaKunSoz(); return yuklaReyting(); })
       .catch(function(ex){
         if (/kirish_kerak/.test(ex && ex.message)){ set("tb_p_token", null); token = null; authKor(); }
         else { authKor(); $("k-err").textContent = "Internet bilan bog'lanib bo'lmadi"; }
@@ -2202,6 +2220,42 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     var k = e.target.closest(".krt[data-audio]"); if (k){ ovoz.src = k.getAttribute("data-audio"); ovoz.play().catch(function(){}); }
     var y = e.target.closest("[data-yopol]"); if (y) y.closest(".olay").hidden = true;
   });
+  // ---- ☀️ kun so'zi ----
+  var KS = null;
+  function yuklaKunSoz(){
+    rpc("p_kun_sozi", { p_token: token }).then(function(d){ if (!d || !d.ar) return; KS = d; kunSozChiz(); kechaChiz(); }).catch(function(){});
+  }
+  function kunSozChiz(){
+    var d = KS, e = d.emoji ? '<img class="krasm" src="rasm/' + emKod(d.emoji) + '.png" alt="" onerror="this.remove()">' : "";
+    $("b-kunsoz").innerHTML = '<div class="ust"><span class="kchip">☀️ Kun so\'zi · ' + esc(d.sana) + '</span><span>' + esc(d.daraja) + '</span></div>' + e +
+      '<div class="kar">' + esc(d.ar) + '</div><div class="kuz">' + esc(d.uz) + '</div><div class="ktop">' + esc(String(d.toplam || "").replace(/^\S+\s+\S+\s+·\s*/, "")) + '</div>' +
+      (d.audio ? '<button class="kovoz" type="button" id="ks-ovoz">🔊 Tinglash</button>' : "") +
+      (d.bildi ? '<div class="kok">✅ Bugungi so\'z o\'rganildi' + (d.seriya > 1 ? ' · 🔥 ' + d.seriya + ' kun ketma-ket' : "") + '</div>'
+        : '<div class="ktg"><button type="button" id="ks-bildi">✅ Bildim · +5 XP</button><button type="button" class="b2" id="ks-yodla">📌 Yodlayman</button></div>');
+    $("b-kunsoz").hidden = false;
+    if ($("ks-ovoz")) $("ks-ovoz").onclick = function(){ new Audio(d.audio).play().catch(function(){}); };
+    if ($("ks-yodla")) $("ks-yodla").onclick = function(){ new Audio(d.audio).play().catch(function(){}); toast("Ovoz chiqarib 3 marta takrorlang 🙂"); };
+    if ($("ks-bildi")) $("ks-bildi").onclick = function(){ this.disabled = true;
+      rpc("p_kun_sozi_bildi", { p_token: token }).then(function(r){ KS.bildi = true; KS.seriya = r.seriya; kunSozChiz();
+        if (r.xp){ toast("⭐ +" + r.xp + " XP"); men.xp += r.xp; $("b-xp").textContent = men.xp; } }).catch(function(){ toast("Internet yo'q"); kunSozChiz(); }); };
+  }
+  function kechaChiz(){
+    var k = KS.kecha, el = $("b-kecha"); if (!k){ el.hidden = true; return; }
+    el.innerHTML = '<b style="font-weight:900;color:var(--soft);font-size:14px">🧠 Kechagi so\'zni eslaysizmi?</b><div class="kar">' + esc(k.ar) + '</div>' +
+      k.variantlar.map(function(v){ return '<button type="button" class="kv" data-v="' + esc(v) + '">' + esc(v) + '</button>'; }).join("");
+    el.hidden = false;
+    el.querySelectorAll(".kv").forEach(function(b){ b.onclick = function(){
+      el.querySelectorAll(".kv").forEach(function(x){ x.disabled = true; });
+      rpc("p_kun_sozi_javob", { p_token: token, p_javob: b.dataset.v }).then(function(r){
+        el.querySelectorAll(".kv").forEach(function(x){ if (x.dataset.v === r.javob) x.classList.add("ok"); else if (x === b) x.classList.add("no"); });
+        el.insertAdjacentHTML("beforeend", '<p style="font-weight:900;text-align:center;margin:10px 0 0;color:' + (r.togri ? "#58CC02" : "var(--soft)") + '">' +
+          (r.togri ? "To'g'ri! ⭐ +5 XP" : "Javob: " + esc(r.javob || "") + " — eslab qoling 🙂") + '</p>');
+        if (r.xp){ men.xp += r.xp; $("b-xp").textContent = men.xp; }
+        setTimeout(function(){ el.hidden = true; }, 2500);
+      }).catch(function(){ toast("Internet yo'q"); el.querySelectorAll(".kv").forEach(function(x){ x.disabled = false; }); });
+    }; });
+  }
+
   // ---- 📤 ulashish kartochkasi (YORQIN uslub, 1080x1350 PNG) ----
   var UK_DAR = [["A0", "#1D5B47", "الْمُسْتَوَى التَّمْهِيدِيُّ"], ["A1", "#B5502E", "الْمُبْتَدِئُ الْأَوَّلُ"], ["A2", "#1E4F8A", "الْمُبْتَدِئُ الثَّانِي"],
     ["B1", "#6E1A33", "الْمُتَوَسِّطُ الْأَوَّلُ"], ["B2", "#3A3B47", "الْمُتَوَسِّطُ الثَّانِي"], ["C1", "#2F5E5B", "الْمُتَقَدِّمُ الْأَوَّلُ"], ["C2", "#7A5520", "الْمُتَقَدِّمُ الثَّانِي"]];
