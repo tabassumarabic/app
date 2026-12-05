@@ -1582,8 +1582,13 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       var p = Math.round(k[t].ok * 100 / k[t].jami);
       return '<div class="dt-konikma"><span>' + TURLAR[t] + '</span><div class="bar"><u style="width:' + p + '%"></u></div><span>' + k[t].ok + '/' + k[t].jami + '</span></div>'; }).join("") + '</div>';
     h += '<p class="soft">Test: ' + esc(o.sana) + ' · qayta topshirish: ' + esc(o.keyingi) + ' dan keyin</p>' +
+      (o.natija !== "yangi" && DN[o.natija] ? '<button class="btn wide" type="button" id="dt-ulash">📤 Natijani ulashish</button>' : '') +
       '<button class="link" type="button" id="dt-tamom">Yopish</button></div>';
     $("dt").innerHTML = h;
+    if ($("dt-ulash")) $("dt-ulash").addEventListener("click", function(){
+      ulash("daraja", { ism: men.ism, k: o.natija, uz: n[2], avatar: avatarRasm(men.rasm, men.avatar), stiker: "rasm/1f393.png" },
+        "Arab tilidagi darajam — " + o.natija + " (" + n[2] + ")! 🎓 Sen ham bepul aniqlab ko'r:", this);
+    });
   }
   $("dt-yop").addEventListener("click", function(){
     if (DT && !confirm("Testni keyinroq davom ettirasizmi? (2 soat ichida shu joydan davom etadi)")) return;
@@ -2166,9 +2171,16 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     if (xato.length) h += '<div class="card xatolar" style="text-align:left"><b style="font-weight:900">📝 Xatolar ustida ishlash</b>' + xato.map(function(x){
       var s = x.q.savol; return '<div class="row"><span style="flex:1">' + esc(s.ar || s.uz || (s.audio ? "🔊" : "")) + '</span><span class="soft">' + esc(x.my || "—") + '</span><b style="color:#58CC02">' + esc(x.t) + '</b></div>';
     }).join("") + '</div>';
+    if (r.natija === "yutdi") h += '<button class="btn wide" type="button" id="duel-ulash" style="margin-top:12px">📤 G\'alabani ulashish</button>';
     h += '<button class="btn wide" type="button" id="yana" style="margin-top:12px">⚔️ Yana duel</button><button class="link" type="button" id="xaritaga">🗺 Xaritaga qaytish</button>';
     $("natija").innerHTML = h; $("o-natija").hidden = false;
     if ($("nusxa")) $("nusxa").addEventListener("click", function(){ navigator.clipboard && navigator.clipboard.writeText(location.origin + location.pathname + "#duel=" + r.kod); toast("Nusxa olindi"); });
+    if ($("duel-ulash")) $("duel-ulash").addEventListener("click", function(){
+      var rq = O && O.d && O.d.raqib;
+      ulash("duel", { ism: men.ism, men: r.ball, u: r.raqib_ball, izoh: r.togri + "/10 to'g'ri javob", raqib: rq ? rq.ism : "Raqib",
+        avatar: avatarRasm(men.rasm, men.avatar), ravatar: rq ? avatarRasm(rq.rasm, rq.avatar) : null, stiker: "rasm/1f3c6.png" },
+        "Tabassum'da arabcha duelda g'alaba qozondim! 🏆 Sen ham sinab ko'r:", this);
+    });
     $("yana").addEventListener("click", function(){ $("o-natija").hidden = true; duelBoshla(); });
     $("xaritaga").addEventListener("click", function(){ $("o-natija").hidden = true; ochish("duel"); });
   }
@@ -2190,6 +2202,67 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     var k = e.target.closest(".krt[data-audio]"); if (k){ ovoz.src = k.getAttribute("data-audio"); ovoz.play().catch(function(){}); }
     var y = e.target.closest("[data-yopol]"); if (y) y.closest(".olay").hidden = true;
   });
+  // ---- 📤 ulashish kartochkasi (YORQIN uslub, 1080x1350 PNG) ----
+  var UK_DAR = [["A0", "#1D5B47", "الْمُسْتَوَى التَّمْهِيدِيُّ"], ["A1", "#B5502E", "الْمُبْتَدِئُ الْأَوَّلُ"], ["A2", "#1E4F8A", "الْمُبْتَدِئُ الثَّانِي"],
+    ["B1", "#6E1A33", "الْمُتَوَسِّطُ الْأَوَّلُ"], ["B2", "#3A3B47", "الْمُتَوَسِّطُ الثَّانِي"], ["C1", "#2F5E5B", "الْمُتَقَدِّمُ الْأَوَّلُ"], ["C2", "#7A5520", "الْمُتَقَدِّمُ الثَّانِي"]];
+  function ukChiz(tur, o){
+    var W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H;
+    var x = c.getContext("2d"), OLTIN = "#E9B949";
+    var di = Math.max(0, UK_DAR.map(function(d){ return d[0]; }).indexOf(o.k)), RANG = tur === "duel" ? "#1E4F8A" : UK_DAR[di][1];
+    function rr(X, Y, w, h, r){ x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
+    function T(t, X, Y, f, col, al){ x.font = f; x.fillStyle = col; x.textAlign = al || "left"; x.fillText(t, X, Y); }
+    function och(hex, k){ var n = parseInt(hex.slice(1), 16), a = [n >> 16, n >> 8 & 255, n & 255];
+      return "rgb(" + a.map(function(v){ return Math.round(k > 0 ? v + (255 - v) * k : v * (1 + k)); }).join(",") + ")"; }
+    function logo(cx, cy, r, bg, fg){ x.fillStyle = bg; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); x.fillStyle = fg; x.beginPath(); x.arc(cx - r * .3, cy - r * .27, r * .14, 0, 7); x.arc(cx + r * .3, cy - r * .27, r * .14, 0, 7); x.fill();
+      x.strokeStyle = fg; x.lineWidth = r * .16; x.lineCap = "round"; x.beginPath(); x.arc(cx, cy + r * .04, r * .5, .15 * Math.PI, .85 * Math.PI); x.stroke(); }
+    function avatar(cx, cy, r, img, harf, bg, ram){ x.save(); x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fillStyle = bg; x.fill(); x.clip();
+      if (img) x.drawImage(img, cx - r, cy - r, r * 2, r * 2); else T(harf || "?", cx, cy + r * .35, "800 " + r + "px Manrope", "#fff", "center");
+      x.restore(); if (ram){ x.strokeStyle = ram; x.lineWidth = 6; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.stroke(); } }
+    function narvon(x0, x1, y){ var q = (x1 - x0) / 6; x.lineWidth = 8; x.lineCap = "round";
+      x.strokeStyle = "#EEE6D6"; x.beginPath(); x.moveTo(x0, y); x.lineTo(x1, y); x.stroke(); x.strokeStyle = RANG; x.beginPath(); x.moveTo(x0, y); x.lineTo(x0 + q * di, y); x.stroke();
+      UK_DAR.forEach(function(d, i){ var X = x0 + q * i; x.fillStyle = i <= di ? (i === di ? d[1] : RANG) : "#EEE6D6"; x.beginPath(); x.arc(X, y, i === di ? 36 : 16, 0, 7); x.fill();
+        if (i === di){ x.strokeStyle = OLTIN; x.lineWidth = 6; x.stroke(); T(d[0], X, y + 10, "800 28px Manrope", "#fff", "center"); } else T(d[0], X, y + 58, "800 26px Manrope", "#A89C84", "center"); }); }
+    function yukla(src){ return new Promise(function(ok){ if (!src) return ok(null); var i = new Image(); i.crossOrigin = "anonymous"; i.onload = function(){ ok(i); }; i.onerror = function(){ ok(null); }; i.src = src; }); }
+    var fon = document.fonts ? Promise.all(["800 60px Manrope", "700 60px 'Noto Naskh Arabic'"].map(function(f){ return document.fonts.load(f); })).catch(function(){}) : 0;
+    return Promise.all([fon, yukla(o.stiker), yukla(o.avatar), yukla(o.ravatar)]).then(function(r){
+      var st = r[1], ism1 = String(o.ism || "").split(" ")[0];
+      var g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, och(RANG, .15)); g.addColorStop(.55, RANG); g.addColorStop(1, och(RANG, -.45)); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      [[900, 180, 320, .18], [120, 620, 260, .12], [980, 820, 200, .1]].forEach(function(b){ var rg = x.createRadialGradient(b[0], b[1], 0, b[0], b[1], b[2]);
+        rg.addColorStop(0, "rgba(255,220,140," + b[3] * 2 + ")"); rg.addColorStop(1, "rgba(255,220,140,0)"); x.fillStyle = rg; x.fillRect(b[0] - b[2], b[1] - b[2], b[2] * 2, b[2] * 2); });
+      logo(104, 104, 34, "#fff", RANG); T("Tabassum", 154, 118, "800 40px Manrope", "#fff"); T(ism1, W - 80, 117, "800 36px Manrope", "#fff", "right");
+      if (tur === "daraja"){ T(o.k, 60, 640, "800 470px Manrope", "#fff"); if (st){ x.save(); x.rotate(.12); x.drawImage(st, 700, 170, 300, 300); x.restore(); } }
+      else { T(o.men + ":" + o.u, 60, 600, "800 " + (String(o.men).length + String(o.u).length > 4 ? 250 : 340) + "px Manrope", "#fff"); if (st){ x.save(); x.rotate(.1); x.drawImage(st, 740, 70, 280, 280); x.restore(); } }
+      x.save(); x.shadowColor = "rgba(0,0,0,.25)"; x.shadowBlur = 50; x.shadowOffsetY = 20; x.fillStyle = "#fff"; rr(60, 720, W - 120, 560, 56); x.fill(); x.restore();
+      if (tur === "daraja"){
+        T("Mening arab tili darajam", 120, 820, "800 52px Manrope", "#1C1A17"); T(o.uz || "", 120, 878, "700 36px Manrope", "#8C8371");
+        x.save(); x.direction = "rtl"; T(UK_DAR[di][2], W - 120, 878, "700 44px 'Noto Naskh Arabic'", RANG, "right"); x.restore();
+        narvon(150, W - 150, 990);
+      } else {
+        T("Arabcha duelda g'alaba!", 120, 820, "800 52px Manrope", "#1C1A17"); T(o.izoh || "", 120, 878, "700 36px Manrope", "#8C8371");
+        avatar(170, 990, 56, r[2], ism1[0], RANG, OLTIN); T(ism1, 250, 1004, "800 38px Manrope", "#1C1A17");
+        var raq = String(o.raqib || "").split(" ")[0]; avatar(W - 170, 990, 56, r[3], raq[0], "#B9B1A2"); T(raq, W - 250, 1004, "800 38px Manrope", "#8C8371", "right");
+      }
+      x.fillStyle = "#F4EEE2"; rr(100, 1110, W - 200, 120, 60); x.fill();
+      T("Sen ham qo'shil — 1-oy tekin", 150, 1162, "800 34px Manrope", RANG); T("tabassumarabic.github.io/app", 150, 1204, "700 27px Manrope", "#8C8371");
+      x.fillStyle = RANG; x.beginPath(); x.arc(W - 160, 1170, 36, 0, 7); x.fill(); T("→", W - 160, 1186, "800 42px Manrope", "#fff", "center");
+      return c;
+    });
+  }
+  function avatarRasm(rasmUrl, emoji){ return rasmUrl || (emoji ? "rasm/" + emKod(emoji) + ".png" : null); }
+  function ulash(tur, o, matn, btn){
+    if (btn) btn.disabled = true; toast("Rasm tayyorlanmoqda…");
+    Promise.all([ukChiz(tur, o), rpc("p_taklif", { p_token: token }).catch(function(){ return null; })]).then(function(r){
+      var link = location.origin + location.pathname + (r[1] && r[1].kod ? "?t=" + r[1].kod : ""), txt = matn + "\n" + link;
+      r[0].toBlob(function(b){
+        if (btn) btn.disabled = false;
+        var f = new File([b], "tabassum.png", { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], text: txt }).catch(function(){});
+        else { var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "tabassum.png"; document.body.appendChild(a); a.click(); a.remove();
+          if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(function(){}); toast("📥 Rasm saqlandi, havola nusxalandi"); }
+      }, "image/png");
+    }).catch(function(){ if (btn) btn.disabled = false; toast("Rasm tayyorlab bo'lmadi"); });
+  }
+
   // ---- 💬 otziv ----
   var OZ = { baho: 0, tur: "fikr" };
   function otzivChiz(){
