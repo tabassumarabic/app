@@ -96,6 +96,14 @@ input:focus{border-color:var(--accent)}
 .mini .ic{font-size:26px}
 .mini b{display:block;font-weight:900;font-size:15px;margin-top:6px}
 .lb{display:flex;align-items:center;gap:10px;padding:7px 0;font-weight:800;font-size:14px}
+.golib{margin:10px 0 6px;padding:12px;border-radius:18px;background:linear-gradient(160deg,#FFF6DD,#FBEBC4)}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:8px}
+.pd{flex:1;max-width:110px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;text-align:center}
+.pd .av{width:44px;height:44px;font-size:26px}.pd.p1 .av{width:58px;height:58px;font-size:34px}
+.pd b{font-weight:900;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pd .ust{width:100%;border-radius:12px 12px 0 0;background:#E9B949;color:#fff;font-size:22px;padding:6px 0;margin-top:4px}
+.pd.p1 .ust{height:58px;background:linear-gradient(#F2C94C,#D9A520)}.pd.p2 .ust{height:42px;background:linear-gradient(#D6D6D6,#A9A9A9)}.pd.p3 .ust{height:32px;background:linear-gradient(#E0A877,#B87333)}
+.pd.me b{color:var(--accent)}
 .lb .n{width:24px;text-align:center;color:var(--soft)}
 .av{width:30px;height:30px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-size:16px;overflow:hidden;flex:none}
 .av img{width:100%;height:100%;object-fit:cover}
@@ -519,7 +527,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       <div class="card mini" id="b-oyinlar" style="cursor:pointer"><div class="ic">🎮</div><b style="font-family:'Noto Naskh Arabic',serif;font-size:17px">أَلْعَابٌ</b><span class="soft">O'yinlar: 60 soniya, juftlik, so'z terish</span></div>
     </div>
     <div class="card">
-      <b style="font-weight:900">🏆 Haftalik reyting</b>
+      <div style="display:flex;align-items:center;gap:8px"><b style="font-weight:900">🏆 Haftalik reyting</b><span class="chip" id="r-qolgan" style="margin-left:auto;font-size:12px" title="Hafta tugashiga"></span></div>
       <div id="reyting"></div>
     </div>
   </section>
@@ -836,10 +844,20 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     xaritaChiz();
   }
   function yuklaReyting(){
-    return rpc("p_reyting", { p_token: token }).then(function(r){
-      $("reyting").innerHTML = r && r.length ? r.map(function(x){
-        return '<div class="lb' + (x.men ? " me" : "") + '"><span class="n">' + x.orin + '</span><span class="av">' + avatarHtml(x.rasm, x.avatar) + '</span>' + esc(x.men ? "Siz" : x.ism) + '<span class="x">' + x.xp + '</span></div>';
+    return rpc("p_reyting2", { p_token: token }).then(function(d){
+      var r = d.royxat || [], MED = ["🥇", "🥈", "🥉"], q = d.qolgan || 0, kun = Math.floor(q / 86400), soat = Math.floor(q % 86400 / 3600);
+      $("r-qolgan").textContent = "⏳ " + (kun ? kun + " kun " : "") + (kun || soat ? soat + " soat" : Math.max(1, Math.floor(q / 60)) + " daqiqa");
+      var g = d.golib || [], h = "";
+      if (g.length) h += '<div class="golib"><div class="soft" style="font-size:12px;font-weight:900;margin-bottom:6px">O\'TGAN HAFTA G\'OLIBLARI</div><div class="podium">' +
+        [1, 0, 2].filter(function(i){ return g[i]; }).map(function(i){ var x = g[i];
+          return '<div class="pd p' + x.orin + (x.men ? " me" : "") + '"><span class="av">' + avatarHtml(x.rasm, x.avatar) + '</span><b>' + esc(x.men ? "Siz" : x.ism) + '</b><span class="soft">' + x.xp + ' XP</span><div class="ust">' + (MED[x.orin - 1] || "🏅") + '</div></div>';
+        }).join("") + '</div></div>';
+      h += r.length ? r.map(function(x){
+        return '<div class="lb' + (x.men ? " me" : "") + '"><span class="n">' + (x.orin <= 3 ? MED[x.orin - 1] : x.orin) + '</span><span class="av">' + avatarHtml(x.rasm, x.avatar) + '</span>' + esc(x.men ? "Siz" : x.ism) + '<span class="x">' + x.xp + '</span></div>';
       }).join("") : '<p class="soft" style="margin:10px 0 0">Bu hafta hali hech kim ball to\'plamadi. Mashq qiling yoki duel o\'ynang — reyting shu yerda chiqadi.</p>';
+      h += '<p class="soft" style="font-size:12px;margin:10px 0 0;text-align:center">Hafta oxirida top-3 ga sandiq: 🥇 3 · 🥈 2 · 🥉 1</p>';
+      $("reyting").innerHTML = h;
+      if (d.tabrik) setTimeout(function(){ toast((MED[d.tabrik.orin - 1] || "🏅") + " Tabriklaymiz! O'tgan hafta " + d.tabrik.orin + "-o'rin — +" + d.tabrik.sandiq + " sandiq 🎁"); }, 800);
     });
   }
   function yangila(){ return rpc("p_men", { p_token: token }).then(function(m){ if (!m) throw new Error("kirish_kerak"); men = m; chiz(); }); }
