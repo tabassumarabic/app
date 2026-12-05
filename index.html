@@ -113,6 +113,7 @@ input:focus{border-color:var(--accent)}
 .dk .bar{height:6px;border-radius:9px;background:var(--track);margin-top:5px;overflow:hidden}.dk .bar u{display:block;height:100%;background:#E9B949}
 .dk button{border:0;border-radius:14px;padding:9px 12px;font:900 14px Nunito,sans-serif;background:#E9B949;color:#fff;cursor:pointer;white-space:nowrap}
 .dk button:disabled{background:var(--track);color:var(--soft);cursor:default}
+.art{font-family:"Noto Naskh Arabic",serif;font-weight:700;font-size:1.15em}#r-davr button{line-height:1.15}#r-davr small{display:block;font-size:11px;font-weight:800;opacity:.75}
 .lb .n{width:24px;text-align:center;color:var(--soft)}
 .av{width:30px;height:30px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-size:16px;overflow:hidden;flex:none}
 .av img{width:100%;height:100%;object-fit:cover}
@@ -536,11 +537,11 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       <div class="card mini" id="b-oyinlar" style="cursor:pointer"><div class="ic">🎮</div><b style="font-family:'Noto Naskh Arabic',serif;font-size:17px">أَلْعَابٌ</b><span class="soft">O'yinlar: 60 soniya, juftlik, so'z terish</span></div>
     </div>
     <button class="card" type="button" id="b-dokon" style="cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;font:inherit;color:inherit">
-      <span style="font-size:34px">🛒</span><span style="flex:1"><b style="font-weight:900;display:block">Do'kon</b><span class="soft" style="font-size:13px">Chegirma, olov, ramka va sandiq</span></span>
+      <span style="font-size:34px">🛒</span><span style="flex:1"><b style="font-weight:900;display:block"><span class="art">السُّوقُ</span> <span class="soft" style="font-size:13px">· Do'kon</span></b><span class="soft" style="font-size:13px">Chegirma, olov, ramka va sandiq</span></span>
       <span class="chip">🪙 <span id="b-dinor2">0</span></span></button>
     <div class="card">
-      <div style="display:flex;align-items:center;gap:8px"><b style="font-weight:900">🏆 Reyting</b><span class="chip" id="r-qolgan" style="margin-left:auto;font-size:12px" title="Hafta tugashiga"></span></div>
-      <div class="seg" id="r-davr" style="margin:10px 0 0"><button type="button" class="on" data-d="hafta">Hafta</button><button type="button" data-d="oy">Oy</button><button type="button" data-d="yil">Yil</button></div>
+      <div style="display:flex;align-items:center;gap:8px"><b style="font-weight:900">🏆 <span class="art">التَّرْتِيبُ</span> <span class="soft" style="font-size:13px">· Reyting</span></b><span class="chip" id="r-qolgan" style="margin-left:auto;font-size:12px" title="Hafta tugashiga"></span></div>
+      <div class="seg" id="r-davr" style="margin:10px 0 0"><button type="button" class="on" data-d="hafta"><span class="art">أُسْبُوعٌ</span><small>Hafta</small></button><button type="button" data-d="oy"><span class="art">شَهْرٌ</span><small>Oy</small></button><button type="button" data-d="yil"><span class="art">سَنَةٌ</span><small>Yil</small></button></div>
       <div id="reyting"></div>
     </div>
   </section>
@@ -636,7 +637,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 </div></div>
 
 <div class="olay" id="o-dokon" hidden><div class="in">
-  <div class="top-h"><b style="font-size:19px;font-weight:900">🛒 Do'kon</b><button class="x" type="button" data-yopol>✕</button></div>
+  <div class="top-h"><b style="font-size:19px;font-weight:900">🛒 <span class="art">السُّوقُ</span> <span class="soft" style="font-size:14px">· Do'kon</span></b><button class="x" type="button" data-yopol>✕</button></div>
   <div id="dokon"></div>
 </div></div>
 
@@ -911,17 +912,17 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   }
   var HK = ["", "Du", "Se", "Ch", "Pa", "Ju", "Sh", "Ya"];
   function dokonChiz(d){
-    var h = '<div class="dk-bal"><span style="font-size:40px">🪙</span><div><b>' + d.dinor + '</b><div style="font-weight:800;font-size:13px;opacity:.9">dinor · har 10 XP = 1 dinor (kuniga ≤15)</div></div></div>';
+    var h = '<div class="dk-bal"><span style="font-size:40px">🪙</span><div><b>' + d.dinor + '</b><div style="font-weight:800;font-size:13px;opacity:.9">دِينَارٌ · har 10 XP = 1 dinor (kuniga ≤15)</div></div></div>';
     if (!d.boshlandi) h += '<div class="card" style="display:flex;gap:10px;align-items:center;background:#FFF6DD"><span style="font-size:28px">🔒</span><span style="font-weight:800;font-size:14px">Dinor yig\'ish va xaridlar ' +
       (d.boshlanadi ? d.boshlanadi + " dan" : "darslar boshlanganda") + ' ochiladi. Hozircha do\'konni ko\'rib chiqing 🙂</span></div>';
-    h += '<div class="dk-h">💸 Oylik to\'lovdan chegirma</div>';
+    h += '<div class="dk-h">💸 <span class="art">التَّخْفِيضُ</span> · Oylik to\'lovdan chegirma</div>';
     if (!d.markaz) h += '<p class="soft" style="font-size:13px;margin:0 4px 8px">Chegirmalar markaz o\'quvchilari uchun. Guruhga yozilsangiz ochiladi 🙂</p>';
     else h += '<p class="soft" style="font-size:13px;margin:0 4px 8px">' + esc(d.keyingi_oy) + ' to\'loviga · hozir: ' + d.foiz + '% (eng ko\'pi 20%) · oyiga bitta</p>';
     CHEG.forEach(function(c){
       var yopiq = !d.markaz || d.chegirma_olindi || d.foiz + c[0] > 20;
       h += dkQator("💸", c[0] + "% chegirma", som(500000 * c[0] / 100) + " arzonroq", c[1], d, 'data-x="chegirma" data-n="' + c[0] + '"', d.chegirma_olindi ? "Olingan" : "", yopiq);
     });
-    h += '<div class="dk-h">🔥 Olov</div>';
+    h += '<div class="dk-h">🔥 <span class="art">الشُّعْلَةُ</span> · Olov</div>';
     h += dkQator("🔥", "Olov · zaxirada " + d.olov_zaxira + " ta", "Uy vazifasini qilolmagan kunga qo'ying — seriya uzilmaydi va karvon chiptasi uchun kun hisoblanadi (haftasiga 3 tagacha)", 10, d, 'data-x="olov"');
     h += '<div class="card" style="padding:12px"><div class="soft" style="font-size:12px;font-weight:900;margin-bottom:8px">OXIRGI 7 KUN</div><div style="display:flex;gap:6px">' +
       (d.kunlar || []).map(function(k){
@@ -931,15 +932,15 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
         return '<div style="flex:1;text-align:center;font-size:12px;font-weight:800"><div class="soft">' + HK[k.hafta_kuni] + '</div><div style="font-size:22px;margin:2px 0">' + ic + '</div>' +
           (mumkin ? '<button type="button" data-olov="' + k.sana + '" style="border:0;border-radius:10px;padding:4px 0;width:100%;background:#E9733A;color:#fff;font:900 11px Nunito,sans-serif;cursor:pointer">+🔥</button>' : '<div class="soft">' + esc(k.kun) + '</div>') + '</div>';
       }).join("") + '</div><p class="soft" style="font-size:12px;margin:8px 0 0">✅ uy vazifasi · 🔥 olov · ❌ o\'tkazib yuborilgan · 💤 yakshanba · bu hafta ' + d.olov_hafta + '/3 olov ishlatilgan</p></div>';
-    h += '<div class="dk-h">🖼 Avatar ramkasi</div>';
+    h += '<div class="dk-h">🖼 <span class="art">الْإِطَارُ</span> · Avatar ramkasi</div>';
     RAMKALAR.forEach(function(r){
       var bor = d.ramkalar.indexOf(r[0]) >= 0, tanl = d.ramka === r[0];
       h += bor ? '<div class="dk"><div class="ic"><span class="av rm-' + r[0] + '" style="width:34px;height:34px;margin:auto">' + avatarHtml(men.rasm, men.avatar) + '</span></div><div class="t"><b>' + r[1] + '</b><span>' + (tanl ? "Taqilgan ✓" : "Sizda bor") + '</span></div>' +
         '<button type="button" data-ramka="' + (tanl ? "" : r[0]) + '">' + (tanl ? "Yechish" : "Taqish") + '</button></div>'
         : dkQator('<span class="av rm-' + r[0] + '" style="width:34px;height:34px;margin:auto">' + avatarHtml(men.rasm, men.avatar) + '</span>', r[1], "Reytingda hamma ko'radi", r[2], d, 'data-x="ramka" data-n="' + r[0] + '"');
     });
-    h += '<div class="dk-h">🎁 Sandiq</div>' + dkQator("🎁", "Sandiq", "3 ta so'z kartasi + omadingiz kelsa bonus: 🪙 dinor yoki ⭐ XP", 3, d, 'data-x="sandiq"');
-    if (d.tarix.length) h += '<div class="dk-h">🧾 Oxirgi amallar</div><div class="card">' + d.tarix.map(function(t){
+    h += '<div class="dk-h">🎁 <span class="art">الصُّنْدُوقُ</span> · Sandiq</div>' + dkQator("🎁", "Sandiq", "3 ta so'z kartasi + omadingiz kelsa bonus: 🪙 dinor yoki ⭐ XP", 3, d, 'data-x="sandiq"');
+    if (d.tarix.length) h += '<div class="dk-h">🧾 <span class="art">السِّجِلُّ</span> · Oxirgi amallar</div><div class="card">' + d.tarix.map(function(t){
       return '<div class="row" style="display:flex;justify-content:space-between;padding:4px 0;font-weight:800;font-size:14px"><span>' + esc(t.sabab) + ' <span class="soft">' + esc(t.sana) + '</span></span><b style="color:' + (t.summa > 0 ? "#58CC02" : "var(--soft)") + '">' + (t.summa > 0 ? "+" : "") + t.summa + '</b></div>'; }).join("") + '</div>';
     $("dokon").innerHTML = h;
   }
@@ -2351,18 +2352,27 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     rpc("p_kun_sozi", { p_token: token }).then(function(d){ if (!d || !d.ar) return; KS = d; kunSozChiz(); kechaChiz(); }).catch(function(){});
   }
   function kunSozChiz(){
-    var d = KS, e = d.emoji ? '<img class="krasm" src="rasm/' + emKod(d.emoji) + '.png" alt="" onerror="this.remove()">' : "";
-    $("b-kunsoz").innerHTML = '<div class="ust"><span class="kchip">☀️ Kun so\'zi · ' + esc(d.sana) + '</span><span>' + esc(d.daraja) + '</span></div>' + e +
-      '<div class="kar">' + esc(d.ar) + '</div><div class="kuz">' + esc(d.uz) + '</div><div class="ktop">' + esc(String(d.toplam || "").replace(/^\S+\s+\S+\s+·\s*/, "")) + '</div>' +
+    var d = KS, javob = !!d.javob, e = javob && d.emoji ? '<img class="krasm" src="rasm/' + emKod(d.emoji) + '.png" alt="" onerror="this.remove()">' : "";
+    $("b-kunsoz").innerHTML = '<div class="ust"><span class="kchip">☀️ كَلِمَةُ الْيَوْمِ · ' + esc(d.sana) + '</span><span>' + esc(d.daraja) + '</span></div>' + e +
+      '<div class="kar">' + esc(d.ar) + '</div>' +
+      (javob ? '<div class="kuz">' + esc(d.uz) + '</div><div class="ktop">' + esc(String(d.toplam || "").replace(/^\S+\s+\S+\s+·\s*/, "")) + '</div>'
+             : '<div class="kuz" style="font-size:16px">Bu so\'z nima degani? 🤔</div>') +
       (d.audio ? '<button class="kovoz" type="button" id="ks-ovoz">🔊 Tinglash</button>' : "") +
-      (d.bildi ? '<div class="kok">✅ Bugungi so\'z o\'rganildi' + (d.seriya > 1 ? ' · 🔥 ' + d.seriya + ' kun ketma-ket' : "") + '</div>'
-        : '<div class="ktg"><button type="button" id="ks-bildi">✅ Bildim · +5 XP</button><button type="button" class="b2" id="ks-yodla">📌 Yodlayman</button></div>');
+      (javob ? '<div class="kok">' + (d.bildi ? '✅ To\'g\'ri topdingiz' + (d.seriya > 1 ? ' · 🔥 ' + d.seriya + ' kun ketma-ket' : "") : '📌 Eslab qoling — ertaga yana so\'raladi') + '</div>'
+             : '<div class="ktg" style="flex-wrap:wrap">' + (d.variantlar || []).map(function(v){
+                 return '<button type="button" class="ks-v" data-v="' + esc(v) + '" style="flex:1 1 40%">' + esc(v) + '</button>'; }).join("") + '</div><div class="ktop" style="margin-top:8px">To\'g\'ri topsangiz ⭐ +5 XP</div>');
     $("b-kunsoz").hidden = false;
     if ($("ks-ovoz")) $("ks-ovoz").onclick = function(){ new Audio(d.audio).play().catch(function(){}); };
-    if ($("ks-yodla")) $("ks-yodla").onclick = function(){ new Audio(d.audio).play().catch(function(){}); toast("Ovoz chiqarib 3 marta takrorlang 🙂"); };
-    if ($("ks-bildi")) $("ks-bildi").onclick = function(){ this.disabled = true;
-      rpc("p_kun_sozi_bildi", { p_token: token }).then(function(r){ KS.bildi = true; KS.seriya = r.seriya; kunSozChiz();
-        if (r.xp){ toast("⭐ +" + r.xp + " XP"); men.xp += r.xp; $("b-xp").textContent = men.xp; } }).catch(function(){ toast("Internet yo'q"); kunSozChiz(); }); };
+    $("b-kunsoz").querySelectorAll(".ks-v").forEach(function(btn){ btn.onclick = function(){
+      $("b-kunsoz").querySelectorAll(".ks-v").forEach(function(x){ x.disabled = true; });
+      rpc("p_kun_sozi_bildi", { p_token: token, p_javob: btn.dataset.v }).then(function(r){
+        $("b-kunsoz").querySelectorAll(".ks-v").forEach(function(x){
+          if (x.dataset.v === r.uz){ x.style.background = "#58CC02"; x.style.color = "#fff"; } else if (x === btn){ x.style.background = "#E53935"; x.style.color = "#fff"; } });
+        if (d.audio) new Audio(d.audio).play().catch(function(){});
+        if (r.xp){ toast("⭐ +" + r.xp + " XP"); men.xp += r.xp; $("b-xp").textContent = men.xp; }
+        setTimeout(function(){ KS.javob = r.togri ? "togri" : "xato"; KS.bildi = !!r.togri; KS.uz = r.uz; KS.emoji = r.emoji; KS.toplam = r.toplam; if (r.seriya != null) KS.seriya = r.seriya; kunSozChiz(); }, 1400);
+      }).catch(function(){ toast("Internet yo'q"); kunSozChiz(); });
+    }; });
   }
   function kechaChiz(){
     var k = KS.kecha, el = $("b-kecha"); if (!k){ el.hidden = true; return; }
