@@ -237,6 +237,8 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
         Oylik to'lovni olayotganda «💸 Chegirmani ishlatish» bosing (oyiga 1 marta, ko'pi bilan 500 000 so'm; qolgani keyingi oyga o'tadi).</p></div></div>
       <div class="card"><div class="head"><h3>Taklif qilganlar</h3><div class="sp"><button class="btn sm alt" id="tk-yangila">↻</button></div></div>
         <div id="takliflar"><p class="bosh">Yuklanmoqda…</p></div></div>
+      <div class="card"><div class="head"><h3>🪙 Dinor va g'olib chegirmalari</h3><div class="sp"><input type="month" id="dc-oy" style="padding:6px 8px;border-radius:10px;border:1px solid var(--line)"></div></div>
+        <div id="dinor-cheg"><p class="bosh">Yuklanmoqda…</p></div></div>
     </section>
     <!-- KARVON -->
     <section data-s="karvon" hidden>
@@ -496,7 +498,24 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
       }).join("") : '<p class="bosh">Hali hech kim do\'st taklif qilmagan. O\'quvchilar ilovada «Profil → 🎁 Do\'stingni taklif qil» dan havola oladi.</p>';
     });
   }
-  $("tk-yangila").addEventListener("click", function(){ yuklaTaklif().catch(xato); });
+  function yuklaDinorCheg(){
+    if (ruxsat.indexOf("takliflar") < 0) return Promise.resolve();
+    if (!$("dc-oy").value){ var t = new Date(); $("dc-oy").value = t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0"); }
+    return rpc("p_dinor_chegirmalar", { p_oy: $("dc-oy").value + "-01" }).then(function(d){
+      $("dinor-cheg").innerHTML = d.royxat.length ? d.royxat.map(function(x){
+        return '<div class="row"><div class="g"><b>' + esc(x.ism) + '</b><span>' + (x.tur === "golib" ? "🏆 Oy g'olibi (" + esc(x.narsa) + ")" : "🛒 Dinorga olingan") +
+          ' · <b>' + x.foiz + '% = ' + som(x.summa) + '</b>' + (x.telefon ? ' · 📞 ' + esc(x.telefon) : '') + '</span></div>' +
+          (x.ishlatildi ? '<span class="chip toxt">✅ Ishlatildi</span><button class="del" data-dc="' + x.id + '" data-ha="0">bekor</button>'
+                        : '<button class="btn sm" data-dc="' + x.id + '" data-ha="1">💸 Ishlatildi</button>') + '</div>';
+      }).join("") : '<p class="bosh">' + esc(d.oy) + ' to\'loviga chegirma yo\'q.</p>';
+    });
+  }
+  $("dc-oy").addEventListener("change", function(){ yuklaDinorCheg().catch(xato); });
+  $("dinor-cheg").addEventListener("click", function(e){
+    var b = e.target.closest("[data-dc]"); if (!b) return;
+    rpc("p_dinor_chegirma_ishlat", { p_id: +b.dataset.dc, p_ha: b.dataset.ha === "1" }).then(function(){ toast("Saqlandi"); return yuklaDinorCheg(); }).catch(xato);
+  });
+  $("tk-yangila").addEventListener("click", function(){ yuklaTaklif().catch(xato); yuklaDinorCheg().catch(xato); });
   $("takliflar").addEventListener("click", function(e){
     var b = e.target, ism = b.getAttribute("data-ism"), id;
     if ((id = b.getAttribute("data-toladi"))){
@@ -1178,7 +1197,7 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
       document.querySelectorAll("#tablar a").forEach(function(a){ a.hidden = ruxsat.indexOf(a.getAttribute("data-b")) < 0; });
       bolim();
       doChiz();
-      return Promise.all([yuklaFoyd(), yuklaOtziv(), yuklaTaklif(),yuklaKarvon(), yuklaOvoz(), yuklaArizalar(), yuklaGuruh()]);
+      return Promise.all([yuklaFoyd(), yuklaOtziv(), yuklaTaklif(), yuklaDinorCheg().catch(function(){}), yuklaKarvon(), yuklaOvoz(), yuklaArizalar(), yuklaGuruh()]);
     }).catch(xato);
   }
   boshla();
