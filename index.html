@@ -526,7 +526,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     <div class="card hero" id="b-karvon" style="cursor:pointer">
       <div class="kicker">Har yakshanba 20:00</div>
       <div class="big">🐪 Karvon poygasi</div>
-      <div class="soft">Haftalik jamoaviy o'yin. 5 kun ketma-ket uy vazifasini bajarib (🔥 5 ta olov) chipta oling, shanba–yakshanba 13:00 gacha ro'yxatdan o'ting va yakshanba 20:00 da jamoangiz bilan poygaga chiqing!</div>
+      <div class="soft">Haftalik jamoaviy o'yin. 5 kun ketma-ket uy vazifasini bajarib chipta oling (do'kon olovi sanalmaydi), shanba–yakshanba 13:00 gacha ro'yxatdan o'ting va yakshanba 20:00 da jamoangiz bilan poygaga chiqing!</div>
     </div>
     <div class="card" id="b-daraja" style="cursor:pointer;display:block;width:100%;text-align:left">
       <b style="font-weight:900" id="b-daraja-t">🎯 Darajangizni bilib oling</b>
@@ -923,7 +923,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       h += dkQator("💸", c[0] + "% chegirma", som(500000 * c[0] / 100) + " arzonroq", c[1], d, 'data-x="chegirma" data-n="' + c[0] + '"', d.chegirma_olindi ? "Olingan" : "", yopiq);
     });
     h += '<div class="dk-h">🔥 <span class="art">الشُّعْلَةُ</span> · Olov</div>';
-    h += dkQator("🔥", "Olov · zaxirada " + d.olov_zaxira + " ta", "Uy vazifasini qilolmagan kunga qo'ying — seriya uzilmaydi va karvon chiptasi uchun kun hisoblanadi (haftasiga 3 tagacha)", 10, d, 'data-x="olov"');
+    h += dkQator("🔥", "Olov · zaxirada " + d.olov_zaxira + " ta", "Uy vazifasini qilolmagan kunga qo'ying — 🔥 seriya uzilmaydi (haftasiga 3 tagacha). Karvon chiptasiga sanalmaydi", 10, d, 'data-x="olov"');
     h += '<div class="card" style="padding:12px"><div class="soft" style="font-size:12px;font-weight:900;margin-bottom:8px">OXIRGI 7 KUN</div><div style="display:flex;gap:6px">' +
       (d.kunlar || []).map(function(k){
         if (k.hafta_kuni === 7 && k.holat !== "dars" && k.holat !== "olov") k.holat = "dam";
@@ -1849,7 +1849,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
         [jj[1], jj[0], jj[2]].map(function(j, i){ return j ? '<div style="background:' + esc(j.rang) + ';height:' + [90, 130, 70][i] + 'px">' + ["🥈", "🥇", "🥉"][i] + '<br>' + esc(j.nom) + '<br>' + j.ball + '</div>' : ""; }).join("") + '</div>' +
         (men ? '<div class="mukofot"><span class="chip">' + men.orin + '-o\'rin</span><span class="chip">⭐ +' + men.xp + ' XP</span></div>' : "") +
         jj.map(function(j){ return '<div class="lb"><span class="n">' + j.orin + '</span><span style="color:' + esc(j.rang) + '">🐪</span><span>' + esc(j.nom) + '<br><span class="soft">' + esc(j.azolar.join(", ")) + '</span></span><span class="x">' + j.ball + '</span></div>'; }).join("") +
-        '<p class="soft">Keyingi poyga — kelasi yakshanba 20:00. 5 kun ketma-ket uy vazifasini bajarib (🔥 5 ta olov), chipta oling!</p></div>';
+        '<p class="soft">Keyingi poyga — kelasi yakshanba 20:00. 5 kun ketma-ket uy vazifasini bajarib, chipta oling!</p></div>';
     } else if (d.faza === "kutish" || oyinda){
       h += '<div class="card hero" style="text-align:center"><div class="kicker">' + (oyinda ? "Poyga ketyapti" : d.pauza ? "⏸ Ustoz boshlanishni biroz kechiktirdi" : "Poyga boshlanishiga") + '</div>' +
         (oyinda || d.pauza ? "" : '<div class="kv-sanoq" id="kv-sanoq">' + kvVaqt(kvQolgan()) + '</div>') + '</div>';
@@ -1870,7 +1870,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
         for (var i = 0; i < 7; i++){ var t = new Date(kun0.getTime() - (6 - i) * 864e5), iso = t.getFullYear() + "-" + ("0" + (t.getMonth() + 1)).slice(-2) + "-" + ("0" + t.getDate()).slice(-2);
           kunlar += '<span class="' + (bor.indexOf(iso) >= 0 ? "on" : "") + '">' + KUNLAR[i] + '</span>'; }
         h += '<div class="card"><b style="font-weight:900">🎟 Chipta: ' + Math.min(kerak, bor.length) + ' / ' + kerak + ' kun ketma-ket</b><div class="kv-kunlar">' + kunlar + '</div>' +
-          '<p class="soft" style="margin:4px 0 0">' + (d.chipta ? "Chiptangiz bor! ✅ Ro'yxat: shanba 00:00 — yakshanba 13:00." : "Kamida " + kerak + " kun ketma-ket uy vazifasini bajaring (yakshanba hisobga kirmaydi). Qolib ketgan kunga do'kondan 🔥 olov qo'yish mumkin. Ro'yxat: shanba 00:00 — yakshanba 13:00.") + '</p></div>';
+          '<p class="soft" style="margin:4px 0 0">' + (d.chipta ? "Chiptangiz bor! ✅ Ro'yxat: shanba 00:00 — yakshanba 13:00." : "Kamida " + kerak + " kun ketma-ket uy vazifasini bajaring (yakshanba hisobga kirmaydi). Do'kon olovi chiptaga sanalmaydi. Ro'yxat: shanba 00:00 — yakshanba 13:00.") + '</p></div>';
       }
       if (d.qatnashaman && !ESLATMA) h += '<div class="card"><b style="font-weight:900">🔔 Poygani unutmang!</b><p class="soft" style="margin:6px 0 10px">Eslatmani yoqsangiz, yakshanba 19:30 da telefoningizga xabar keladi.</p><button class="btn wide" type="button" id="kv-eslatma">🔔 Eslatmani yoqish</button></div>';
       if (d.qatnashaman) h += '<div class="card"><b style="font-weight:900">✅ Siz ro\'yxatdasiz</b><p class="soft" style="margin:6px 0 0">' + (meniki ? "Jamoangiz: " + esc(meniki.nom) : "Ustoz yakshanba kuni jamoalarga joylaydi.") + ' Poygadan 15 daqiqa oldin shu yerga kiring.</p></div>';
@@ -1892,7 +1892,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   $("b-karvon").addEventListener("click", function(){ ochish("karvon"); });
 
   // ---- qanday o'ynaladi ----
-  var SLAYD = [["🎟", "Chipta oling", "Kamida 5 kun ketma-ket uy vazifasini bajaring (🔥 5 ta olov). Qolib ketgan kunga do'kondan olov qo'yish mumkin. Keyin shanba 00:00 dan yakshanba 13:00 gacha «Qatnashaman» tugmasini bosing."],
+  var SLAYD = [["🎟", "Chipta oling", "Kamida 5 kun ketma-ket uy vazifasini bajaring (yakshanba dam). Do'kondan olingan olov faqat 🔥 seriyani saqlaydi — chiptaga sanalmaydi. Keyin shanba 00:00 dan yakshanba 13:00 gacha «Qatnashaman» tugmasini bosing."],
                ["🐪", "Jamoangiz — karvoningiz", "Ustoz sizni karvonlarga bo'ladi. Har savolda navbat bilan bittangiz karvonboshi bo'lasiz: u javob beradi, qolganlar variantni bosib maslahat beradi."],
                ["🏁", "4 raund + final", "Tinglash, vaziyatlar, tartiblash va qiziqarli faktlar. Finalda karvonboshi qiyinlikni tanlaydi: oson 1×, o'rta 2×, qiyin 3×. Xato bo'lsa ball kuymaydi. G'olib karvonga 1000 XP!"]];
   function kvSlayd(i){
