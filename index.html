@@ -105,7 +105,7 @@ input:focus{border-color:var(--accent)}
 .pd.p1 .ust{height:58px;background:linear-gradient(#F2C94C,#D9A520)}.pd.p2 .ust{height:42px;background:linear-gradient(#D6D6D6,#A9A9A9)}.pd.p3 .ust{height:32px;background:linear-gradient(#E0A877,#B87333)}
 .pd.me b{color:var(--accent)}
 .rm-bronza{box-shadow:0 0 0 3px #CD7F32!important}.rm-kumush{box-shadow:0 0 0 3px #B8BEC6!important}
-.rm-oltin{box-shadow:0 0 0 3px #E9B949,0 0 10px 2px rgba(233,185,73,.6)!important}.rm-olmos{box-shadow:0 0 0 3px #5BC0EB,0 0 12px 3px rgba(91,192,235,.7)!important}
+.rm-oltin{box-shadow:0 0 0 3px #E9B949,0 0 10px 2px rgba(233,185,73,.6)!important}@keyframes olv{0%,100%{box-shadow:0 0 0 3px #E9733A,0 0 10px 2px rgba(233,115,58,.7)}50%{box-shadow:0 0 0 3px #F5B942,0 0 16px 5px rgba(245,80,30,.8)}}.rm-olovli{animation:olv 1.6s ease-in-out infinite}.rm-olmos{box-shadow:0 0 0 3px #5BC0EB,0 0 12px 3px rgba(91,192,235,.7)!important}
 .dk-bal{display:flex;align-items:center;gap:12px;padding:16px;border-radius:22px;color:#fff;background:linear-gradient(150deg,#E9B949,#B8862B);margin-bottom:14px}
 .dk-bal b{font-size:34px;font-weight:900}.dk-h{font-weight:900;margin:16px 4px 8px;font-size:15px}
 .dk{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);margin-bottom:8px}
@@ -924,6 +924,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     });
     h += '<div class="dk-h">🔥 <span class="art">الشُّعْلَةُ</span> · Olov</div>';
     h += dkQator("🔥", "Olov · zaxirada " + d.olov_zaxira + " ta", "Uy vazifasini qilolmagan kunga qo'ying — 🔥 seriya uzilmaydi (haftasiga 3 tagacha). Karvon chiptasiga sanalmaydi", 10, d, 'data-x="olov"');
+    h += '<div class="dk" style="display:block"><b>🏅 Seriya mukofotlari</b><div class="soft" style="font-size:13px;margin-top:4px">7 kun 🔥 → 🎁 sandiq · 14 kun → 🔥 2 olov · 30 kun → 🔥 «Olovli» ramka<br>Hozirgi seriya: <b>' + (men.olov || 0) + ' kun</b></div></div>';
     h += '<div class="card" style="padding:12px"><div class="soft" style="font-size:12px;font-weight:900;margin-bottom:8px">OXIRGI 7 KUN</div><div style="display:flex;gap:6px">' +
       (d.kunlar || []).map(function(k){
         if (k.hafta_kuni === 7 && k.holat !== "dars" && k.holat !== "olov") k.holat = "dam";
@@ -939,6 +940,9 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
         '<button type="button" data-ramka="' + (tanl ? "" : r[0]) + '">' + (tanl ? "Yechish" : "Taqish") + '</button></div>'
         : dkQator('<span class="av rm-' + r[0] + '" style="width:34px;height:34px;margin:auto">' + avatarHtml(men.rasm, men.avatar) + '</span>', r[1], "Reytingda hamma ko'radi", r[2], d, 'data-x="ramka" data-n="' + r[0] + '"');
     });
+    (function(){ var bor = d.ramkalar.indexOf("olovli") >= 0, tanl = d.ramka === "olovli";
+      h += '<div class="dk"><div class="ic"><span class="av rm-olovli" style="width:34px;height:34px;margin:auto">' + avatarHtml(men.rasm, men.avatar) + '</span></div><div class="t"><b>🔥 Olovli</b><span>' + (bor ? "30 kunlik seriya mukofoti" : "Sotilmaydi — 30 kun 🔥 seriya uchun beriladi") + '</span></div>' +
+        (bor ? '<button type="button" data-ramka="' + (tanl ? "" : "olovli") + '">' + (tanl ? "Yechish" : "Taqish") + '</button>' : '<button type="button" disabled>🔒</button>') + '</div>'; })();
     h += '<div class="dk-h">🎁 <span class="art">الصُّنْدُوقُ</span> · Sandiq</div>' + dkQator("🎁", "Sandiq", "3 ta so'z kartasi + omadingiz kelsa bonus: 🪙 dinor yoki ⭐ XP", 3, d, 'data-x="sandiq"');
     if (d.tarix.length) h += '<div class="dk-h">🧾 <span class="art">السِّجِلُّ</span> · Oxirgi amallar</div><div class="card">' + d.tarix.map(function(t){
       return '<div class="row" style="display:flex;justify-content:space-between;padding:4px 0;font-weight:800;font-size:14px"><span>' + esc(t.sabab) + ' <span class="soft">' + esc(t.sana) + '</span></span><b style="color:' + (t.summa > 0 ? "#58CC02" : "var(--soft)") + '">' + (t.summa > 0 ? "+" : "") + t.summa + '</b></div>'; }).join("") + '</div>';
@@ -967,11 +971,17 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       rpc("p_ramka_tanla", { p_token: token, p_ramka: b.dataset.ramka || null }).then(function(){ return Promise.all([dokonYukla(), yangila().then(yuklaReyting)]); }).catch(function(){ toast("Internet yo'q"); });
     }
   });
+  function seriyaTabrik(){
+    rpc("p_seriya_tabrik", { p_token: token }).then(function(r){
+      (r || []).forEach(function(x, i){ setTimeout(function(){ toast("🔥 " + x.bosqich + " kunlik seriya! Mukofot: " + x.mukofot); }, 1500 + i * 3500); });
+      if (r && r.length) yangila().catch(function(){});
+    }).catch(function(){});
+  }
   function yangila(){ return rpc("p_men", { p_token: token }).then(function(m){ if (!m) throw new Error("kirish_kerak"); men = m; chiz(); }); }
 
   var boshla = function(){
     if (!token){ authKor(); return; }
-    yangila().then(function(){ ochish((location.hash || "#bugun").slice(1)); yuklaDaraja().catch(function(){}); yuklaKunSoz(); return yuklaReyting(); })
+    yangila().then(function(){ ochish((location.hash || "#bugun").slice(1)); yuklaDaraja().catch(function(){}); yuklaKunSoz(); seriyaTabrik(); return yuklaReyting(); })
       .catch(function(ex){
         if (/kirish_kerak/.test(ex && ex.message)){ set("tb_p_token", null); token = null; authKor(); }
         else { authKor(); $("k-err").textContent = "Internet bilan bog'lanib bo'lmadi"; }
