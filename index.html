@@ -563,6 +563,8 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     <div class="card dn-nishon" id="dl-nishon">Xarita yuklanmoqda…</div>
     <div class="duel-acts"><button class="btn" id="dl-boshla" type="button">⚔️ Duel boshlash</button><button class="btn alt sq" id="dl-sandiq" type="button">🎁<em id="dl-sn" hidden></em></button></div>
     <div class="card"><button class="btn alt wide" id="dl-dost" type="button">👥 Do'stni duelga chaqirish</button></div>
+    <div class="card tarix"><div style="display:flex;align-items:center;gap:8px"><b style="font-weight:900">🏅 Haftalik liga</b><span class="chip" id="dl-liga-t" style="margin-left:auto;font-size:12px"></span></div>
+      <div class="soft" style="font-size:12px;margin:4px 0 6px">Eng ko'p g'alaba: 🥇 3 · 🥈 2 · 🥉 1 🎁 sandiq</div><div id="dl-liga"><p class="soft">Yuklanmoqda…</p></div></div>
     <div class="card tarix"><b style="font-weight:900">👑 Jahongirlar</b><div id="dl-jahon"></div></div>
     <div class="card tarix"><b style="font-weight:900">🕘 Oxirgi duellar</b><div id="dl-tarix"></div></div>
   </section>
@@ -2347,7 +2349,20 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   }
 
 
+  function yuklaLiga(){
+    return rpc("p_duel_liga", { p_token: token }).then(function(d){
+      var q = d.qolgan, kun = Math.floor(q / 86400);
+      $("dl-liga-t").textContent = "⏳ " + (kun ? kun + " kun " : "") + Math.floor(q % 86400 / 3600) + " soat";
+      $("dl-liga").innerHTML = (d.royxat.length ? d.royxat.map(function(x){
+        return '<div class="lb' + (x.men ? " me" : "") + '"><span class="n">' + (x.orin <= 3 ? MED[x.orin - 1] : x.orin) + '</span><span class="av' + rmk(x.ramka) + '">' + avatarHtml(x.rasm, x.avatar) + '</span>' + esc(x.men ? "Siz" : x.ism) + '<span class="x">' + x.galaba + ' 🏆</span></div>'; }).join("")
+        : '<p class="soft" style="margin:6px 0">Bu hafta hali g\'alaba yo\'q — birinchi bo\'ling! ⚔️</p>') +
+        (d.men && d.men.orin > 10 ? '<p class="soft" style="margin:6px 0 0">Siz: ' + d.men.orin + '-o\'rin · ' + d.men.galaba + ' g\'alaba</p>' : "") +
+        (d.otgan.length ? '<p class="soft" style="font-size:12px;margin:8px 0 0">O\'tgan hafta: ' + d.otgan.map(function(x){ return (MED[x.orin - 1] || "") + " " + esc(x.ism) + " (" + x.galaba + ")"; }).join(" · ") + '</p>' : "");
+      if (d.tabrik) setTimeout(function(){ toast((MED[d.tabrik.orin - 1] || "🏅") + " Duel ligasi: o'tgan hafta " + d.tabrik.orin + "-o'rin! +" + d.tabrik.sandiq + " 🎁 sandiq"); }, 600);
+    }).catch(function(){});
+  }
   function yuklaTarix(){
+    yuklaLiga();
     return rpc("p_duellarim", { p_token: token }).then(function(r){
       var BEL = { yutdi: ["🏆 Yutdingiz", "y"], yutqazdi: ["Yutqazdingiz", "m"], durang: ["🤝 Durang", ""], kutilmoqda: ["⏳ Raqib kutilmoqda", ""], tugallanmagan: ["Tugallanmagan", "m"] };
       $("dl-tarix").innerHTML = r.length ? r.map(function(x){
@@ -2380,12 +2395,12 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   $("dl-dost").addEventListener("click", function(){ duelBoshla({ p_chaqiruv: true }); });
 
   function savolChiz(){
-    var q = O.d.savollar[O.i], s = q.savol, h = '<div class="q-matn">' + esc(s.matn) + '</div>';
+    var q = O.d.savollar[O.i], s = q.savol, h = '<div class="q-matn"' + (/^[\u0600-\u06FF]/.test(s.matn || "") ? ' style="font-family:\'Noto Naskh Arabic\',serif;direction:rtl;font-size:22px;line-height:1.7"' : "") + '>' + esc(s.matn) + '</div>';
     $("dots").innerHTML = O.d.savollar.map(function(_, k){ return '<i class="' + (k < O.i ? O.belgi[k] : k === O.i ? "now" : "") + '"></i>'; }).join("");
-    if (s.ar) h += '<div class="q-ar">' + esc(s.ar) + '</div>';
+    if (s.ar) h += '<div class="q-ar"' + (q.tur === "test" ? ' style="font-size:' + (s.ar.length > 40 ? 22 : 30) + 'px"' : "") + '>' + esc(s.ar) + '</div>';
     if (s.uz) h += '<div class="q-uz"><span class="em">' + rasm(s.em, "katta") + '</span>' + esc(s.uz) + '</div>';
     if (s.audio) h += '<button class="tingla" type="button" id="tingla">🔊</button>';
-    var arVar = q.tur === "mano_soz" || q.tur === "harf";
+    var arVar = q.tur === "mano_soz" || q.tur === "harf" || !!s.ar_v;
     var rv = q.tur === "rasm";
     h += '<div class="vars' + (rv ? " rasmli" : "") + '">' + s.var.map(function(v, k){ return '<button type="button" class="var' + (arVar ? " ar" : "") + '" data-k="' + k + '">' + (rv ? rasm(v, "orta") : emMatn(v)) + '</button>'; }).join("") + '</div>';
     $("savol").innerHTML = h;
