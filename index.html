@@ -530,11 +530,6 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     <div id="b-kunsoz" class="ks" hidden></div>
     <button class="card" type="button" id="b-imtihon" hidden style="cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid #E9733A;font:inherit;color:inherit">
       <span style="font-size:34px">📝</span><span style="flex:1"><b style="font-weight:900;display:block"><span class="art">الِامْتِحَانُ الْأُسْبُوعِيُّ</span> <span class="soft" style="font-size:13px">· Yakshanba imtihoni</span></b><span class="soft" style="font-size:13px" id="b-imtihon-s">15 savol · har to'g'ri javob +10 XP</span></span><span class="chip" id="b-imtihon-c">›</span></button>
-    <div class="card hero" id="b-karvon" style="cursor:pointer">
-      <div class="kicker">Har yakshanba 20:00</div>
-      <div class="big">🐪 Karvon poygasi</div>
-      <div class="soft">Haftalik jamoaviy o'yin. 5 kun ketma-ket uy vazifasini bajarib chipta oling (do'kon olovi sanalmaydi), shanba–yakshanba 13:00 gacha ro'yxatdan o'ting va yakshanba 20:00 da jamoangiz bilan poygaga chiqing!</div>
-    </div>
     <div class="card" id="b-daraja" style="cursor:pointer;display:block;width:100%;text-align:left">
       <b style="font-weight:900" id="b-daraja-t">🎯 Darajangizni bilib oling</b>
       <div class="soft" id="b-daraja-s" style="font-size:13px">15 daqiqalik test: lug'at, grammatika, o'qish va tinglash</div>
@@ -1129,7 +1124,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   function ktOqildi(){ try { return JSON.parse(get("tb_hikoya_oqildi") || "{}"); } catch(e){ return {}; } }
   function ktOch(){
     $("o-kutubxona").hidden = false;
-    var yukla = KT.d ? Promise.resolve() : fetch("kutubxona.json?v=7").then(function(r){ return r.json(); }).then(function(d){ KT.d = d; });
+    var yukla = KT.d ? Promise.resolve() : fetch("kutubxona.json?v=8").then(function(r){ return r.json(); }).then(function(d){ KT.d = d; });
     yukla.then(ktChiz).catch(function(){ $("kt").innerHTML = '<p class="soft">Internet bilan bog\'lanib bo\'lmadi.</p>'; });
   }
   function ktChiz(){
@@ -2017,7 +2012,6 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     if (!$("o-karvon").hidden && !oyinda){ $("o-karvon").hidden = true; }
     if (d.toxtatilgan){
       $("kv-sana").textContent = "Vaqtincha to'xtatilgan";
-      $("b-karvon").querySelector(".kicker").textContent = "⏸ Vaqtincha to'xtatilgan";
       var ht = '<div class="card hero" style="text-align:center"><div class="em" style="font-size:44px">🐪</div><div class="big">Karvon vaqtincha to\'xtatilgan</div>' +
         '<p class="soft">Yakshanba poygalari hozircha o\'tkazilmaydi. Qayta boshlanganda shu yerda e\'lon qilamiz. Shu orada kunlik darslar, duel va o\'yinlar bilan mashq qilib turing!</p></div>';
       if ($("kv").getAttribute("data-h") !== ht){ $("kv").innerHTML = ht; $("kv").setAttribute("data-h", ht); }
@@ -2070,7 +2064,6 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     if (b.id === "kv-qanday") kvSlayd(0);
     if (b.id === "kv-eslatma") eslatmaYoq();
   });
-  $("b-karvon").addEventListener("click", function(){ ochish("karvon"); });
 
   // ---- qanday o'ynaladi ----
   var SLAYD = [["🎟", "Chipta oling", "Kamida 5 kun ketma-ket uy vazifasini bajaring (yakshanba dam). Do'kondan olingan olov faqat 🔥 seriyani saqlaydi — chiptaga sanalmaydi. Keyin shanba 00:00 dan yakshanba 13:00 gacha «Qatnashaman» tugmasini bosing."],

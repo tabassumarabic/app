@@ -9081,44 +9081,52 @@
    },
    "savollar": [
     {
-     "savol": "Juha nimani qidiryapti?",
+     "savol": "عَنْ مَاذَا يَبْحَثُ جُحَا؟",
+     "uz": "Juha nimani qidiryapti?",
      "v": [
-      "Telefonini",
-      "Kalitini",
-      "Kitobini",
-      "Sumkasini"
+      "عَنْ هَاتِفِهِ",
+      "عَنْ مِفْتَاحِهِ",
+      "عَنْ كِتَابِهِ",
+      "عَنْ حَقِيبَتِهِ"
      ],
-     "t": 1
+     "t": 1,
+     "ar": true
     },
     {
-     "savol": "Juhaning kaliti qayerda edi?",
+     "savol": "أَيْنَ الْمِفْتَاحُ؟",
+     "uz": "Kalit qayerda?",
      "v": [
-      "Uyda",
-      "Ko'chada",
-      "Saidda",
-      "Mashinada"
+      "فِي الْبَيْتِ",
+      "فِي الشَّارِعِ",
+      "عِنْدَ سَعِيدٍ",
+      "فِي السَّيَّارَةِ"
      ],
-     "t": 0
+     "t": 0,
+     "ar": true
     },
     {
-     "savol": "Juha nega bu yerda qidiryapti?",
+     "savol": "لِمَاذَا يَبْحَثُ جُحَا هُنَا؟",
+     "uz": "Juha nega bu yerda qidiryapti?",
      "v": [
-      "Said shunday dedi",
-      "Uyning eshigi yopiq",
-      "Kalit shu yerga tushgan",
-      "Uy qorong'i, bu yer yorug'"
+      "قَالَ سَعِيدٌ ذٰلِكَ",
+      "بَابُ الْبَيْتِ مُغْلَقٌ",
+      "الْمِفْتَاحُ وَقَعَ هُنَا",
+      "الْبَيْتُ مُظْلِمٌ، وَهُنَا نُورٌ"
      ],
-     "t": 3
+     "t": 3,
+     "ar": true
     },
     {
-     "savol": "Suhbat qachon bo'lyapti?",
+     "savol": "مَتَى هٰذَا الْكَلَامُ؟",
+     "uz": "Suhbat qachon bo'lyapti?",
      "v": [
-      "Ertalab",
-      "Kechqurun",
-      "Tushlikda",
-      "Darsda"
+      "فِي الصَّبَاحِ",
+      "فِي الْمَسَاءِ",
+      "فِي الظُّهْرِ",
+      "فِي الدَّرْسِ"
      ],
-     "t": 1
+     "t": 1,
+     "ar": true
     }
    ],
    "ovoz": true
@@ -9931,44 +9939,52 @@
    },
    "savollar": [
     {
-     "savol": "Juha va o'g'li qayerga ketyapti?",
+     "savol": "إِلَى أَيْنَ ذَهَبَ جُحَا وَابْنُهُ؟",
+     "uz": "Juha va o'g'li qayerga ketdi?",
      "v": [
-      "Bozorga",
-      "Maktabga",
-      "Uyga",
-      "Dalaga"
+      "إِلَى السُّوقِ",
+      "إِلَى الْمَدْرَسَةِ",
+      "إِلَى الْبَيْتِ",
+      "إِلَى الْمَزْرَعَةِ"
      ],
-     "t": 0
+     "t": 0,
+     "ar": true
     },
     {
-     "savol": "O'g'li eshakda, Juha piyoda bo'lganda odamlar nima dedi?",
+     "savol": "مَاذَا قَالَ النَّاسُ عِنْدَمَا رَكِبَ الِابْنُ وَمَشَى جُحَا؟",
+     "uz": "O'g'li eshakda, Juha piyoda bo'lganda odamlar nima dedi?",
      "v": [
-      "Yomon ota!",
-      "Yomon bola!",
-      "Bechora eshak!",
-      "Yaxshi bola!"
+      "«أَبٌ سَيِّئٌ!»",
+      "«وَلَدٌ سَيِّئٌ!»",
+      "«حِمَارٌ مِسْكِينٌ!»",
+      "«وَلَدٌ جَيِّدٌ!»"
      ],
-     "t": 1
+     "t": 1,
+     "ar": true
     },
     {
-     "savol": "Oxirida Juha va o'g'li nima qildi?",
+     "savol": "مَاذَا فَعَلَ جُحَا وَابْنُهُ فِي النِّهَايَةِ؟",
+     "uz": "Oxirida Juha va o'g'li nima qildi?",
      "v": [
-      "Uyga qaytishdi",
-      "Eshakni sotishdi",
-      "Eshakni ko'tarib olishdi",
-      "Ikkalasi eshakka minishdi"
+      "رَجَعَا إِلَى الْبَيْتِ",
+      "بَاعَا الْحِمَارَ",
+      "حَمَلَا الْحِمَارَ",
+      "رَكِبَا الْحِمَارَ مَعًا"
      ],
-     "t": 2
+     "t": 2,
+     "ar": true
     },
     {
-     "savol": "Juhaning oxirgi gapi nimani anglatadi?",
+     "savol": "مَا مَعْنَى كَلَامِ جُحَا فِي النِّهَايَةِ؟",
+     "uz": "Juhaning oxirgi gapi nimani anglatadi?",
      "v": [
-      "Eshak juda og'ir",
-      "Bozor uzoq",
-      "O'g'li yomon bola",
-      "Hammaga yoqib bo'lmaydi — odamlar baribir gapiradi"
+      "الْحِمَارُ ثَقِيلٌ",
+      "السُّوقُ بَعِيدٌ",
+      "ابْنُهُ وَلَدٌ سَيِّئٌ",
+      "لَا تَسْتَطِيعُ أَنْ تُرْضِيَ كُلَّ النَّاسِ"
      ],
-     "t": 3
+     "t": 3,
+     "ar": true
     }
    ],
    "ovoz": true
@@ -10061,44 +10077,52 @@
    },
    "savollar": [
     {
-     "savol": "Juha qo'shnisidan nima oldi?",
+     "savol": "مَاذَا أَخَذَ جُحَا مِنْ جَارِهِ؟",
+     "uz": "Juha qo'shnisidan nima oldi?",
      "v": [
-      "Eshak",
-      "Qozon",
-      "Pul",
-      "Kitob"
+      "حِمَارًا",
+      "قِدْرًا",
+      "مَالًا",
+      "كِتَابًا"
      ],
-     "t": 1
+     "t": 1,
+     "ar": true
     },
     {
-     "savol": "Juha qozonni birinchi marta qaytarganda ichida nima bor edi?",
+     "savol": "مَاذَا كَانَ فِي الْقِدْرِ فِي الْمَرَّةِ الْأُولَى؟",
+     "uz": "Birinchi safar qozon ichida nima bor edi?",
      "v": [
-      "Kichkina qozon",
-      "Ovqat",
-      "Pul",
-      "Hech narsa"
+      "قِدْرٌ صَغِيرَةٌ",
+      "طَعَامٌ",
+      "نُقُودٌ",
+      "لَا شَيْءَ"
      ],
-     "t": 0
+     "t": 0,
+     "ar": true
     },
     {
-     "savol": "Ikkinchi marta Juha qozon haqida nima dedi?",
+     "savol": "مَاذَا قَالَ جُحَا عَنِ الْقِدْرِ فِي الْمَرَّةِ الثَّانِيَةِ؟",
+     "uz": "Ikkinchi safar Juha qozon haqida nima dedi?",
      "v": [
-      "Qozon tug'di",
-      "Qozon sindi",
-      "Qozon o'ldi",
-      "Qozon yo'qoldi"
+      "«وَلَدَتْ»",
+      "«اِنْكَسَرَتْ»",
+      "«مَاتَتْ»",
+      "«ضَاعَتْ»"
      ],
-     "t": 2
+     "t": 2,
+     "ar": true
     },
     {
-     "savol": "Qo'shni nega birinchi marta xursand bo'ldi?",
+     "savol": "لِمَاذَا فَرِحَ الْجَارُ فِي الْمَرَّةِ الْأُولَى؟",
+     "uz": "Qo'shni birinchi safar nega xursand bo'ldi?",
      "v": [
-      "Juha unga pul berdi",
-      "Juha uni mehmonga chaqirdi",
-      "Juha qozonni sotib oldi",
-      "Unga kichkina qozon ham berildi"
+      "أَعْطَاهُ جُحَا مَالًا",
+      "دَعَاهُ جُحَا إِلَى بَيْتِهِ",
+      "اشْتَرَى جُحَا الْقِدْرَ",
+      "أَخَذَ قِدْرًا صَغِيرَةً أَيْضًا"
      ],
-     "t": 3
+     "t": 3,
+     "ar": true
     }
    ],
    "ovoz": true
