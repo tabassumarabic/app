@@ -2514,6 +2514,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     }; });
   }
   function kechaChiz(){
+    var k = KS.kecha, el = $("b-kecha"); el.hidden = true; return; // ustoz 2026-12-08: kunlik so'z bitta bo'lsin (kechagi so'z savoli olib tashlandi)
     var k = KS.kecha, el = $("b-kecha"); if (!k){ el.hidden = true; return; }
     el.innerHTML = '<b style="font-weight:900;color:var(--soft);font-size:14px">🧠 Kechagi so\'zni eslaysizmi?</b><div class="kar">' + esc(k.ar) + '</div>' +
       k.variantlar.map(function(v){ return '<button type="button" class="kv" data-v="' + esc(v) + '">' + esc(v) + '</button>'; }).join("");
