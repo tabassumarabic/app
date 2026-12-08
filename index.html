@@ -1866,9 +1866,18 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
         '</div>' + (o.tarix.length === 1 ? '<p class="soft" style="font-size:12px;margin:6px 0 0">30 kundan keyin qayta topshiring — o\'sishingiz shu yerda ko\'rinadi.</p>' : "") + '</div>';
     }
     h += '<p class="soft">Test: ' + esc(o.sana) + ' · qayta topshirish: ' + esc(o.keyingi) + ' dan keyin</p>' +
-      (o.natija !== "yangi" && DN[o.natija] ? '<button class="btn wide" type="button" id="dt-ulash">📤 Natijani ulashish</button>' : '') +
+      (o.natija !== "yangi" && DN[o.natija] ? '<button class="btn wide" type="button" id="dt-sert">📜 Sertifikatni olish</button><button class="btn wide alt" type="button" id="dt-ulash" style="margin-top:8px">📤 Natijani ulashish</button>' : '') +
       '<button class="link" type="button" id="dt-tamom">Yopish</button></div>';
     $("dt").innerHTML = h;
+    if ($("dt-sert")) $("dt-sert").addEventListener("click", function(){
+      var b = this, w = window.open("", "_blank"); b.disabled = true;
+      rpc("p_sertifikat_ol", { p_token: token }).then(function(r){
+        b.disabled = false;
+        if (!r || !r.kod){ if (w) w.close(); toast("Sertifikat uchun avval daraja testini topshiring"); return; }
+        var url = location.origin + location.pathname.replace(/[^\/]*$/, "") + "sertifikat.html#" + r.kod;
+        if (w) w.location = url; else location.href = url;
+      }).catch(function(){ b.disabled = false; if (w) w.close(); toast("Internet yo'q"); });
+    });
     if ($("dt-ulash")) $("dt-ulash").addEventListener("click", function(){
       ulash("daraja", { ism: men.ism, k: o.natija, uz: n[2], avatar: avatarRasm(men.rasm, men.avatar), stiker: "rasm/1f393.png" },
         "Arab tilidagi darajam — " + o.natija + " (" + n[2] + ")! 🎓 Sen ham bepul aniqlab ko'r:", this);
