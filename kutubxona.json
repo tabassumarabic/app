@@ -9120,7 +9120,8 @@
      ],
      "t": 1
     }
-   ]
+   ],
+   "ovoz": true
   },
   {
    "id": "yangi-telefon",
@@ -9318,6 +9319,537 @@
    ]
   },
   {
+   "id": "juha-oy",
+   "daraja": "A0",
+   "em": "🌙",
+   "nom_ar": "جُحَا وَالْقَمَرُ",
+   "nom_uz": "Juha va oy",
+   "juha": true,
+   "ochiladi": "2026-12-07",
+   "ovoz": true,
+   "gaplar": [
+    {
+     "ar": "اللَّيْلُ جَمِيلٌ، وَجُحَا عِنْدَ الْبِئْرِ.",
+     "uz": "Kecha go'zal, Juha quduq yonida."
+    },
+    {
+     "ar": "يَنْظُرُ جُحَا فِي الْبِئْرِ.",
+     "uz": "Juha quduqqa qaraydi."
+    },
+    {
+     "ar": "«مَا هٰذَا؟ الْقَمَرُ فِي الْبِئْرِ!»",
+     "uz": "«Bu nima? Oy quduqda!»"
+    },
+    {
+     "ar": "جُحَا يَأْخُذُ حَبْلًا طَوِيلًا.",
+     "uz": "Juha uzun arqon oladi."
+    },
+    {
+     "ar": "يَسْحَبُ جُحَا الْحَبْلَ بِقُوَّةٍ.",
+     "uz": "Juha arqonni kuch bilan tortadi."
+    },
+    {
+     "ar": "الْحَبْلُ يَنْقَطِعُ، وَجُحَا يَقَعُ عَلَى ظَهْرِهِ.",
+     "uz": "Arqon uziladi, Juha chalqancha yiqiladi."
+    },
+    {
+     "ar": "يَنْظُرُ جُحَا إِلَى السَّمَاءِ: الْقَمَرُ هُنَاكَ!",
+     "uz": "Juha osmonga qaraydi: oy u yerda!"
+    },
+    {
+     "ar": "جُحَا: «الْحَمْدُ لِلّٰهِ! الْقَمَرُ الْآنَ فِي مَكَانِهِ!»",
+     "uz": "Juha: «Alhamdulillah! Oy endi o'z joyida!»"
+    }
+   ],
+   "lugat": {
+    "اللَّيْلُ": "kecha, tun",
+    "جَمِيلٌ": "go'zal, chiroyli",
+    "وَجُحَا": "Juha esa",
+    "عِنْدَ": "yonida; -da bor",
+    "الْبِئْرِ": "quduq",
+    "يَنْظُرُ": "qaraydi",
+    "جُحَا": "Juha",
+    "فِي": "-da, ichida",
+    "مَا": "nima",
+    "هٰذَا": "bu",
+    "الْقَمَرُ": "oy",
+    "يَأْخُذُ": "oladi",
+    "حَبْلًا": "arqon",
+    "طَوِيلًا": "uzun; uzoq",
+    "يَسْحَبُ": "tortadi",
+    "الْحَبْلَ": "arqon",
+    "بِقُوَّةٍ": "kuch bilan",
+    "الْحَبْلُ": "arqon",
+    "يَنْقَطِعُ": "uziladi",
+    "يَقَعُ": "yiqiladi",
+    "عَلَى": "ustida, -ga",
+    "ظَهْرِهِ": "uning orqasi (chalqancha)",
+    "إِلَى": "-ga (tomon)",
+    "السَّمَاءِ": "osmon",
+    "هُنَاكَ": "u yerda",
+    "الْحَمْدُ": "hamd, shukr",
+    "لِلّٰهِ": "Allohga",
+    "الْآنَ": "hozir, endi",
+    "مَكَانِهِ": "uning joyi"
+   },
+   "savollar": [
+    {
+     "savol": "أَيْنَ يَنْظُرُ جُحَا؟",
+     "uz": "Juha qayerga qaraydi?",
+     "v": [
+      "فِي الْبِئْرِ",
+      "فِي الْبَيْتِ",
+      "فِي الْكِتَابِ"
+     ],
+     "t": 0,
+     "ar": true
+    },
+    {
+     "savol": "مَاذَا يَأْخُذُ جُحَا؟",
+     "uz": "Juha nima oladi?",
+     "v": [
+      "كِتَابًا",
+      "حَبْلًا",
+      "خُبْزًا"
+     ],
+     "t": 1,
+     "ar": true
+    },
+    {
+     "savol": "أَيْنَ الْقَمَرُ فِي النِّهَايَةِ؟",
+     "uz": "Oxirida oy qayerda?",
+     "v": [
+      "فِي الْبِئْرِ",
+      "فِي الْبَيْتِ",
+      "فِي السَّمَاءِ"
+     ],
+     "t": 2,
+     "ar": true
+    }
+   ]
+  },
+  {
+   "id": "juha-quyosh",
+   "daraja": "A0",
+   "em": "🌞",
+   "nom_ar": "الشَّمْسُ أَمِ الْقَمَرُ؟",
+   "nom_uz": "Quyoshmi yoki oy?",
+   "juha": true,
+   "ochiladi": "2026-12-14",
+   "ovoz": true,
+   "gaplar": [
+    {
+     "ar": "صَدِيقُ جُحَا: يَا جُحَا، عِنْدِي سُؤَالٌ.",
+     "uz": "Juhaning do'sti: Juha, menda bir savol bor."
+    },
+    {
+     "ar": "جُحَا: تَفَضَّلْ!",
+     "uz": "Juha: Marhamat!"
+    },
+    {
+     "ar": "الصَّدِيقُ: أَيُّهُمَا أَحْسَنُ: الشَّمْسُ أَمِ الْقَمَرُ؟",
+     "uz": "Do'st: Qaysi biri yaxshiroq: quyoshmi yoki oy?"
+    },
+    {
+     "ar": "جُحَا: الْقَمَرُ طَبْعًا!",
+     "uz": "Juha: Albatta oy!"
+    },
+    {
+     "ar": "الصَّدِيقُ: لِمَاذَا؟",
+     "uz": "Do'st: Nega?"
+    },
+    {
+     "ar": "جُحَا: الشَّمْسُ تَأْتِي فِي النَّهَارِ، وَالنَّهَارُ فِيهِ نُورٌ.",
+     "uz": "Juha: Quyosh kunduzi keladi, kunduzi esa baribir yorug'."
+    },
+    {
+     "ar": "وَالْقَمَرُ يَأْتِي فِي اللَّيْلِ، وَاللَّيْلُ مُظْلِمٌ!",
+     "uz": "Oy esa kechasi keladi, kecha esa qorong'i!"
+    },
+    {
+     "ar": "الصَّدِيقُ: هَا هَا! أَنْتَ ذَكِيٌّ يَا جُحَا!",
+     "uz": "Do'st: Ha-ha! Sen aqllisan, Juha!"
+    }
+   ],
+   "lugat": {
+    "صَدِيقُ": "do'st",
+    "جُحَا": "Juha",
+    "يَا": "ey (murojaat)",
+    "عِنْدِي": "menda bor",
+    "سُؤَالٌ": "savol",
+    "تَفَضَّلْ": "marhamat",
+    "الصَّدِيقُ": "do'st",
+    "أَيُّهُمَا": "qaysi biri (ikkisidan)",
+    "أَحْسَنُ": "yaxshiroq",
+    "الشَّمْسُ": "quyosh",
+    "أَمِ": "yoki (savolda)",
+    "الْقَمَرُ": "oy",
+    "طَبْعًا": "albatta",
+    "لِمَاذَا": "nega?",
+    "تَأْتِي": "keladi",
+    "فِي": "-da, ichida",
+    "النَّهَارِ": "kunduz",
+    "وَالنَّهَارُ": "kunduz esa",
+    "فِيهِ": "unda bor",
+    "نُورٌ": "nur, yorug'lik",
+    "وَالْقَمَرُ": "oy esa",
+    "يَأْتِي": "keladi",
+    "اللَّيْلِ": "kecha, tun",
+    "وَاللَّيْلُ": "kecha esa",
+    "مُظْلِمٌ": "qorong'i",
+    "هَا": "ha (kulgi)",
+    "أَنْتَ": "sen",
+    "ذَكِيٌّ": "aqlli"
+   },
+   "savollar": [
+    {
+     "savol": "مَنْ يَسْأَلُ جُحَا؟",
+     "uz": "Juhadan kim so'raydi?",
+     "v": [
+      "صَدِيقُهُ",
+      "ابْنُهُ",
+      "جَارُهُ"
+     ],
+     "t": 0,
+     "ar": true
+    },
+    {
+     "savol": "أَيُّهُمَا أَحْسَنُ عِنْدَ جُحَا؟",
+     "uz": "Juhaning fikricha qaysi biri yaxshiroq?",
+     "v": [
+      "الشَّمْسُ",
+      "الْقَمَرُ",
+      "النُّجُومُ"
+     ],
+     "t": 1,
+     "ar": true
+    },
+    {
+     "savol": "مَتَى يَأْتِي الْقَمَرُ؟",
+     "uz": "Oy qachon keladi?",
+     "v": [
+      "فِي النَّهَارِ",
+      "فِي الصَّبَاحِ",
+      "فِي اللَّيْلِ"
+     ],
+     "t": 2,
+     "ar": true
+    }
+   ]
+  },
+  {
+   "id": "juha-eshaklar",
+   "daraja": "A0",
+   "em": "🔢",
+   "nom_ar": "كَمْ حِمَارًا؟",
+   "nom_uz": "Nechta eshak?",
+   "juha": true,
+   "ochiladi": "2026-12-21",
+   "ovoz": true,
+   "gaplar": [
+    {
+     "ar": "عِنْدَ جُحَا عَشَرَةُ حَمِيرٍ.",
+     "uz": "Juhaning o'nta eshagi bor."
+    },
+    {
+     "ar": "جُحَا يَرْكَبُ حِمَارًا، وَيَذْهَبُ إِلَى السُّوقِ.",
+     "uz": "Juha bitta eshakka minadi va bozorga boradi."
+    },
+    {
+     "ar": "فِي الطَّرِيقِ يَعُدُّ جُحَا الْحَمِيرَ: وَاحِدٌ، اِثْنَانِ، ثَلَاثَةٌ… تِسْعَةٌ!",
+     "uz": "Yo'lda Juha eshaklarni sanaydi: bir, ikki, uch… to'qqiz!"
+    },
+    {
+     "ar": "«تِسْعَةٌ؟! أَيْنَ الْحِمَارُ الْعَاشِرُ؟»",
+     "uz": "«To'qqiz?! O'ninchi eshak qani?»"
+    },
+    {
+     "ar": "يَنْزِلُ جُحَا وَيَعُدُّ مَرَّةً أُخْرَى: عَشَرَةٌ!",
+     "uz": "Juha tushadi va yana sanaydi: o'nta!"
+    },
+    {
+     "ar": "يَرْكَبُ جُحَا وَيَعُدُّ: تِسْعَةٌ!",
+     "uz": "Juha minadi va sanaydi: to'qqizta!"
+    },
+    {
+     "ar": "جُحَا: «أَمْشِي، وَعِنْدِي عَشَرَةُ حَمِيرٍ. أَرْكَبُ، وَعِنْدِي تِسْعَةٌ!»",
+     "uz": "Juha: «Piyoda yursam — o'nta eshagim bor. Minsam — to'qqizta!»"
+    },
+    {
+     "ar": "«إِذَنْ أَنَا أَمْشِي!»",
+     "uz": "«Unda piyoda yuraman!»"
+    }
+   ],
+   "lugat": {
+    "عِنْدَ": "yonida; -da bor",
+    "جُحَا": "Juha",
+    "عَشَرَةُ": "o'n",
+    "حَمِيرٍ": "eshaklar",
+    "يَرْكَبُ": "minadi",
+    "حِمَارًا": "eshak",
+    "وَيَذْهَبُ": "va boradi",
+    "إِلَى": "-ga (tomon)",
+    "السُّوقِ": "bozor",
+    "فِي": "-da, ichida",
+    "الطَّرِيقِ": "yo'l",
+    "يَعُدُّ": "sanaydi",
+    "الْحَمِيرَ": "eshaklar",
+    "وَاحِدٌ": "bir",
+    "اِثْنَانِ": "ikki",
+    "ثَلَاثَةٌ": "uch",
+    "تِسْعَةٌ": "to'qqiz",
+    "أَيْنَ": "qayerda? qani?",
+    "الْحِمَارُ": "eshak",
+    "الْعَاشِرُ": "o'ninchi",
+    "يَنْزِلُ": "tushadi",
+    "وَيَعُدُّ": "va sanaydi",
+    "مَرَّةً": "marta",
+    "أُخْرَى": "boshqa (مَرَّةً أُخْرَى — yana bir marta)",
+    "عَشَرَةٌ": "o'n",
+    "أَمْشِي": "piyoda yuraman",
+    "وَعِنْدِي": "va menda bor",
+    "أَرْكَبُ": "minaman",
+    "إِذَنْ": "unda, demak",
+    "أَنَا": "men"
+   },
+   "savollar": [
+    {
+     "savol": "كَمْ حِمَارًا عِنْدَ جُحَا؟",
+     "uz": "Juhaning nechta eshagi bor?",
+     "v": [
+      "تِسْعَةٌ",
+      "عَشَرَةٌ",
+      "ثَلَاثَةٌ"
+     ],
+     "t": 1,
+     "ar": true
+    },
+    {
+     "savol": "إِلَى أَيْنَ يَذْهَبُ جُحَا؟",
+     "uz": "Juha qayerga boradi?",
+     "v": [
+      "إِلَى الْمَدْرَسَةِ",
+      "إِلَى السُّوقِ",
+      "إِلَى الْبَيْتِ"
+     ],
+     "t": 1,
+     "ar": true
+    },
+    {
+     "savol": "أَيُّ حِمَارٍ لَا يَعُدُّهُ جُحَا؟",
+     "uz": "Juha qaysi eshakni sanamaydi?",
+     "v": [
+      "الْحِمَارُ الصَّغِيرُ",
+      "الْحِمَارُ الَّذِي يَرْكَبُهُ",
+      "الْحِمَارُ الْأَسْوَدُ"
+     ],
+     "t": 1,
+     "ar": true
+    }
+   ]
+  },
+  {
+   "id": "juha-yosh",
+   "daraja": "A0",
+   "em": "🎂",
+   "nom_ar": "كَمْ عُمْرُكَ يَا جُحَا؟",
+   "nom_uz": "Necha yoshdasan, Juha?",
+   "juha": true,
+   "ochiladi": "2026-12-28",
+   "ovoz": true,
+   "gaplar": [
+    {
+     "ar": "رَجُلٌ: كَمْ عُمْرُكَ يَا جُحَا؟",
+     "uz": "Bir kishi: Necha yoshdasan, Juha?"
+    },
+    {
+     "ar": "جُحَا: عُمْرِي أَرْبَعُونَ سَنَةً.",
+     "uz": "Juha: Qirq yoshdaman."
+    },
+    {
+     "ar": "بَعْدَ عَشْرِ سَنَوَاتٍ…",
+     "uz": "O'n yildan keyin…"
+    },
+    {
+     "ar": "الرَّجُلُ: يَا جُحَا، كَمْ عُمْرُكَ الْآنَ؟",
+     "uz": "U kishi: Juha, hozir necha yoshdasan?"
+    },
+    {
+     "ar": "جُحَا: عُمْرِي أَرْبَعُونَ سَنَةً.",
+     "uz": "Juha: Qirq yoshdaman."
+    },
+    {
+     "ar": "الرَّجُلُ: كَيْفَ؟! قَبْلَ عَشْرِ سَنَوَاتٍ قُلْتَ: أَرْبَعُونَ!",
+     "uz": "U kishi: Qanday?! O'n yil oldin ham «qirq» deding-ku!"
+    },
+    {
+     "ar": "جُحَا: نَعَمْ، أَنَا رَجُلٌ صَادِقٌ. كَلَامِي لَا يَتَغَيَّرُ!",
+     "uz": "Juha: Ha, men so'zimning ustidan chiqadigan odamman. Gapim o'zgarmaydi!"
+    }
+   ],
+   "lugat": {
+    "رَجُلٌ": "bir kishi, erkak",
+    "كَمْ": "nechta? qancha?",
+    "عُمْرُكَ": "sening yoshing",
+    "يَا": "ey (murojaat)",
+    "جُحَا": "Juha",
+    "عُمْرِي": "mening yoshim",
+    "أَرْبَعُونَ": "qirq",
+    "سَنَةً": "yil",
+    "بَعْدَ": "keyin, -dan keyin",
+    "عَشْرِ": "o'n",
+    "سَنَوَاتٍ": "yillar",
+    "الرَّجُلُ": "u kishi, erkak",
+    "الْآنَ": "hozir, endi",
+    "كَيْفَ": "qanday?",
+    "قَبْلَ": "oldin",
+    "قُلْتَ": "(sen) aytding",
+    "نَعَمْ": "ha",
+    "أَنَا": "men",
+    "صَادِقٌ": "rostgo'y, so'zida turadigan",
+    "كَلَامِي": "mening gapim",
+    "لَا": "yo'q, emas",
+    "يَتَغَيَّرُ": "o'zgaradi"
+   },
+   "savollar": [
+    {
+     "savol": "كَمْ عُمْرُ جُحَا فِي الْبِدَايَةِ؟",
+     "uz": "Boshida Juha necha yoshda?",
+     "v": [
+      "ثَلَاثُونَ",
+      "أَرْبَعُونَ",
+      "خَمْسُونَ"
+     ],
+     "t": 1,
+     "ar": true
+    },
+    {
+     "savol": "مَاذَا يَقُولُ جُحَا بَعْدَ عَشْرِ سَنَوَاتٍ؟",
+     "uz": "O'n yildan keyin Juha necha deydi?",
+     "v": [
+      "أَرْبَعُونَ",
+      "خَمْسُونَ",
+      "عَشَرَةٌ"
+     ],
+     "t": 0,
+     "ar": true
+    },
+    {
+     "savol": "كَمْ عُمْرُ جُحَا الْحَقِيقِيُّ الْآنَ؟",
+     "uz": "Hozir Juhaning haqiqiy yoshi nechada?",
+     "v": [
+      "أَرْبَعُونَ",
+      "خَمْسُونَ",
+      "سِتُّونَ"
+     ],
+     "t": 1,
+     "ar": true
+    }
+   ]
+  },
+  {
+   "id": "juha-teskari",
+   "daraja": "A0",
+   "em": "🔄",
+   "nom_ar": "جُحَا عَلَى الْحِمَارِ",
+   "nom_uz": "Juha eshakda",
+   "juha": true,
+   "ochiladi": "2027-01-04",
+   "ovoz": true,
+   "gaplar": [
+    {
+     "ar": "جُحَا مُعَلِّمٌ، وَعِنْدَهُ طُلَّابٌ كَثِيرُونَ.",
+     "uz": "Juha o'qituvchi, uning shogirdlari ko'p."
+    },
+    {
+     "ar": "جُحَا يَرْكَبُ الْحِمَارَ، وَالطُّلَّابُ يَمْشُونَ.",
+     "uz": "Juha eshakka minadi, shogirdlar piyoda yuradi."
+    },
+    {
+     "ar": "لٰكِنْ جُحَا يَجْلِسُ عَلَى الْحِمَارِ بِالْعَكْسِ!",
+     "uz": "Lekin Juha eshakda teskari o'tiradi!"
+    },
+    {
+     "ar": "النَّاسُ يَضْحَكُونَ: «يَا جُحَا، لِمَاذَا تَجْلِسُ هٰكَذَا؟»",
+     "uz": "Odamlar kuladi: «Juha, nega bunday o'tiribsan?»"
+    },
+    {
+     "ar": "جُحَا: «أَنَا أُحِبُّ طُلَّابِي.»",
+     "uz": "Juha: «Men shogirdlarimni yaxshi ko'raman.»"
+    },
+    {
+     "ar": "«الْآنَ أَنَا أَنْظُرُ إِلَى طُلَّابِي، وَطُلَّابِي يَنْظُرُونَ إِلَيَّ!»",
+     "uz": "«Endi men shogirdlarimga qarayman, shogirdlarim esa menga qaraydi!»"
+    }
+   ],
+   "lugat": {
+    "جُحَا": "Juha",
+    "مُعَلِّمٌ": "o'qituvchi",
+    "وَعِنْدَهُ": "va uning ... bor",
+    "طُلَّابٌ": "talabalar, shogirdlar",
+    "كَثِيرُونَ": "ko'p",
+    "يَرْكَبُ": "minadi",
+    "الْحِمَارَ": "eshak",
+    "وَالطُّلَّابُ": "shogirdlar esa",
+    "يَمْشُونَ": "piyoda yurishadi",
+    "لٰكِنْ": "lekin",
+    "يَجْلِسُ": "o'tiradi",
+    "عَلَى": "ustida, -ga",
+    "الْحِمَارِ": "eshak",
+    "بِالْعَكْسِ": "teskari",
+    "النَّاسُ": "odamlar",
+    "يَضْحَكُونَ": "kulishadi",
+    "يَا": "ey (murojaat)",
+    "لِمَاذَا": "nega?",
+    "تَجْلِسُ": "o'tirasan",
+    "هٰكَذَا": "bunday, shunday",
+    "أَنَا": "men",
+    "أُحِبُّ": "yaxshi ko'raman",
+    "طُلَّابِي": "shogirdlarim",
+    "الْآنَ": "hozir, endi",
+    "أَنْظُرُ": "qarayman",
+    "إِلَى": "-ga (tomon)",
+    "وَطُلَّابِي": "shogirdlarim esa",
+    "يَنْظُرُونَ": "qarashadi",
+    "إِلَيَّ": "menga"
+   },
+   "savollar": [
+    {
+     "savol": "مَاذَا يَعْمَلُ جُحَا؟",
+     "uz": "Juha kim bo'lib ishlaydi?",
+     "v": [
+      "طَبِيبٌ",
+      "مُعَلِّمٌ",
+      "تَاجِرٌ"
+     ],
+     "t": 1,
+     "ar": true
+    },
+    {
+     "savol": "كَيْفَ يَجْلِسُ جُحَا عَلَى الْحِمَارِ؟",
+     "uz": "Juha eshakda qanday o'tiradi?",
+     "v": [
+      "بِالْعَكْسِ",
+      "بِسُرْعَةٍ",
+      "مَعَ ابْنِهِ"
+     ],
+     "t": 0,
+     "ar": true
+    },
+    {
+     "savol": "لِمَاذَا يَجْلِسُ جُحَا هٰكَذَا؟",
+     "uz": "Juha nega shunday o'tiradi?",
+     "v": [
+      "لِأَنَّهُ تَعْبَانُ",
+      "لِيَنْظُرَ إِلَى طُلَّابِهِ",
+      "لِأَنَّ الْحِمَارَ صَغِيرٌ"
+     ],
+     "t": 1,
+     "ar": true
+    }
+   ]
+  },
+  {
    "id": "juha-eshak",
    "daraja": "A1",
    "em": "🐴",
@@ -9438,7 +9970,8 @@
      ],
      "t": 3
     }
-   ]
+   ],
+   "ovoz": true
   },
   {
    "id": "juha-qozon",
@@ -9567,7 +10100,8 @@
      ],
      "t": 3
     }
-   ]
+   ],
+   "ovoz": true
   },
   {
    "id": "telefonsiz-kun",
@@ -9696,6 +10230,1327 @@
       "Ajoyib kun"
      ],
      "t": 3
+    }
+   ]
+  },
+  {
+   "id": "juha-ton",
+   "daraja": "A1",
+   "em": "🧥",
+   "nom_ar": "جُحَا وَالثَّوْبُ الْجَدِيدُ",
+   "nom_uz": "Juha va yangi to'n",
+   "juha": true,
+   "ochiladi": "2026-12-07",
+   "ovoz": true,
+   "gaplar": [
+    {
+     "ar": "ذَهَبَ جُحَا إِلَى وَلِيمَةٍ، وَعَلَيْهِ ثَوْبٌ قَدِيمٌ.",
+     "uz": "Juha ziyofatga bordi, ustida eski to'n bor edi."
+    },
+    {
+     "ar": "لَمْ يَنْظُرْ إِلَيْهِ أَحَدٌ، وَلَمْ يُعْطِهِ أَحَدٌ طَعَامًا.",
+     "uz": "Hech kim unga qaramadi, hech kim unga taom bermadi."
+    },
+    {
+     "ar": "رَجَعَ جُحَا إِلَى بَيْتِهِ، وَلَبِسَ ثَوْبًا جَدِيدًا جَمِيلًا.",
+     "uz": "Juha uyiga qaytdi va chiroyli yangi to'n kiydi."
+    },
+    {
+     "ar": "ثُمَّ رَجَعَ إِلَى الْوَلِيمَةِ.",
+     "uz": "Keyin ziyofatga qaytib keldi."
+    },
+    {
+     "ar": "قَالَ النَّاسُ: «أَهْلًا يَا جُحَا! تَفَضَّلْ، اِجْلِسْ هُنَا!»",
+     "uz": "Odamlar dedi: «Xush kelibsan, Juha! Marhamat, bu yerga o'tir!»"
+    },
+    {
+     "ar": "جَلَسَ جُحَا، وَوَضَعَ كُمَّ ثَوْبِهِ فِي الطَّعَامِ.",
+     "uz": "Juha o'tirdi va to'nining yengini taomga botirdi."
+    },
+    {
+     "ar": "وَقَالَ: «كُلْ يَا ثَوْبِي، كُلْ!»",
+     "uz": "Va dedi: «Ye, to'nim, ye!»"
+    },
+    {
+     "ar": "سَأَلَهُ النَّاسُ: «مَاذَا تَفْعَلُ يَا جُحَا؟»",
+     "uz": "Odamlar so'radi: «Nima qilyapsan, Juha?»"
+    },
+    {
+     "ar": "قَالَ جُحَا: «أَنْتُمْ أَكْرَمْتُمُ الثَّوْبَ، فَالطَّعَامُ لَهُ!»",
+     "uz": "Juha dedi: «Sizlar to'nni hurmat qildingiz, demak taom ham uniki!»"
+    }
+   ],
+   "lugat": {
+    "ذَهَبَ": "bordi, ketdi",
+    "جُحَا": "Juha",
+    "إِلَى": "-ga (tomon)",
+    "وَلِيمَةٍ": "ziyofat",
+    "وَعَلَيْهِ": "va ustida",
+    "ثَوْبٌ": "to'n, kiyim",
+    "قَدِيمٌ": "eski",
+    "لَمْ": "-madi (inkor)",
+    "يَنْظُرْ": "qaraydi",
+    "إِلَيْهِ": "unga",
+    "أَحَدٌ": "hech kim / biror kishi",
+    "وَلَمْ": "va -madi",
+    "يُعْطِهِ": "unga bermadi",
+    "طَعَامًا": "taom",
+    "رَجَعَ": "qaytdi",
+    "بَيْتِهِ": "uning uyi",
+    "وَلَبِسَ": "va kiydi",
+    "ثَوْبًا": "to'n, kiyim",
+    "جَدِيدًا": "yangi",
+    "جَمِيلًا": "chiroyli",
+    "ثُمَّ": "keyin",
+    "الْوَلِيمَةِ": "ziyofat",
+    "قَالَ": "dedi",
+    "النَّاسُ": "odamlar",
+    "أَهْلًا": "xush kelibsan",
+    "يَا": "ey (murojaat)",
+    "تَفَضَّلْ": "marhamat",
+    "اِجْلِسْ": "o'tir!",
+    "هُنَا": "bu yerda",
+    "جَلَسَ": "o'tirdi",
+    "وَوَضَعَ": "va qo'ydi",
+    "كُمَّ": "yeng",
+    "ثَوْبِهِ": "uning to'ni",
+    "فِي": "-da, ichida",
+    "الطَّعَامِ": "taom",
+    "وَقَالَ": "va dedi",
+    "كُلْ": "ye!",
+    "ثَوْبِي": "to'nim",
+    "سَأَلَهُ": "undan so'radi",
+    "مَاذَا": "nima?",
+    "تَفْعَلُ": "qilyapsan",
+    "أَنْتُمْ": "sizlar",
+    "أَكْرَمْتُمُ": "hurmat qildingiz",
+    "الثَّوْبَ": "to'n",
+    "فَالطَّعَامُ": "demak taom",
+    "لَهُ": "unga, uniki"
+   },
+   "savollar": [
+    {
+     "savol": "كَيْفَ كَانَ ثَوْبُ جُحَا فِي الْمَرَّةِ الْأُولَى؟",
+     "uz": "Birinchi safar Juhaning to'ni qanday edi?",
+     "v": [
+      "قَدِيمٌ",
+      "جَدِيدٌ",
+      "أَسْوَدُ"
+     ],
+     "t": 0,
+     "ar": true
+    },
+    {
+     "savol": "لِمَاذَا لَمْ يَنْظُرْ إِلَيْهِ النَّاسُ؟",
+     "uz": "Nega odamlar unga qaramadi?",
+     "v": [
+      "لِأَنَّ ثَوْبَهُ قَدِيمٌ",
+      "لِأَنَّهُ مَرِيضٌ",
+      "لِأَنَّهُ جَاءَ مُتَأَخِّرًا"
+     ],
+     "t": 0,
+     "ar": true
+    },
+    {
+     "savol": "مَاذَا قَالَ جُحَا لِثَوْبِهِ؟",
+     "uz": "Juha to'niga nima dedi?",
+     "v": [
+      "«اِجْلِسْ!»",
+      "«كُلْ!»",
+      "«اِذْهَبْ!»"
+     ],
+     "t": 1,
+     "ar": true
+    },
+    {
+     "savol": "مَاذَا أَكْرَمَ النَّاسُ فِي الْقِصَّةِ؟",
+     "uz": "Hikoyada odamlar nimani hurmat qildi?",
+     "v": [
+      "الطَّعَامَ",
+      "الثَّوْبَ",
+      "الْبَيْتَ"
+     ],
+     "t": 1,
+     "ar": true
+    }
+   ]
+  },
+  {
+   "id": "juha-eshak-yoq",
+   "daraja": "A1",
+   "em": "🫏",
+   "nom_ar": "الْحِمَارُ لَيْسَ هُنَا",
+   "nom_uz": "Eshak bu yerda yo'q",
+   "juha": true,
+   "ochiladi": "2026-12-14",
+   "ovoz": true,
+   "gaplar": [
+    {
+     "ar": "جَاءَ جَارُ جُحَا إِلَى بَيْتِهِ وَقَالَ: «يَا جُحَا، أَعْطِنِي حِمَارَكَ الْيَوْمَ.»",
+     "uz": "Juhaning qo'shnisi uyiga kelib dedi: «Juha, bugun eshagingni berib tur.»"
+    },
+    {
+     "ar": "لَمْ يُرِدْ جُحَا أَنْ يُعْطِيَهُ الْحِمَارَ.",
+     "uz": "Juha unga eshakni bergisi kelmadi."
+    },
+    {
+     "ar": "فَقَالَ: «آسِفٌ، الْحِمَارُ لَيْسَ هُنَا. ذَهَبَ مَعَ ابْنِي.»",
+     "uz": "Shunda dedi: «Kechirasan, eshak bu yerda yo'q. O'g'lim bilan ketgan.»"
+    },
+    {
+     "ar": "فِي هٰذِهِ اللَّحْظَةِ نَهَقَ الْحِمَارُ بِصَوْتٍ عَالٍ فِي الْبَيْتِ.",
+     "uz": "Shu payt eshak uyda baland ovozda hangradi."
+    },
+    {
+     "ar": "قَالَ الْجَارُ: «يَا جُحَا! أَسْمَعُ صَوْتَ الْحِمَارِ!»",
+     "uz": "Qo'shni dedi: «Juha! Eshakning ovozini eshityapman-ku!»"
+    },
+    {
+     "ar": "غَضِبَ جُحَا وَقَالَ: «عَجِيبٌ! تُصَدِّقُ الْحِمَارَ، وَلَا تُصَدِّقُنِي؟!»",
+     "uz": "Juhaning jahli chiqib dedi: «Qiziq! Eshakka ishonasan-u, menga ishonmaysanmi?!»"
+    }
+   ],
+   "lugat": {
+    "جَاءَ": "keldi",
+    "جَارُ": "qo'shni",
+    "جُحَا": "Juha",
+    "إِلَى": "-ga (tomon)",
+    "بَيْتِهِ": "uning uyi",
+    "وَقَالَ": "va dedi",
+    "يَا": "ey (murojaat)",
+    "أَعْطِنِي": "menga ber",
+    "حِمَارَكَ": "eshaging",
+    "الْيَوْمَ": "bugun",
+    "لَمْ": "-madi (inkor)",
+    "يُرِدْ": "xohlamadi (لَمْ يُرِدْ)",
+    "أَنْ": "-ishni (أَنْ + fe'l)",
+    "يُعْطِيَهُ": "unga berishni",
+    "الْحِمَارَ": "eshak",
+    "فَقَالَ": "shunda dedi",
+    "آسِفٌ": "kechirasan, uzr",
+    "الْحِمَارُ": "eshak",
+    "لَيْسَ": "emas, yo'q",
+    "هُنَا": "bu yerda",
+    "ذَهَبَ": "bordi, ketdi",
+    "مَعَ": "bilan",
+    "ابْنِي": "o'g'lim",
+    "فِي": "-da, ichida",
+    "هٰذِهِ": "bu (ayol jinsi)",
+    "اللَّحْظَةِ": "lahza, payt",
+    "نَهَقَ": "hangradi",
+    "بِصَوْتٍ": "ovoz bilan",
+    "عَالٍ": "baland",
+    "الْبَيْتِ": "uy",
+    "قَالَ": "dedi",
+    "الْجَارُ": "qo'shni",
+    "أَسْمَعُ": "eshityapman",
+    "صَوْتَ": "ovoz",
+    "الْحِمَارِ": "eshak",
+    "غَضِبَ": "jahli chiqdi",
+    "عَجِيبٌ": "qiziq, ajabo",
+    "تُصَدِّقُ": "ishonasan",
+    "وَلَا": "va ... emas",
+    "تُصَدِّقُنِي": "menga ishonasan"
+   },
+   "savollar": [
+    {
+     "savol": "مَاذَا طَلَبَ الْجَارُ؟",
+     "uz": "Qo'shni nima so'radi?",
+     "v": [
+      "الْحِمَارَ",
+      "الْقِدْرَ",
+      "الْمَالَ"
+     ],
+     "t": 0,
+     "ar": true
+    },
+    {
+     "savol": "أَيْنَ كَانَ الْحِمَارُ؟",
+     "uz": "Eshak qayerda edi?",
+     "v": [
+      "مَعَ ابْنِ جُحَا",
+      "فِي الْبَيْتِ",
+      "فِي السُّوقِ"
+     ],
+     "t": 1,
+     "ar": true
+    },
+    {
+     "savol": "كَيْفَ عَرَفَ الْجَارُ الْحَقِيقَةَ؟",
+     "uz": "Qo'shni haqiqatni qanday bildi?",
+     "v": [
+      "رَأَى الْحِمَارَ",
+      "سَمِعَ صَوْتَ الْحِمَارِ",
+      "قَالَ لَهُ ابْنُ جُحَا"
+     ],
+     "t": 1,
+     "ar": true
+    },
+    {
+     "savol": "هَلْ قَالَ جُحَا الصِّدْقَ؟",
+     "uz": "Juha rost gapirdimi?",
+     "v": [
+      "نَعَمْ",
+      "لَا"
+     ],
+     "t": 1,
+     "ar": true
+    }
+   ]
+  },
+  {
+   "id": "juha-mushuk",
+   "daraja": "A1",
+   "em": "🐈",
+   "nom_ar": "الْقِطُّ وَاللَّحْمُ",
+   "nom_uz": "Mushuk va go'sht",
+   "juha": true,
+   "ochiladi": "2026-12-21",
+   "ovoz": true,
+   "gaplar": [
+    {
+     "ar": "اِشْتَرَى جُحَا كِيلُو لَحْمٍ، وَأَعْطَاهُ لِزَوْجَتِهِ.",
+     "uz": "Juha bir kilo go'sht sotib olib, xotiniga berdi."
+    },
+    {
+     "ar": "طَبَخَتِ الزَّوْجَةُ اللَّحْمَ، وَأَكَلَتْهُ مَعَ صَدِيقَاتِهَا.",
+     "uz": "Xotini go'shtni pishirdi va dugonalari bilan yeb qo'ydi."
+    },
+    {
+     "ar": "فِي الْمَسَاءِ سَأَلَ جُحَا: «أَيْنَ اللَّحْمُ؟»",
+     "uz": "Kechqurun Juha so'radi: «Go'sht qani?»"
+    },
+    {
+     "ar": "قَالَتِ الزَّوْجَةُ: «الْقِطُّ أَكَلَهُ!»",
+     "uz": "Xotini dedi: «Mushuk yeb qo'ydi!»"
+    },
+    {
+     "ar": "أَخَذَ جُحَا الْقِطَّ، وَوَزَنَهُ بِالْمِيزَانِ: كِيلُو وَاحِدٌ!",
+     "uz": "Juha mushukni olib, tarozida tortdi: bir kilo!"
+    },
+    {
+     "ar": "قَالَ جُحَا: «إِذَا كَانَ هٰذَا اللَّحْمَ، فَأَيْنَ الْقِطُّ؟",
+     "uz": "Juha dedi: «Agar bu go'sht bo'lsa, mushuk qani?"
+    },
+    {
+     "ar": "وَإِذَا كَانَ هٰذَا الْقِطَّ، فَأَيْنَ اللَّحْمُ؟»",
+     "uz": "Agar bu mushuk bo'lsa, go'sht qani?»"
+    }
+   ],
+   "lugat": {
+    "اِشْتَرَى": "sotib oldi",
+    "جُحَا": "Juha",
+    "كِيلُو": "kilo",
+    "لَحْمٍ": "go'sht",
+    "وَأَعْطَاهُ": "va uni berdi",
+    "لِزَوْجَتِهِ": "xotiniga",
+    "طَبَخَتِ": "pishirdi (ayol)",
+    "الزَّوْجَةُ": "xotin",
+    "اللَّحْمَ": "go'sht",
+    "وَأَكَلَتْهُ": "va uni yedi (ayol)",
+    "مَعَ": "bilan",
+    "صَدِيقَاتِهَا": "uning dugonalari",
+    "فِي": "-da, ichida",
+    "الْمَسَاءِ": "kechqurun",
+    "سَأَلَ": "so'radi",
+    "أَيْنَ": "qayerda? qani?",
+    "اللَّحْمُ": "go'sht",
+    "قَالَتِ": "dedi (ayol)",
+    "الْقِطُّ": "mushuk",
+    "أَكَلَهُ": "uni yedi",
+    "أَخَذَ": "oldi",
+    "الْقِطَّ": "mushuk",
+    "وَوَزَنَهُ": "va uni tortdi (tarozida)",
+    "بِالْمِيزَانِ": "tarozida",
+    "وَاحِدٌ": "bir",
+    "قَالَ": "dedi",
+    "إِذَا": "agar",
+    "كَانَ": "edi, bo'lsa",
+    "هٰذَا": "bu",
+    "فَأَيْنَ": "unda qani?",
+    "وَإِذَا": "agar esa"
+   },
+   "savollar": [
+    {
+     "savol": "مَاذَا اشْتَرَى جُحَا؟",
+     "uz": "Juha nima sotib oldi?",
+     "v": [
+      "سَمَكًا",
+      "لَحْمًا",
+      "خُبْزًا"
+     ],
+     "t": 1,
+     "ar": true
+    },
+    {
+     "savol": "مَنْ أَكَلَ اللَّحْمَ فِي الْحَقِيقَةِ؟",
+     "uz": "Go'shtni aslida kim yedi?",
+     "v": [
+      "الْقِطُّ",
+      "جُحَا",
+      "الزَّوْجَةُ وَصَدِيقَاتُهَا"
+     ],
+     "t": 2,
+     "ar": true
+    },
+    {
+     "savol": "كَمْ كَانَ وَزْنُ الْقِطِّ؟",
+     "uz": "Mushukning vazni qancha edi?",
+     "v": [
+      "كِيلُو وَاحِدٌ",
+      "ثَلَاثَةُ كِيلُوَاتٍ",
+      "نِصْفُ كِيلُو"
+     ],
+     "t": 0,
+     "ar": true
+    }
+   ]
+  },
+  {
+   "id": "juha-arqon",
+   "daraja": "A1",
+   "em": "🪢",
+   "nom_ar": "حَبْلُ جُحَا",
+   "nom_uz": "Juhaning arqoni",
+   "juha": true,
+   "ochiladi": "2026-12-28",
+   "ovoz": true,
+   "gaplar": [
+    {
+     "ar": "كَانَ عِنْدَ جُحَا حَبْلٌ طَوِيلٌ وَجَدِيدٌ.",
+     "uz": "Juhaning uzun va yangi arqoni bor edi."
+    },
+    {
+     "ar": "جَاءَ جَارٌ إِلَى جُحَا وَقَالَ: «يَا جُحَا، أَعْطِنِي حَبْلَكَ، مِنْ فَضْلِكَ.»",
+     "uz": "Bir qo'shni Juhaning oldiga kelib dedi: «Juha, iltimos, arqoningni berib tur.»"
+    },
+    {
+     "ar": "قَالَ جُحَا: «آسِفٌ، لَا أَسْتَطِيعُ. أَنَا أَنْشُرُ الدَّقِيقَ عَلَى الْحَبْلِ.»",
+     "uz": "Juha dedi: «Kechirasan, berolmayman. Arqonga un yoyib qo'yganman.»"
+    },
+    {
+     "ar": "تَعَجَّبَ الْجَارُ وَقَالَ: «الدَّقِيقُ عَلَى الْحَبْلِ؟! هٰذَا غَيْرُ مُمْكِنٍ!»",
+     "uz": "Qo'shni hayron bo'lib dedi: «Arqonga un?! Bu mumkin emas-ku!»"
+    },
+    {
+     "ar": "ضَحِكَ جُحَا وَقَالَ: «يَا صَدِيقِي، عِنْدَمَا لَا أُرِيدُ أَنْ أُعْطِيَ الْحَبْلَ، كُلُّ شَيْءٍ مُمْكِنٌ!»",
+     "uz": "Juha kulib dedi: «Do'stim, arqonni bergim kelmasa, hamma narsa mumkin!»"
+    },
+    {
+     "ar": "وَرَجَعَ الْجَارُ إِلَى بَيْتِهِ بِدُونِ حَبْلٍ.",
+     "uz": "Qo'shni esa uyiga arqonsiz qaytdi."
+    }
+   ],
+   "lugat": {
+    "كَانَ": "edi, bo'lsa",
+    "عِنْدَ": "yonida; -da bor",
+    "جُحَا": "Juha",
+    "حَبْلٌ": "arqon",
+    "طَوِيلٌ": "uzun",
+    "وَجَدِيدٌ": "va yangi",
+    "جَاءَ": "keldi",
+    "جَارٌ": "qo'shni",
+    "إِلَى": "-ga (tomon)",
+    "وَقَالَ": "va dedi",
+    "يَا": "ey (murojaat)",
+    "أَعْطِنِي": "menga ber",
+    "حَبْلَكَ": "arqoning",
+    "مِنْ": "-dan",
+    "فَضْلِكَ": "iltimos (مِنْ فَضْلِكَ)",
+    "قَالَ": "dedi",
+    "آسِفٌ": "kechirasan, uzr",
+    "لَا": "yo'q, emas",
+    "أَسْتَطِيعُ": "qila olaman",
+    "أَنَا": "men",
+    "أَنْشُرُ": "yoyaman",
+    "الدَّقِيقَ": "un",
+    "عَلَى": "ustida, -ga",
+    "الْحَبْلِ": "arqon",
+    "تَعَجَّبَ": "hayron bo'ldi",
+    "الْجَارُ": "qo'shni",
+    "الدَّقِيقُ": "un",
+    "هٰذَا": "bu",
+    "غَيْرُ": "emas (غَيْرُ مُمْكِنٍ — mumkin emas)",
+    "مُمْكِنٍ": "mumkin",
+    "ضَحِكَ": "kuldi",
+    "صَدِيقِي": "do'stim",
+    "عِنْدَمَا": "qachonki, -ganda",
+    "أُرِيدُ": "xohlayman",
+    "أَنْ": "-ishni (أَنْ + fe'l)",
+    "أُعْطِيَ": "beraman",
+    "الْحَبْلَ": "arqon",
+    "كُلُّ": "har, hamma",
+    "شَيْءٍ": "narsa",
+    "مُمْكِنٌ": "mumkin",
+    "وَرَجَعَ": "va qaytdi",
+    "بَيْتِهِ": "uning uyi",
+    "بِدُونِ": "-siz",
+    "حَبْلٍ": "arqon"
+   },
+   "savollar": [
+    {
+     "savol": "مَاذَا كَانَ عِنْدَ جُحَا؟",
+     "uz": "Juhada nima bor edi?",
+     "v": [
+      "حَبْلٌ طَوِيلٌ",
+      "حِمَارٌ صَغِيرٌ",
+      "قِدْرٌ كَبِيرَةٌ"
+     ],
+     "t": 0,
+     "ar": true
+    },
+    {
+     "savol": "مَاذَا قَالَ جُحَا عَنِ الْحَبْلِ؟",
+     "uz": "Juha arqon haqida nima dedi?",
+     "v": [
+      "الْحَبْلُ مَقْطُوعٌ",
+      "عَلَيْهِ دَقِيقٌ",
+      "الْحَبْلُ عِنْدَ ابْنِي"
+     ],
+     "t": 1,
+     "ar": true
+    },
+    {
+     "savol": "هَلْ أَخَذَ الْجَارُ الْحَبْلَ؟",
+     "uz": "Qo'shni arqonni oldimi?",
+     "v": [
+      "نَعَمْ",
+      "لَا"
+     ],
+     "t": 1,
+     "ar": true
+    }
+   ]
+  },
+  {
+   "id": "juha-yoqolgan",
+   "daraja": "A1",
+   "em": "🙏",
+   "nom_ar": "الْحَمْدُ لِلّٰهِ!",
+   "nom_uz": "Xayriyat!",
+   "juha": true,
+   "ochiladi": "2027-01-04",
+   "ovoz": true,
+   "gaplar": [
+    {
+     "ar": "ضَاعَ حِمَارُ جُحَا، فَبَحَثَ عَنْهُ فِي كُلِّ مَكَانٍ.",
+     "uz": "Juhaning eshagi yo'qoldi, u hamma joydan qidirdi."
+    },
+    {
+     "ar": "وَفِي الطَّرِيقِ كَانَ يَقُولُ: «الْحَمْدُ لِلّٰهِ! الْحَمْدُ لِلّٰهِ!»",
+     "uz": "Yo'lda esa: «Alhamdulillah! Alhamdulillah!» — derdi."
+    },
+    {
+     "ar": "تَعَجَّبَ النَّاسُ وَسَأَلُوهُ: «يَا جُحَا، حِمَارُكَ ضَاعَ، فَلِمَاذَا تَحْمَدُ اللّٰهَ؟»",
+     "uz": "Odamlar hayron bo'lib so'rashdi: «Juha, eshaging yo'qolgan-ku, nega Allohga hamd aytyapsan?»"
+    },
+    {
+     "ar": "قَالَ جُحَا: «أَحْمَدُ اللّٰهَ لِأَنِّي لَمْ أَكُنْ عَلَى الْحِمَارِ.",
+     "uz": "Juha dedi: «Hamd aytyapman, chunki men eshakning ustida emas edim."
+    },
+    {
+     "ar": "لَوْ كُنْتُ عَلَيْهِ، لَضِعْتُ أَنَا أَيْضًا!»",
+     "uz": "Agar ustida bo'lganimda, men ham yo'qolib qolardim!»"
+    }
+   ],
+   "lugat": {
+    "ضَاعَ": "yo'qoldi",
+    "حِمَارُ": "eshak",
+    "جُحَا": "Juha",
+    "فَبَحَثَ": "va qidirdi",
+    "عَنْهُ": "uni (qidirdi)",
+    "فِي": "-da, ichida",
+    "كُلِّ": "har, hamma",
+    "مَكَانٍ": "joy",
+    "وَفِي": "va -da",
+    "الطَّرِيقِ": "yo'l",
+    "كَانَ": "edi, bo'lsa",
+    "يَقُولُ": "der edi, aytadi",
+    "الْحَمْدُ": "hamd, shukr",
+    "لِلّٰهِ": "Allohga",
+    "تَعَجَّبَ": "hayron bo'ldi",
+    "النَّاسُ": "odamlar",
+    "وَسَأَلُوهُ": "va undan so'rashdi",
+    "يَا": "ey (murojaat)",
+    "حِمَارُكَ": "eshaging",
+    "فَلِمَاذَا": "unda nega?",
+    "تَحْمَدُ": "hamd aytasan",
+    "اللّٰهَ": "Alloh",
+    "قَالَ": "dedi",
+    "أَحْمَدُ": "hamd aytaman",
+    "لِأَنِّي": "chunki men",
+    "لَمْ": "-madi (inkor)",
+    "أَكُنْ": "bo'lmadim (لَمْ أَكُنْ)",
+    "عَلَى": "ustida, -ga",
+    "الْحِمَارِ": "eshak",
+    "لَوْ": "agar (bo'lganida)",
+    "كُنْتُ": "bo'lsam edi",
+    "عَلَيْهِ": "uning ustida",
+    "لَضِعْتُ": "yo'qolib qolardim",
+    "أَنَا": "men",
+    "أَيْضًا": "ham"
+   },
+   "savollar": [
+    {
+     "savol": "مَاذَا ضَاعَ مِنْ جُحَا؟",
+     "uz": "Juhaning nimasi yo'qoldi?",
+     "v": [
+      "حِمَارُهُ",
+      "مِفْتَاحُهُ",
+      "ابْنُهُ"
+     ],
+     "t": 0,
+     "ar": true
+    },
+    {
+     "savol": "مَاذَا كَانَ يَقُولُ جُحَا فِي الطَّرِيقِ؟",
+     "uz": "Juha yo'lda nima derdi?",
+     "v": [
+      "«أَيْنَ حِمَارِي؟»",
+      "«الْحَمْدُ لِلّٰهِ!»",
+      "«سَاعِدُونِي!»"
+     ],
+     "t": 1,
+     "ar": true
+    },
+    {
+     "savol": "لِمَاذَا حَمِدَ جُحَا اللّٰهَ؟",
+     "uz": "Juha nega Allohga hamd aytdi?",
+     "v": [
+      "لِأَنَّهُ وَجَدَ الْحِمَارَ",
+      "لِأَنَّهُ لَمْ يَكُنْ عَلَى الْحِمَارِ",
+      "لِأَنَّهُ اشْتَرَى حِمَارًا جَدِيدًا"
+     ],
+     "t": 1,
+     "ar": true
+    }
+   ]
+  },
+  {
+   "id": "juha-vaz",
+   "daraja": "A2",
+   "em": "🕌",
+   "nom_ar": "مَاذَا سَأَقُولُ لَكُمْ؟",
+   "nom_uz": "Sizlarga nima deyman?",
+   "juha": true,
+   "ochiladi": "2026-12-07",
+   "ovoz": true,
+   "gaplar": [
+    {
+     "ar": "طَلَبَ أَهْلُ الْقَرْيَةِ مِنْ جُحَا أَنْ يُلْقِيَ عَلَيْهِمْ مَوْعِظَةً يَوْمَ الْجُمُعَةِ.",
+     "uz": "Qishloq ahli Juhadan juma kuni ularga va'z aytib berishni so'radi."
+    },
+    {
+     "ar": "صَعِدَ جُحَا الْمِنْبَرَ وَسَأَلَ: «يَا نَاسُ، هَلْ تَعْرِفُونَ مَاذَا سَأَقُولُ لَكُمْ؟»",
+     "uz": "Juha minbarga chiqib so'radi: «Ey odamlar, sizlarga nima deyishimni bilasizlarmi?»"
+    },
+    {
+     "ar": "قَالُوا: «لَا، لَا نَعْرِفُ.»",
+     "uz": "Ular: «Yo'q, bilmaymiz» — deyishdi."
+    },
+    {
+     "ar": "قَالَ: «إِذَا كُنْتُمْ لَا تَعْرِفُونَ، فَلَا فَائِدَةَ مِنَ الْكَلَامِ مَعَكُمْ!» ثُمَّ نَزَلَ.",
+     "uz": "U: «Bilmasangiz, siz bilan gaplashishdan foyda yo'q!» — dedi-da, tushib ketdi."
+    },
+    {
+     "ar": "فِي الْجُمُعَةِ التَّالِيَةِ سَأَلَهُمُ السُّؤَالَ نَفْسَهُ، فَقَالُوا هٰذِهِ الْمَرَّةَ: «نَعَمْ، نَعْرِفُ.»",
+     "uz": "Keyingi juma u xuddi shu savolni berdi, bu safar ular: «Ha, bilamiz» — deyishdi."
+    },
+    {
+     "ar": "قَالَ جُحَا: «مَا دُمْتُمْ تَعْرِفُونَ، فَلِمَاذَا أَتَكَلَّمُ؟» وَنَزَلَ مَرَّةً أُخْرَى.",
+     "uz": "Juha: «Bilar ekansizlar, unda nega gapiray?» — dedi va yana tushib ketdi."
+    },
+    {
+     "ar": "فِي الْمَرَّةِ الثَّالِثَةِ اتَّفَقَ النَّاسُ: قَالَ نِصْفُهُمْ «نَعْرِفُ»، وَقَالَ النِّصْفُ الْآخَرُ «لَا نَعْرِفُ».",
+     "uz": "Uchinchi safar odamlar kelishib oldi: yarmi «bilamiz», qolgan yarmi «bilmaymiz» — dedi."
+    },
+    {
+     "ar": "فَابْتَسَمَ جُحَا وَقَالَ: «مُمْتَازٌ! فَلْيُخْبِرِ الَّذِينَ يَعْرِفُونَ الَّذِينَ لَا يَعْرِفُونَ!»",
+     "uz": "Juha jilmayib dedi: «Ajoyib! Unda biladiganlar bilmaydiganlarga aytib bersin!»"
+    }
+   ],
+   "lugat": {
+    "طَلَبَ": "so'radi, talab qildi",
+    "أَهْلُ": "ahli, aholisi",
+    "الْقَرْيَةِ": "qishloq",
+    "مِنْ": "-dan",
+    "جُحَا": "Juha",
+    "أَنْ": "-ishni (أَنْ + fe'l)",
+    "يُلْقِيَ": "aytib berishni (va'z)",
+    "عَلَيْهِمْ": "ularga",
+    "مَوْعِظَةً": "va'z, nasihat",
+    "يَوْمَ": "kun",
+    "الْجُمُعَةِ": "juma",
+    "صَعِدَ": "chiqdi",
+    "الْمِنْبَرَ": "minbar",
+    "وَسَأَلَ": "va so'radi",
+    "يَا": "ey (murojaat)",
+    "نَاسُ": "odamlar",
+    "هَلْ": "-mi? (savol)",
+    "تَعْرِفُونَ": "bilasizlar",
+    "مَاذَا": "nima?",
+    "سَأَقُولُ": "aytaman",
+    "لَكُمْ": "sizlarga",
+    "قَالُوا": "deyishdi",
+    "لَا": "yo'q, emas",
+    "نَعْرِفُ": "bilamiz",
+    "قَالَ": "dedi",
+    "إِذَا": "agar",
+    "كُنْتُمْ": "bo'lsangizlar",
+    "فَلَا": "unda yo'q",
+    "فَائِدَةَ": "foyda",
+    "مِنَ": "-dan",
+    "الْكَلَامِ": "gap, gapirish",
+    "مَعَكُمْ": "sizlar bilan",
+    "ثُمَّ": "keyin",
+    "نَزَلَ": "tushdi",
+    "فِي": "-da, ichida",
+    "التَّالِيَةِ": "keyingi",
+    "سَأَلَهُمُ": "ulardan so'radi",
+    "السُّؤَالَ": "savol",
+    "نَفْسَهُ": "o'sha, xuddi shu",
+    "فَقَالُوا": "va deyishdi",
+    "هٰذِهِ": "bu (ayol jinsi)",
+    "الْمَرَّةَ": "marta",
+    "نَعَمْ": "ha",
+    "مَا": "nima",
+    "دُمْتُمْ": "modomiki (مَا دُمْتُمْ)",
+    "فَلِمَاذَا": "unda nega?",
+    "أَتَكَلَّمُ": "gapiraman",
+    "وَنَزَلَ": "va tushdi",
+    "مَرَّةً": "marta",
+    "أُخْرَى": "boshqa (مَرَّةً أُخْرَى — yana bir marta)",
+    "الْمَرَّةِ": "marta",
+    "الثَّالِثَةِ": "uchinchi",
+    "اتَّفَقَ": "kelishdi",
+    "النَّاسُ": "odamlar",
+    "نِصْفُهُمْ": "ularning yarmi",
+    "وَقَالَ": "va dedi",
+    "النِّصْفُ": "yarmi",
+    "الْآخَرُ": "boshqa, qolgan",
+    "فَابْتَسَمَ": "va jilmaydi",
+    "مُمْتَازٌ": "ajoyib",
+    "فَلْيُخْبِرِ": "aytib bersin",
+    "الَّذِينَ": "-ganlar (kimlar)",
+    "يَعْرِفُونَ": "bilishadi"
+   },
+   "savollar": [
+    {
+     "savol": "مَاذَا طَلَبَ النَّاسُ مِنْ جُحَا؟",
+     "uz": "Odamlar Juhadan nima so'radi?",
+     "v": [
+      "أَنْ يُلْقِيَ مَوْعِظَةً",
+      "أَنْ يَبِيعَ حِمَارَهُ",
+      "أَنْ يُعَلِّمَ أَوْلَادَهُمْ"
+     ],
+     "t": 0,
+     "ar": true
+    },
+    {
+     "savol": "مَاذَا قَالَ النَّاسُ فِي الْمَرَّةِ الْأُولَى؟",
+     "uz": "Birinchi safar odamlar nima dedi?",
+     "v": [
+      "«نَعْرِفُ»",
+      "«لَا نَعْرِفُ»",
+      "لَمْ يَقُولُوا شَيْئًا"
+     ],
+     "t": 1,
+     "ar": true
+    },
+    {
+     "savol": "كَمْ مَرَّةً صَعِدَ جُحَا الْمِنْبَرَ فِي الْقِصَّةِ؟",
+     "uz": "Hikoyada Juha necha marta minbarga chiqdi?",
+     "v": [
+      "مَرَّةً وَاحِدَةً",
+      "مَرَّتَيْنِ",
+      "ثَلَاثَ مَرَّاتٍ"
+     ],
+     "t": 2,
+     "ar": true
+    },
+    {
+     "savol": "هَلْ أَلْقَى جُحَا الْمَوْعِظَةَ فِي النِّهَايَةِ؟",
+     "uz": "Oxirida Juha va'z aytdimi?",
+     "v": [
+      "نَعَمْ، أَلْقَاهَا طَوِيلَةً",
+      "لَا، جَعَلَ النَّاسَ يُخْبِرُونَ بَعْضَهُمْ"
+     ],
+     "t": 1,
+     "ar": true
+    }
+   ]
+  },
+  {
+   "id": "juha-hid",
+   "daraja": "A2",
+   "em": "🍢",
+   "nom_ar": "رَائِحَةُ الطَّعَامِ",
+   "nom_uz": "Taomning hidi",
+   "juha": true,
+   "ochiladi": "2026-12-14",
+   "ovoz": true,
+   "gaplar": [
+    {
+     "ar": "كَانَ رَجُلٌ فَقِيرٌ يَجْلِسُ قُرْبَ مَطْعَمٍ، وَيَأْكُلُ خُبْزَهُ الْيَابِسَ مَعَ رَائِحَةِ الشِّوَاءِ.",
+     "uz": "Bir kambag'al odam oshxona yonida o'tirib, quruq nonini kabob hidi bilan yerdi."
+    },
+    {
+     "ar": "رَآهُ صَاحِبُ الْمَطْعَمِ، فَأَمْسَكَهُ وَقَالَ: «اِدْفَعْ ثَمَنَ الرَّائِحَةِ!»",
+     "uz": "Oshxona egasi uni ko'rib, ushlab oldi va dedi: «Hid uchun pul to'la!»"
+    },
+    {
+     "ar": "ذَهَبَا إِلَى جُحَا، وَكَانَ قَاضِيَ الْبَلْدَةِ فِي ذٰلِكَ الْيَوْمِ.",
+     "uz": "Ikkalasi Juhaning oldiga borishdi, o'sha kuni u shaharchaning qozisi edi."
+    },
+    {
+     "ar": "سَمِعَ جُحَا الْقِصَّةَ، ثُمَّ أَخْرَجَ مِنْ جَيْبِهِ بَعْضَ النُّقُودِ.",
+     "uz": "Juha voqeani eshitdi, keyin cho'ntagidan bir necha tanga chiqardi."
+    },
+    {
+     "ar": "هَزَّ جُحَا النُّقُودَ فِي يَدِهِ قُرْبَ أُذُنِ صَاحِبِ الْمَطْعَمِ حَتَّى رَنَّتْ.",
+     "uz": "Juha tangalarni oshxona egasining qulog'i yonida jaranglaguncha silkitdi."
+    },
+    {
+     "ar": "ثُمَّ سَأَلَهُ: «هَلْ سَمِعْتَ صَوْتَ النُّقُودِ؟» قَالَ: «نَعَمْ.»",
+     "uz": "Keyin undan so'radi: «Pulning ovozini eshitdingmi?» U: «Ha» — dedi."
+    },
+    {
+     "ar": "قَالَ جُحَا: «إِذَنْ خُذْ حَقَّكَ: صَوْتُ النُّقُودِ ثَمَنُ رَائِحَةِ الطَّعَامِ!»",
+     "uz": "Juha dedi: «Unda haqqingni ol: pulning ovozi — taom hidining narxi!»"
+    }
+   ],
+   "lugat": {
+    "كَانَ": "edi, bo'lsa",
+    "رَجُلٌ": "bir kishi, erkak",
+    "فَقِيرٌ": "kambag'al",
+    "يَجْلِسُ": "o'tiradi",
+    "قُرْبَ": "yonida",
+    "مَطْعَمٍ": "oshxona, restoran",
+    "وَيَأْكُلُ": "va yeydi",
+    "خُبْزَهُ": "uning noni",
+    "الْيَابِسَ": "quruq",
+    "مَعَ": "bilan",
+    "رَائِحَةِ": "hid",
+    "الشِّوَاءِ": "kabob",
+    "رَآهُ": "uni ko'rdi",
+    "صَاحِبُ": "egasi",
+    "الْمَطْعَمِ": "oshxona",
+    "فَأَمْسَكَهُ": "va uni ushladi",
+    "وَقَالَ": "va dedi",
+    "اِدْفَعْ": "to'la!",
+    "ثَمَنَ": "narx, haq",
+    "الرَّائِحَةِ": "hid",
+    "ذَهَبَا": "ikkalasi bordi",
+    "إِلَى": "-ga (tomon)",
+    "جُحَا": "Juha",
+    "وَكَانَ": "va edi",
+    "قَاضِيَ": "qozi",
+    "الْبَلْدَةِ": "shaharcha",
+    "فِي": "-da, ichida",
+    "ذٰلِكَ": "o'sha",
+    "الْيَوْمِ": "bugun",
+    "سَمِعَ": "eshitdi",
+    "الْقِصَّةَ": "voqea, hikoya",
+    "ثُمَّ": "keyin",
+    "أَخْرَجَ": "chiqardi",
+    "مِنْ": "-dan",
+    "جَيْبِهِ": "uning cho'ntagi",
+    "بَعْضَ": "bir necha",
+    "النُّقُودِ": "pullar, tangalar",
+    "هَزَّ": "silkitdi",
+    "النُّقُودَ": "pullar, tangalar",
+    "يَدِهِ": "uning qo'li",
+    "أُذُنِ": "quloq",
+    "صَاحِبِ": "egasi",
+    "حَتَّى": "-guncha",
+    "رَنَّتْ": "jarangladi",
+    "سَأَلَهُ": "undan so'radi",
+    "هَلْ": "-mi? (savol)",
+    "سَمِعْتَ": "eshitdingmi",
+    "صَوْتَ": "ovoz",
+    "قَالَ": "dedi",
+    "نَعَمْ": "ha",
+    "إِذَنْ": "unda, demak",
+    "خُذْ": "ol!",
+    "حَقَّكَ": "haqqing",
+    "صَوْتُ": "ovoz",
+    "ثَمَنُ": "narx, haq",
+    "الطَّعَامِ": "taom"
+   },
+   "savollar": [
+    {
+     "savol": "أَيْنَ كَانَ الرَّجُلُ الْفَقِيرُ يَجْلِسُ؟",
+     "uz": "Kambag'al odam qayerda o'tirardi?",
+     "v": [
+      "قُرْبَ الْمَسْجِدِ",
+      "قُرْبَ مَطْعَمٍ",
+      "فِي السُّوقِ"
+     ],
+     "t": 1,
+     "ar": true
+    },
+    {
+     "savol": "مَاذَا طَلَبَ صَاحِبُ الْمَطْعَمِ؟",
+     "uz": "Oshxona egasi nima talab qildi?",
+     "v": [
+      "ثَمَنَ الْخُبْزِ",
+      "ثَمَنَ الرَّائِحَةِ",
+      "ثَمَنَ الْكُرْسِيِّ"
+     ],
+     "t": 1,
+     "ar": true
+    },
+    {
+     "savol": "مَاذَا أَعْطَى جُحَا صَاحِبَ الْمَطْعَمِ؟",
+     "uz": "Juha oshxona egasiga nima berdi?",
+     "v": [
+      "نُقُودًا كَثِيرَةً",
+      "صَوْتَ النُّقُودِ فَقَطْ",
+      "طَعَامًا"
+     ],
+     "t": 1,
+     "ar": true
+    },
+    {
+     "savol": "كَيْفَ كَانَ حُكْمُ جُحَا؟",
+     "uz": "Juhaning hukmi qanday edi?",
+     "v": [
+      "عَادِلٌ وَذَكِيٌّ",
+      "ظَالِمٌ",
+      "غَرِيبٌ وَخَاطِئٌ"
+     ],
+     "t": 0,
+     "ar": true
+    }
+   ]
+  },
+  {
+   "id": "juha-qozi",
+   "daraja": "A2",
+   "em": "⚖️",
+   "nom_ar": "أَنْتَ عَلَى حَقٍّ",
+   "nom_uz": "Sen haqsan",
+   "juha": true,
+   "ochiladi": "2026-12-21",
+   "ovoz": true,
+   "gaplar": [
+    {
+     "ar": "جَلَسَ جُحَا قَاضِيًا، فَجَاءَهُ رَجُلَانِ يَتَخَاصَمَانِ.",
+     "uz": "Juha qozilik qilib o'tirgan edi, oldiga janjallashib ikki kishi keldi."
+    },
+    {
+     "ar": "تَكَلَّمَ الْأَوَّلُ طَوِيلًا، فَقَالَ لَهُ جُحَا: «أَنْتَ عَلَى حَقٍّ.»",
+     "uz": "Birinchisi uzoq gapirdi, Juha unga: «Sen haqsan» — dedi."
+    },
+    {
+     "ar": "ثُمَّ تَكَلَّمَ الثَّانِي، فَقَالَ لَهُ جُحَا أَيْضًا: «وَأَنْتَ عَلَى حَقٍّ.»",
+     "uz": "Keyin ikkinchisi gapirdi, Juha unga ham: «Sen ham haqsan» — dedi."
+    },
+    {
+     "ar": "كَانَتْ زَوْجَةُ جُحَا تَسْمَعُ مِنْ وَرَاءِ الْبَابِ، فَدَخَلَتْ غَاضِبَةً.",
+     "uz": "Juhaning xotini eshik ortidan eshitib turgan edi, jahl bilan kirib keldi."
+    },
+    {
+     "ar": "قَالَتْ: «يَا رَجُلُ، هٰذَا مُسْتَحِيلٌ! لَا يُمْكِنُ أَنْ يَكُونَ الِاثْنَانِ عَلَى حَقٍّ!»",
+     "uz": "U dedi: «Ey erkak, bu mumkin emas! Ikkalasi ham haq bo'lishi mumkin emas!»"
+    },
+    {
+     "ar": "فَكَّرَ جُحَا قَلِيلًا، ثُمَّ قَالَ لَهَا بِهُدُوءٍ: «وَأَنْتِ أَيْضًا عَلَى حَقٍّ!»",
+     "uz": "Juha biroz o'ylab, unga xotirjam dedi: «Sen ham haqsan!»"
+    }
+   ],
+   "lugat": {
+    "جَلَسَ": "o'tirdi",
+    "جُحَا": "Juha",
+    "قَاضِيًا": "qozi bo'lib",
+    "فَجَاءَهُ": "va uning oldiga keldi",
+    "رَجُلَانِ": "ikki kishi",
+    "يَتَخَاصَمَانِ": "janjallashib",
+    "تَكَلَّمَ": "gapirdi",
+    "الْأَوَّلُ": "birinchi",
+    "طَوِيلًا": "uzun; uzoq",
+    "فَقَالَ": "shunda dedi",
+    "لَهُ": "unga, uniki",
+    "أَنْتَ": "sen",
+    "عَلَى": "ustida, -ga",
+    "حَقٍّ": "haq (عَلَى حَقٍّ — haqsan)",
+    "ثُمَّ": "keyin",
+    "الثَّانِي": "ikkinchi",
+    "أَيْضًا": "ham",
+    "وَأَنْتَ": "sen ham",
+    "كَانَتْ": "edi (ayol)",
+    "زَوْجَةُ": "xotini",
+    "تَسْمَعُ": "eshitayotgan",
+    "مِنْ": "-dan",
+    "وَرَاءِ": "ortida",
+    "الْبَابِ": "eshik",
+    "فَدَخَلَتْ": "va kirdi (ayol)",
+    "غَاضِبَةً": "jahli chiqib",
+    "قَالَتْ": "dedi (ayol)",
+    "يَا": "ey (murojaat)",
+    "رَجُلُ": "bir kishi, erkak",
+    "هٰذَا": "bu",
+    "مُسْتَحِيلٌ": "imkonsiz",
+    "لَا": "yo'q, emas",
+    "يُمْكِنُ": "mumkin",
+    "أَنْ": "-ishni (أَنْ + fe'l)",
+    "يَكُونَ": "bo'lishi",
+    "الِاثْنَانِ": "ikkalasi",
+    "فَكَّرَ": "o'yladi",
+    "قَلِيلًا": "biroz",
+    "قَالَ": "dedi",
+    "لَهَا": "unga (ayolga)",
+    "بِهُدُوءٍ": "xotirjam",
+    "وَأَنْتِ": "sen ham"
+   },
+   "savollar": [
+    {
+     "savol": "مَاذَا كَانَ عَمَلُ جُحَا فِي هٰذِهِ الْقِصَّةِ؟",
+     "uz": "Bu hikoyada Juhaning ishi nima edi?",
+     "v": [
+      "قَاضٍ",
+      "تَاجِرٌ",
+      "مُعَلِّمٌ"
+     ],
+     "t": 0,
+     "ar": true
+    },
+    {
+     "savol": "كَمْ شَخْصًا قَالَ لَهُ جُحَا: «أَنْتَ عَلَى حَقٍّ»؟",
+     "uz": "Juha nechta odamga «Sen haqsan» dedi?",
+     "v": [
+      "وَاحِدٌ",
+      "اِثْنَانِ",
+      "ثَلَاثَةٌ"
+     ],
+     "t": 2,
+     "ar": true
+    },
+    {
+     "savol": "لِمَاذَا غَضِبَتِ الزَّوْجَةُ؟",
+     "uz": "Xotinning nega jahli chiqdi?",
+     "v": [
+      "لِأَنَّ جُحَا تَأَخَّرَ",
+      "لِأَنَّ الِاثْنَيْنِ لَا يُمْكِنُ أَنْ يَكُونَا عَلَى حَقٍّ",
+      "لِأَنَّ الرَّجُلَيْنِ كَانَا يَصْرُخَانِ"
+     ],
+     "t": 1,
+     "ar": true
+    }
+   ]
+  },
+  {
+   "id": "juha-mix",
+   "daraja": "A2",
+   "em": "🔨",
+   "nom_ar": "مِسْمَارُ جُحَا",
+   "nom_uz": "Juhaning mixi",
+   "juha": true,
+   "ochiladi": "2026-12-28",
+   "ovoz": true,
+   "gaplar": [
+    {
+     "ar": "أَرَادَ جُحَا أَنْ يَبِيعَ بَيْتَهُ، فَجَاءَ رَجُلٌ غَنِيٌّ وَاشْتَرَاهُ.",
+     "uz": "Juha uyini sotmoqchi bo'ldi, bir boy odam kelib uni sotib oldi."
+    },
+    {
+     "ar": "لٰكِنَّ جُحَا اشْتَرَطَ شَرْطًا غَرِيبًا: «الْبَيْتُ لَكَ، إِلَّا مِسْمَارًا وَاحِدًا فِي الْحَائِطِ، فَهُوَ لِي.»",
+     "uz": "Lekin Juha g'alati shart qo'ydi: «Uy seniki, faqat devordagi bitta mix meniki.»"
+    },
+    {
+     "ar": "ضَحِكَ الرَّجُلُ وَوَافَقَ، فَمَا قِيمَةُ مِسْمَارٍ صَغِيرٍ؟",
+     "uz": "Odam kulib rozi bo'ldi: kichkina mixning nima qadri bor?"
+    },
+    {
+     "ar": "بَعْدَ أَيَّامٍ جَاءَ جُحَا، وَعَلَّقَ عَلَى الْمِسْمَارِ ثَوْبًا قَدِيمًا.",
+     "uz": "Bir necha kundan keyin Juha keldi va mixga eski kiyim osdi."
+    },
+    {
+     "ar": "ثُمَّ صَارَ يَأْتِي كُلَّ يَوْمٍ لِيَزُورَ مِسْمَارَهُ، وَيَجْلِسُ بِجَانِبِهِ مَعَ أَصْدِقَائِهِ.",
+     "uz": "Keyin har kuni mixini ko'rgani kelib, do'stlari bilan uning yonida o'tiradigan bo'ldi."
+    },
+    {
+     "ar": "وَأَخِيرًا عَلَّقَ عَلَى الْمِسْمَارِ سَمَكَةً قَدِيمَةً، فَامْتَلَأَ الْبَيْتُ بِرَائِحَةٍ كَرِيهَةٍ.",
+     "uz": "Nihoyat mixga eski baliq osdi, uy sassiq hidga to'lib ketdi."
+    },
+    {
+     "ar": "لَمْ يَسْتَطِعِ الرَّجُلُ أَنْ يَعِيشَ فِي الْبَيْتِ، فَتَرَكَهُ لِجُحَا وَرَحَلَ.",
+     "uz": "Odam uyda yashay olmadi, uni Juhaga qoldirib, ketib qoldi."
+    },
+    {
+     "ar": "وَمِنْ يَوْمِهَا يَقُولُ النَّاسُ «مِسْمَارُ جُحَا» عَنْ كُلِّ حُجَّةٍ صَغِيرَةٍ يَأْخُذُ بِهَا شَخْصٌ كُلَّ شَيْءٍ.",
+     "uz": "O'sha kundan beri odamlar kimdir hamma narsani olib qo'yish uchun ishlatgan kichkina bahonani «Juhaning mixi» deyishadi."
+    }
+   ],
+   "lugat": {
+    "أَرَادَ": "xohladi",
+    "جُحَا": "Juha",
+    "أَنْ": "-ishni (أَنْ + fe'l)",
+    "يَبِيعَ": "sotishni",
+    "بَيْتَهُ": "uning uyi",
+    "فَجَاءَ": "va keldi",
+    "رَجُلٌ": "bir kishi, erkak",
+    "غَنِيٌّ": "boy",
+    "وَاشْتَرَاهُ": "va uni sotib oldi",
+    "لٰكِنَّ": "lekin",
+    "اشْتَرَطَ": "shart qo'ydi",
+    "شَرْطًا": "shart",
+    "غَرِيبًا": "g'alati",
+    "الْبَيْتُ": "uy",
+    "لَكَ": "seniki",
+    "إِلَّا": "faqat ... bundan mustasno",
+    "مِسْمَارًا": "mix",
+    "وَاحِدًا": "bitta",
+    "فِي": "-da, ichida",
+    "الْحَائِطِ": "devor",
+    "فَهُوَ": "u esa",
+    "لِي": "meniki",
+    "ضَحِكَ": "kuldi",
+    "الرَّجُلُ": "u kishi, erkak",
+    "وَوَافَقَ": "va rozi bo'ldi",
+    "فَمَا": "axir nima",
+    "قِيمَةُ": "qadr, qiymat",
+    "مِسْمَارٍ": "mix",
+    "صَغِيرٍ": "kichkina",
+    "بَعْدَ": "keyin, -dan keyin",
+    "أَيَّامٍ": "kunlar",
+    "جَاءَ": "keldi",
+    "وَعَلَّقَ": "va osdi",
+    "عَلَى": "ustida, -ga",
+    "الْمِسْمَارِ": "mix",
+    "ثَوْبًا": "to'n, kiyim",
+    "قَدِيمًا": "eski",
+    "ثُمَّ": "keyin",
+    "صَارَ": "bo'ldi, boshladi",
+    "يَأْتِي": "keladi",
+    "كُلَّ": "har, hamma",
+    "يَوْمٍ": "kun",
+    "لِيَزُورَ": "ko'rgani, ziyorat qilgani",
+    "مِسْمَارَهُ": "uning mixi",
+    "وَيَجْلِسُ": "va o'tiradi",
+    "بِجَانِبِهِ": "uning yonida",
+    "مَعَ": "bilan",
+    "أَصْدِقَائِهِ": "uning do'stlari",
+    "وَأَخِيرًا": "va nihoyat",
+    "عَلَّقَ": "osdi",
+    "سَمَكَةً": "baliq",
+    "قَدِيمَةً": "eski",
+    "فَامْتَلَأَ": "va to'lib ketdi",
+    "بِرَائِحَةٍ": "hid bilan",
+    "كَرِيهَةٍ": "yoqimsiz, sassiq",
+    "لَمْ": "-madi (inkor)",
+    "يَسْتَطِعِ": "qila olmadi (لَمْ يَسْتَطِعْ)",
+    "يَعِيشَ": "yashashni",
+    "الْبَيْتِ": "uy",
+    "فَتَرَكَهُ": "va uni tashlab ketdi",
+    "لِجُحَا": "Juhaga",
+    "وَرَحَلَ": "va ketib qoldi",
+    "وَمِنْ": "va -dan",
+    "يَوْمِهَا": "o'sha kun",
+    "يَقُولُ": "der edi, aytadi",
+    "النَّاسُ": "odamlar",
+    "مِسْمَارُ": "mix",
+    "عَنْ": "haqida",
+    "كُلِّ": "har, hamma",
+    "حُجَّةٍ": "bahona, dalil",
+    "صَغِيرَةٍ": "kichkina",
+    "يَأْخُذُ": "oladi",
+    "بِهَا": "u bilan",
+    "شَخْصٌ": "kishi",
+    "شَيْءٍ": "narsa"
+   },
+   "savollar": [
+    {
+     "savol": "مَاذَا بَاعَ جُحَا؟",
+     "uz": "Juha nima sotdi?",
+     "v": [
+      "حِمَارَهُ",
+      "بَيْتَهُ",
+      "ثَوْبَهُ"
+     ],
+     "t": 1,
+     "ar": true
+    },
+    {
+     "savol": "مَاذَا بَقِيَ لِجُحَا فِي الْبَيْتِ؟",
+     "uz": "Uyda Juhaga nima qoldi?",
+     "v": [
+      "غُرْفَةٌ",
+      "مِسْمَارٌ وَاحِدٌ",
+      "بَابٌ"
+     ],
+     "t": 1,
+     "ar": true
+    },
+    {
+     "savol": "لِمَاذَا تَرَكَ الرَّجُلُ الْبَيْتَ؟",
+     "uz": "Odam nega uyni tashlab ketdi?",
+     "v": [
+      "لِأَنَّ الْبَيْتَ صَغِيرٌ",
+      "بِسَبَبِ الرَّائِحَةِ وَزِيَارَاتِ جُحَا",
+      "لِأَنَّهُ اشْتَرَى بَيْتًا آخَرَ"
+     ],
+     "t": 1,
+     "ar": true
+    },
+    {
+     "savol": "مَا مَعْنَى «مِسْمَارُ جُحَا» عِنْدَ النَّاسِ؟",
+     "uz": "Odamlar orasida «Juhaning mixi» nimani anglatadi?",
+     "v": [
+      "مِسْمَارٌ قَوِيٌّ",
+      "حُجَّةٌ صَغِيرَةٌ لِأَخْذِ كُلِّ شَيْءٍ",
+      "هَدِيَّةٌ جَمِيلَةٌ"
+     ],
+     "t": 1,
+     "ar": true
+    }
+   ]
+  },
+  {
+   "id": "juha-shox",
+   "daraja": "A2",
+   "em": "🌳",
+   "nom_ar": "جُحَا وَالْغُصْنُ",
+   "nom_uz": "Juha va shox",
+   "juha": true,
+   "ochiladi": "2027-01-04",
+   "ovoz": true,
+   "gaplar": [
+    {
+     "ar": "صَعِدَ جُحَا شَجَرَةً لِيَقْطَعَ غُصْنًا يَابِسًا.",
+     "uz": "Juha quruq shoxni kesish uchun daraxtga chiqdi."
+    },
+    {
+     "ar": "جَلَسَ عَلَى الْغُصْنِ نَفْسِهِ، وَبَدَأَ يَقْطَعُهُ مِنْ جِهَةِ الشَّجَرَةِ.",
+     "uz": "U aynan o'sha shoxning ustiga o'tirib, uni daraxt tomonidan kesa boshladi."
+    },
+    {
+     "ar": "مَرَّ رَجُلٌ وَصَاحَ: «يَا جُحَا، اِنْتَبِهْ! سَتَسْقُطُ مَعَ الْغُصْنِ!»",
+     "uz": "Bir odam o'tib qolib qichqirdi: «Juha, ehtiyot bo'l! Shox bilan birga yiqilasan!»"
+    },
+    {
+     "ar": "لَمْ يَهْتَمَّ جُحَا، وَاسْتَمَرَّ فِي الْقَطْعِ.",
+     "uz": "Juha e'tibor bermadi va kesishda davom etdi."
+    },
+    {
+     "ar": "وَبَعْدَ لَحَظَاتٍ سَقَطَ جُحَا وَالْغُصْنُ عَلَى الْأَرْضِ!",
+     "uz": "Bir zumdan so'ng Juha shox bilan birga yerga yiqildi!"
+    },
+    {
+     "ar": "قَامَ جُحَا بِسُرْعَةٍ، وَجَرَى وَرَاءَ الرَّجُلِ: «اِنْتَظِرْ! أَنْتَ تَعْرِفُ الْغَيْبَ!",
+     "uz": "Juha tez turib, odamning ortidan yugurdi: «To'xta! Sen g'aybni bilar ekansan!"
+    },
+    {
+     "ar": "قُلْ لِي إِذَنْ: مَتَى أَمُوتُ؟»",
+     "uz": "Unda menga ayt-chi: qachon o'laman?»"
+    },
+    {
+     "ar": "ضَحِكَ الرَّجُلُ وَقَالَ: «أَنَا لَا أَعْرِفُ الْغَيْبَ، أَنَا فَقَطْ أَرَى مَا تَفْعَلُ!»",
+     "uz": "Odam kulib dedi: «Men g'aybni bilmayman, men faqat nima qilayotganingni ko'ryapman, xolos!»"
+    }
+   ],
+   "lugat": {
+    "صَعِدَ": "chiqdi",
+    "جُحَا": "Juha",
+    "شَجَرَةً": "daraxt",
+    "لِيَقْطَعَ": "kesish uchun",
+    "غُصْنًا": "shox",
+    "يَابِسًا": "quruq",
+    "جَلَسَ": "o'tirdi",
+    "عَلَى": "ustida, -ga",
+    "الْغُصْنِ": "shox",
+    "نَفْسِهِ": "o'sha, xuddi shu",
+    "وَبَدَأَ": "va boshladi",
+    "يَقْطَعُهُ": "uni kesishni",
+    "مِنْ": "-dan",
+    "جِهَةِ": "tomon",
+    "الشَّجَرَةِ": "daraxt",
+    "مَرَّ": "o'tdi",
+    "رَجُلٌ": "bir kishi, erkak",
+    "وَصَاحَ": "va qichqirdi",
+    "يَا": "ey (murojaat)",
+    "اِنْتَبِهْ": "ehtiyot bo'l!",
+    "سَتَسْقُطُ": "yiqilasan",
+    "مَعَ": "bilan",
+    "لَمْ": "-madi (inkor)",
+    "يَهْتَمَّ": "e'tibor bermadi (لَمْ يَهْتَمَّ)",
+    "وَاسْتَمَرَّ": "va davom etdi",
+    "فِي": "-da, ichida",
+    "الْقَطْعِ": "kesish",
+    "وَبَعْدَ": "va -dan keyin",
+    "لَحَظَاتٍ": "lahzalar, bir zum",
+    "سَقَطَ": "yiqildi",
+    "وَالْغُصْنُ": "va shox",
+    "الْأَرْضِ": "yer",
+    "قَامَ": "turdi",
+    "بِسُرْعَةٍ": "tez",
+    "وَجَرَى": "va yugurdi",
+    "وَرَاءَ": "ortida",
+    "الرَّجُلِ": "u kishi, erkak",
+    "اِنْتَظِرْ": "kut! to'xta!",
+    "أَنْتَ": "sen",
+    "تَعْرِفُ": "bilasan",
+    "الْغَيْبَ": "g'ayb (yashirin, kelajak)",
+    "قُلْ": "ayt!",
+    "لِي": "meniki",
+    "إِذَنْ": "unda, demak",
+    "مَتَى": "qachon?",
+    "أَمُوتُ": "o'laman",
+    "ضَحِكَ": "kuldi",
+    "الرَّجُلُ": "u kishi, erkak",
+    "وَقَالَ": "va dedi",
+    "أَنَا": "men",
+    "لَا": "yo'q, emas",
+    "أَعْرِفُ": "bilaman",
+    "فَقَطْ": "faqat",
+    "أَرَى": "ko'raman",
+    "مَا": "nima",
+    "تَفْعَلُ": "qilyapsan"
+   },
+   "savollar": [
+    {
+     "savol": "لِمَاذَا صَعِدَ جُحَا الشَّجَرَةَ؟",
+     "uz": "Juha nega daraxtga chiqdi?",
+     "v": [
+      "لِيَأْكُلَ الثَّمَرَ",
+      "لِيَقْطَعَ غُصْنًا يَابِسًا",
+      "لِيَنَامَ"
+     ],
+     "t": 1,
+     "ar": true
+    },
+    {
+     "savol": "أَيْنَ جَلَسَ جُحَا؟",
+     "uz": "Juha qayerda o'tirdi?",
+     "v": [
+      "عَلَى الْغُصْنِ الَّذِي يَقْطَعُهُ",
+      "عَلَى الْأَرْضِ",
+      "عَلَى الْحِمَارِ"
+     ],
+     "t": 0,
+     "ar": true
+    },
+    {
+     "savol": "مَاذَا حَدَثَ لِجُحَا؟",
+     "uz": "Juhaga nima bo'ldi?",
+     "v": [
+      "سَقَطَ مَعَ الْغُصْنِ",
+      "نَامَ عَلَى الشَّجَرَةِ",
+      "وَجَدَ كَنْزًا"
+     ],
+     "t": 0,
+     "ar": true
+    },
+    {
+     "savol": "لِمَاذَا جَرَى جُحَا وَرَاءَ الرَّجُلِ؟",
+     "uz": "Juha nega odamning ortidan yugurdi?",
+     "v": [
+      "لِيَشْكُرَهُ",
+      "لِأَنَّهُ ظَنَّ أَنَّهُ يَعْرِفُ الْغَيْبَ",
+      "لِيَضْرِبَهُ"
+     ],
+     "t": 1,
+     "ar": true
     }
    ]
   }

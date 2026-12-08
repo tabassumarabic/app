@@ -238,7 +238,12 @@ input:focus{border-color:var(--accent)}
 .kt-hikoya .ar{font-family:"Noto Naskh Arabic",serif;font-size:20px;display:block}
 .kt-hikoya small{color:var(--soft);font-weight:800}
 .kt-matn{direction:rtl;text-align:right;font-family:"Noto Naskh Arabic",serif;font-size:25px;line-height:2.1}
-.kt-gap{margin-bottom:6px}
+.kt-gap{margin-bottom:6px;border-radius:12px;padding:0 6px;transition:background .25s}
+.kt-gap.on{background:#FFF0E4;box-shadow:0 0 0 2px #E9733A}
+.kt-gap .pl{border:0;background:none;font-size:17px;cursor:pointer;opacity:.55;padding:0 4px;vertical-align:middle}
+.kt-qar{direction:rtl;font-family:"Noto Naskh Arabic",serif;font-size:22px;line-height:1.8}
+.kt-qar-v .var{direction:rtl;font-family:"Noto Naskh Arabic",serif;font-size:19px}
+.kt-quz{display:block;font-size:13px;color:var(--soft);font-weight:700;margin-top:-6px}
 .kt-gap .w{cursor:pointer;border-radius:8px;padding:0 2px}
 .kt-gap .w:hover,.kt-gap .w.on{background:var(--chip);color:var(--chipInk)}
 .kt-gap .uz{display:block;direction:ltr;text-align:left;font-family:Nunito,system-ui,sans-serif;font-size:14px;color:var(--soft);line-height:1.4;margin:-4px 0 8px}
@@ -1124,7 +1129,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   function ktOqildi(){ try { return JSON.parse(get("tb_hikoya_oqildi") || "{}"); } catch(e){ return {}; } }
   function ktOch(){
     $("o-kutubxona").hidden = false;
-    var yukla = KT.d ? Promise.resolve() : fetch("kutubxona.json?v=6").then(function(r){ return r.json(); }).then(function(d){ KT.d = d; });
+    var yukla = KT.d ? Promise.resolve() : fetch("kutubxona.json?v=7").then(function(r){ return r.json(); }).then(function(d){ KT.d = d; });
     yukla.then(ktChiz).catch(function(){ $("kt").innerHTML = '<p class="soft">Internet bilan bog\'lanib bo\'lmadi.</p>'; });
   }
   function ktChiz(){
@@ -1159,11 +1164,16 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
         '<p class="soft" style="margin:0 0 10px">' + KT.fd + ' · ' + (KT.fd === "A0" ? "hozirgi zamon · 8 ta olmosh" : "o'tgan va hozirgi zamon · 13 ta olmosh") + ' bilan. Fe\'lni bossangiz, jadvali ochiladi.</p><div class="card" id="fl-royxat"></div>';
       $("kt").innerHTML = h; flRoyxat(); return;
     } else {
-      var oq = ktOqildi(), dar = ["", "A0", "A1"];
-      h = '<div class="kt-chip">' + dar.map(function(d){ return '<button type="button" data-kd="' + d + '" class="' + (KT.daraja === d ? "on" : "") + '">' + (d || "Hammasi") + '</button>'; }).join("") + '</div>' +
+      var oq = ktOqildi(), dar = ["", "juha", "A0", "A1", "A2"], bugun = ktBugun(), qulf = {};
+      h = '<div class="kt-chip">' + dar.map(function(d){ return '<button type="button" data-kd="' + d + '" class="' + (KT.daraja === d ? "on" : "") + '">' + (d === "juha" ? "😄 Juha" : d || "Hammasi") + '</button>'; }).join("") + '</div>' +
+        (KT.daraja === "juha" ? '<p class="soft" style="margin:0 0 10px">😄 Juha sarguzashtlari: har dushanba har darajada bittadan yangi latifa ochiladi. Tinglang, o\'qing, savollarga javob bering — har to\'g\'ri javobga +5 XP.</p>' : "") +
         KT.d.hikoyalar.map(function(x, i){
-          if (KT.daraja && x.daraja !== KT.daraja) return "";
-          return '<button type="button" class="kt-hikoya" data-kh="' + i + '"><span class="em">' + esc(x.em) + '</span><span class="g"><span class="ar">' + esc(x.nom_ar) + '</span><b>' + esc(x.nom_uz) + '</b><br><small>' + x.daraja + (x.juha ? " · 🫏 Juha latifasi" : "") + " · " + x.gaplar.length + ' gap</small></span>' + (oq[x.id] ? '<span class="chip">✅</span>' : '<span class="soft">›</span>') + '</button>';
+          if (KT.daraja === "juha" ? !x.juha : KT.daraja && x.daraja !== KT.daraja) return "";
+          if (x.ochiladi && x.ochiladi > bugun){
+            if (qulf[x.daraja]) return ""; qulf[x.daraja] = 1;
+            return '<div class="kt-hikoya" style="opacity:.6;cursor:default"><span class="em">🔒</span><span class="g"><b>Yangi Juha latifasi</b><br><small>' + x.daraja + ' · ' + ktSana(x.ochiladi) + ' (dushanba) ochiladi</small></span></div>';
+          }
+          return '<button type="button" class="kt-hikoya" data-kh="' + i + '"><span class="em">' + esc(x.em) + '</span><span class="g"><span class="ar">' + esc(x.nom_ar) + '</span><b>' + esc(x.nom_uz) + '</b><br><small>' + x.daraja + (x.juha ? " · 🫏 Juha latifasi" : "") + (x.ovoz ? " · 🔊" : "") + " · " + x.gaplar.length + ' gap</small></span>' + (oq[x.id] ? '<span class="chip">✅</span>' : '<span class="soft">›</span>') + '</button>';
         }).join("");
     }
     $("kt").innerHTML = h;
@@ -1199,13 +1209,26 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     $("kt").innerHTML = h + '</div>';
     $("o-kutubxona").scrollTop = 0;
   }
-  function ktToza(w){ return w.replace(/[،.!؟:«»"'()\-—]/g, ""); }
+  function ktToza(w){ return w.replace(/[،؛.!؟:«»"'()\-—…]/g, ""); }
+  function ktBugun(){ return new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10); }   // Toshkent sanasi
+  function ktSana(d){ var o = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"]; return +d.slice(8) + "-" + o[+d.slice(5, 7) - 1]; }
+  var KTA = new Audio();
+  function ktOvozTox(){ KTA.pause(); KTA.onended = null; KT.oq = -1; document.querySelectorAll("#kt .kt-gap.on").forEach(function(e){ e.classList.remove("on"); }); var b = $("kt-tingla"); if (b) b.textContent = "▶️ Tinglash"; }
+  function ktOvoz(i, davom){
+    var x = KT.h && KT.h.x; if (!x) return;
+    document.querySelectorAll("#kt .kt-gap.on").forEach(function(e){ e.classList.remove("on"); });
+    if (i >= x.gaplar.length){ ktOvozTox(); return; }
+    var g = $("kt-g" + i); if (!g) return; g.classList.add("on"); g.scrollIntoView({ behavior: "smooth", block: "center" });
+    KT.oq = davom ? i : -1;
+    KTA.src = "audio/hikoya/" + x.id + "/" + (i + 1) + ".mp3"; KTA.play().catch(function(){});
+    KTA.onended = function(){ if (davom && KT.oq === i) setTimeout(function(){ if (KT.oq === i) ktOvoz(i + 1, true); }, 450); else g.classList.remove("on"); };
+  }
   function ktHikoya(i){
-    var x = KT.d.hikoyalar[i]; KT.h = { x: x, i: 0, tarjima: false };
+    var x = KT.d.hikoyalar[i]; ktOvozTox(); KT.h = { x: x, i: 0, tarjima: false };
     var h = '<button class="link" type="button" data-kt-orqa style="margin:0 0 8px">← Hikoyalar</button><div class="card"><div style="text-align:center"><div style="font-size:44px">' + esc(x.em) + '</div>' +
       '<div class="q-ar" style="margin:0">' + esc(x.nom_ar) + '</div><b>' + esc(x.nom_uz) + '</b><br><span class="soft" style="font-size:13px">' + x.daraja + (x.juha ? " · 🫏 Juha latifasi" : "") + ' · so\'zni bossangiz, ma\'nosi chiqadi</span></div>' +
-      '<p style="text-align:center"><button class="btn alt" type="button" id="kt-tarjima" style="padding:8px 16px">👁 Tarjimani ko\'rsatish</button></p><div class="kt-matn">' +
-      x.gaplar.map(function(g){ return '<div class="kt-gap">' + g.ar.split(/\s+/).map(function(w){ return '<span class="w" data-w="' + esc(ktToza(w)) + '">' + esc(w) + '</span>'; }).join(" ") +
+      '<p style="text-align:center">' + (x.ovoz ? '<button class="btn" type="button" id="kt-tingla" style="padding:8px 16px;margin-right:6px">▶️ Tinglash</button>' : "") + '<button class="btn alt" type="button" id="kt-tarjima" style="padding:8px 16px">👁 Tarjimani ko\'rsatish</button></p><div class="kt-matn">' +
+      x.gaplar.map(function(g, n){ return '<div class="kt-gap" id="kt-g' + n + '">' + (x.ovoz ? '<button type="button" class="pl" data-kpl="' + n + '">🔊</button>' : "") + g.ar.split(/\s+/).map(function(w){ return '<span class="w" data-w="' + esc(ktToza(w)) + '">' + esc(w) + '</span>'; }).join(" ") +
         '<span class="uz" hidden>' + esc(g.uz) + '</span></div>'; }).join("") + '</div></div>';
     h += '<div class="card"><b style="font-weight:900">❓ Savollar</b><div id="kt-savol"></div></div>';
     $("kt").innerHTML = h; $("o-kutubxona").scrollTop = 0;
@@ -1215,18 +1238,26 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     var x = KT.h.x, k = KT.h.i;
     if (k >= x.savollar.length){
       var oq = ktOqildi(); oq[x.id] = 1; set("tb_hikoya_oqildi", JSON.stringify(oq));
-      $("kt-savol").innerHTML = '<p class="mq-fikr ok">✅ Hikoya o\'qildi! ' + KT.h.togri + ' / ' + x.savollar.length + ' to\'g\'ri</p><button class="btn wide" type="button" data-kt-orqa>📚 Boshqa hikoya</button>';
+      $("kt-savol").innerHTML = '<p class="mq-fikr ok">✅ Hikoya o\'qildi! ' + KT.h.togri + ' / ' + x.savollar.length + ' to\'g\'ri<span id="kt-xp"></span></p><button class="btn wide" type="button" data-kt-orqa>📚 Boshqa hikoya</button>';
+      if (token) rpc("p_hikoya_tugat", { p_token: token, p_id: x.id, p_togri: KT.h.togri }).then(function(r){
+        var e = $("kt-xp"); if (!e || !r) return;
+        if (r.xp > 0){ e.innerHTML = '<br><b>+' + r.xp + ' XP</b> 🎉'; yangila().catch(function(){}); }
+        else if (r.avval) e.innerHTML = '<br><small>(XP bu hikoya uchun avval olingan)</small>';
+      }).catch(function(){});
       return;
     }
     var q = x.savollar[k];
-    $("kt-savol").innerHTML = '<p class="soft" style="margin:6px 0 0">' + (k + 1) + ' / ' + x.savollar.length + '</p><div class="q-matn">' + esc(q.savol) + '</div><div class="vars">' +
+    $("kt-savol").innerHTML = '<p class="soft" style="margin:6px 0 0">' + (k + 1) + ' / ' + x.savollar.length + '</p><div class="q-matn' + (q.ar ? ' kt-qar' : "") + '">' + esc(q.savol) +
+      (q.uz ? '<span class="kt-quz uz"' + (KT.h.tarjima ? "" : " hidden") + '>' + esc(q.uz) + '</span>' : "") + '</div><div class="vars' + (q.ar ? ' kt-qar-v' : "") + '">' +
       q.v.map(function(v, j){ return '<button type="button" class="var" data-ks="' + j + '">' + esc(v) + '</button>'; }).join("") + '</div><div id="kt-fikr"></div>';
     KT.h.tanlandi = false;
   }
   $("o-kutubxona").addEventListener("click", function(e){
     var t = e.target.closest("button, .w"); if (!t) return;
     if (t.getAttribute("data-kt")){ KT.bolim = t.getAttribute("data-kt"); ktChiz(); return; }
-    if (t.hasAttribute("data-kt-orqa")){ ktChiz(); return; }
+    if (t.hasAttribute("data-kt-orqa")){ ktOvozTox(); ktChiz(); return; }
+    if (t.id === "kt-tingla"){ if (KT.oq >= 0) ktOvozTox(); else { t.textContent = "⏸ To'xtatish"; ktOvoz(0, true); } return; }
+    if (t.getAttribute("data-kpl") != null){ ktOvozTox(); ktOvoz(+t.getAttribute("data-kpl"), false); return; }
     if (t.getAttribute("data-kq") != null){ ktQoida(+t.getAttribute("data-kq")); return; }
     if (t.getAttribute("data-fl") != null){ flJadval(+t.getAttribute("data-fl")); return; }
     if (t.getAttribute("data-flz")){ KT.flz = t.getAttribute("data-flz"); flJadval(KT.fli); return; }
@@ -1234,7 +1265,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     if (t.getAttribute("data-kd") != null){ KT.daraja = t.getAttribute("data-kd"); ktChiz(); return; }
     if (t.getAttribute("data-kqd")){ KT.qdar = t.getAttribute("data-kqd"); ktChiz(); return; }
     if (t.getAttribute("data-kh") != null){ ktHikoya(+t.getAttribute("data-kh")); return; }
-    if (t.id === "kt-tarjima"){ KT.h.tarjima = !KT.h.tarjima; document.querySelectorAll("#kt .kt-gap .uz").forEach(function(u){ u.hidden = !KT.h.tarjima; }); t.textContent = KT.h.tarjima ? "🙈 Tarjimani yashirish" : "👁 Tarjimani ko'rsatish"; return; }
+    if (t.id === "kt-tarjima"){ KT.h.tarjima = !KT.h.tarjima; document.querySelectorAll("#kt .uz").forEach(function(u){ u.hidden = !KT.h.tarjima; }); t.textContent = KT.h.tarjima ? "🙈 Tarjimani yashirish" : "👁 Tarjimani ko'rsatish"; return; }
     if (t.classList.contains("w")){
       var m = KT.h && KT.h.x.lugat[t.getAttribute("data-w")];
       document.querySelectorAll("#kt .w.on").forEach(function(z){ z.classList.remove("on"); }); t.classList.add("on");
@@ -1251,7 +1282,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     }
   });
   $("o-kutubxona").addEventListener("input", function(e){ if (e.target.id === "fl-qidir"){ KT.flq = e.target.value; flRoyxat(); } });
-  $("kt-yop").addEventListener("click", function(){ $("o-kutubxona").hidden = true; $("kt-soz").hidden = true; });
+  $("kt-yop").addEventListener("click", function(){ ktOvozTox(); $("o-kutubxona").hidden = true; $("kt-soz").hidden = true; });
   $("b-kutubxona").addEventListener("click", ktOch);
   // ================= O'YINLAR =================
   var OY = { sozlar: null, holat: null, o: null, t: null };
