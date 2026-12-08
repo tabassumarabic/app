@@ -1775,6 +1775,10 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
              C1: ["🦅", "C1", "Yuqori", "Tilni chuqur bilasiz: uslub va nozik ma'nolarni his qilasiz."],
              C2: ["👑", "C2", "Mukammal", "Ona tili darajasiga yaqin. Barakalla!"] };
   var TURLAR = { lugat: "📖 Lug'at", grammatika: "🧩 Grammatika", oqish: "📄 O'qish", tinglash: "🎧 Tinglash" };
+  var DT_MAS = { lugat: "So'z boyligingizni oshiring: har kuni ☀️ kunlik so'z, ⚡ Tezkor so'z va 🃏 Juftlik o'yinini o'ynang.",
+    grammatika: "Grammatikani takrorlang: 📚 Kutubxonadagi qoidalarni o'qing va kunlik darsdagi grammatika qismini qayta ishlang.",
+    oqish: "Ko'proq o'qing: 📚 Kutubxonadagi hikoyalarni o'qing, duelda o'qish savollariga e'tibor bering.",
+    tinglash: "Tinglashni mashq qiling: kunlik darsdagi 🎧 qismni ovoz bilan bajaring, duelda tinglash savollari bor." };
   var DT = null, DTH = null;
   function dtQadam(daraja, otdi){
     var k = daraja ? DARAJALAR.indexOf(daraja) : -1;
@@ -1850,6 +1854,17 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     h += '<div style="text-align:left;margin:12px 0">' + Object.keys(TURLAR).filter(function(t){ return k[t]; }).map(function(t){
       var p = Math.round(k[t].ok * 100 / k[t].jami);
       return '<div class="dt-konikma"><span>' + TURLAR[t] + '</span><div class="bar"><u style="width:' + p + '%"></u></div><span>' + k[t].ok + '/' + k[t].jami + '</span></div>'; }).join("") + '</div>';
+    var kt = Object.keys(TURLAR).filter(function(t){ return k[t] && k[t].jami; }).map(function(t){ return [t, k[t].ok / k[t].jami]; }).sort(function(a, b){ return a[1] - b[1]; });
+    if (kt.length) h += '<div style="text-align:left;background:var(--bg);border-radius:14px;padding:10px 12px;margin:8px 0;font-size:14px;font-weight:700">💡 <b>Maslahat:</b> ' +
+      (kt[0][1] >= .8 ? "Zo'r! Barcha ko'nikmalaringiz kuchli — keyingi darajaga tayyorlaning." : TURLAR[kt[0][0]] + " sizda eng zaif. " + DT_MAS[kt[0][0]]) + '</div>';
+    if (o.ilova_daraja && !o.kurs_bor) h += '<div style="text-align:left;background:#E8F7EF;border-radius:14px;padding:10px 12px;margin:8px 0;font-size:14px;font-weight:700">✅ Endi duel, kunlik so\'z, Tezkor so\'z va yakshanba imtihonida <b>' + esc(o.ilova_daraja) + '</b> darajadagi savollar tushadi.</div>';
+    if (o.tarix && o.tarix.length){
+      var DR = ["yangi", "A0", "A1", "A2", "B1", "B2", "C1", "C2"];
+      h += '<div style="text-align:left;margin:12px 0 4px"><b style="font-weight:900">📈 O\'sish tarixi</b><div style="display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:8px">' +
+        o.tarix.map(function(t, i){ var n = Math.max(0, DR.indexOf(t.natija)), oxir = i === o.tarix.length - 1;
+          return '<div style="flex:1;text-align:center;font-weight:900;font-size:12px;max-width:70px"><i style="display:block;height:' + (12 + n * 11) + 'px;border-radius:10px 10px 4px 4px;background:' + (oxir ? "#1F6F5C" : "#E9733A") + ';margin-bottom:4px"></i>' + esc(t.natija === "yangi" ? "0" : t.natija) + '<br><span class="soft" style="font-weight:700">' + esc(t.sana) + '</span></div>'; }).join("") +
+        '</div>' + (o.tarix.length === 1 ? '<p class="soft" style="font-size:12px;margin:6px 0 0">30 kundan keyin qayta topshiring — o\'sishingiz shu yerda ko\'rinadi.</p>' : "") + '</div>';
+    }
     h += '<p class="soft">Test: ' + esc(o.sana) + ' · qayta topshirish: ' + esc(o.keyingi) + ' dan keyin</p>' +
       (o.natija !== "yangi" && DN[o.natija] ? '<button class="btn wide" type="button" id="dt-ulash">📤 Natijani ulashish</button>' : '') +
       '<button class="link" type="button" id="dt-tamom">Yopish</button></div>';
