@@ -93,6 +93,13 @@ input:focus{border-color:var(--accent)}
 .hello .ar{font-family:"Noto Naskh Arabic",serif;font-size:26px;color:var(--accent2)}
 .hello .chips{margin-left:auto;display:flex;gap:6px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#ql-tuyn{position:fixed;inset:0;z-index:80}
+#ql-teshik{position:fixed;border-radius:18px;box-shadow:0 0 0 3000px rgba(20,12,6,.74);border:3px solid #FFD36B;transition:all .35s;pointer-events:none}
+#ql-pufak{position:fixed;left:16px;right:16px;max-width:420px;margin:0 auto;background:var(--card);color:var(--ink);border-radius:20px;padding:16px;z-index:81;box-shadow:0 10px 30px #0005;transition:top .35s}
+#ql-pufak h3{margin:0 0 6px;font-size:19px}#ql-pufak p{margin:0 0 12px;font-weight:700;font-size:15px;line-height:1.45}
+#ql-pufak .pas{display:flex;align-items:center;gap:8px}.ql-nuq{display:flex;gap:5px;flex:1}.ql-nuq i{width:8px;height:8px;border-radius:9px;background:#E8DCCB}.ql-nuq i.on{background:#E9733A;width:20px}
+#ql-pufak button{border:0;border-radius:12px;padding:10px 16px;font:900 15px Nunito,system-ui,sans-serif;cursor:pointer}
+#ql-keyin{background:#E9733A;color:#fff;white-space:nowrap}#ql-pufak #ql-otkaz{background:none;color:var(--soft);padding:10px 4px;font-size:13px;white-space:nowrap}
 .mini .ic{font-size:26px}
 .mini b{display:block;font-weight:900;font-size:15px;margin-top:6px}
 .lb{display:flex;align-items:center;gap:10px;padding:7px 0;font-weight:800;font-size:14px}
@@ -597,6 +604,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       </div>
     </div>
     <div class="card">
+      <button class="setrow" id="p-qollanma" type="button">📖 Ilova bo'yicha qo'llanma<span>›</span></button>
       <button class="setrow" id="p-taklif" type="button" style="color:var(--accent)">🎁 Do'stingni taklif qil<span id="p-taklif-h">›</span></button>
       <button class="setrow" id="p-otziv" type="button">💬 Fikr bildirish (otziv)<span>›</span></button>
       <button class="setrow" id="o-kartalar-btn" type="button">🃏 Kartalarim<span id="p-kartalar">›</span></button>
@@ -846,7 +854,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     if (!/^\d{4}$/.test($("r-parol").value)){ e.textContent = XATO.parol; $("r-parol").focus(); return; }
     e.textContent = ""; b.disabled = true;
     rpc("p_royxat2", { p_ism: ism, p_parol: $("r-parol").value, p_tel: tel, p_yil: yil, p_jins: jins, p_telegram: $("r-tg").value.trim() || null, p_taklif: get("tb_taklif") || null })
-      .then(function(d){ if (d && d.token) set("tb_taklif", null); tayyor(d, e, b); }, tarmoq(e, b));
+      .then(function(d){ if (d && d.token){ set("tb_taklif", null); set("tb_qollanma", "1"); } tayyor(d, e, b); }, tarmoq(e, b));
   });
   $("f-kirish").addEventListener("submit", function(){
     var e = $("k-err"), b = this.querySelector("button[type=submit]");
@@ -1048,12 +1056,51 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 
   var boshla = function(){
     if (!token){ authKor(); return; }
-    yangila().then(function(){ ochish((location.hash || "#bugun").slice(1)); yuklaDaraja().catch(function(){}); yuklaKunSoz(); seriyaTabrik(); yuklaImtihon(); return yuklaReyting(); })
+    yangila().then(function(){ ochish((location.hash || "#bugun").slice(1)); yuklaDaraja().catch(function(){}); yuklaKunSoz(); seriyaTabrik(); yuklaImtihon();
+      if (get("tb_qollanma") === "1") setTimeout(qollanma, 1200); return yuklaReyting(); })
       .catch(function(ex){
         if (/kirish_kerak/.test(ex && ex.message)){ set("tb_p_token", null); token = null; authKor(); }
         else { authKor(); $("k-err").textContent = "Internet bilan bog'lanib bo'lmadi"; }
       });
   };
+
+  // ---------- 📖 yangi talaba uchun qo'llanma (ustoz 2026-12-09) ----------
+  var QL = [
+    { el: null, sar: "👋 Tabassumga xush kelibsiz!", matn: "Bu yerda arab tilini har kuni ozgina, o'ynab o'rganasiz. Bir necha qisqa ko'rsatma — 20 soniya." },
+    { el: '.tab[data-t="mashq"]', sar: "📚 Kunlik dars — eng asosiysi", matn: "Har kuni shu tugmani bosing: uy vazifasi shu yerda — lug'at, grammatika, o'qish va tinglash. Kuniga 10–15 daqiqa yetadi." },
+    { el: "#s-bugun .hello .chips", sar: "🔥 ⭐ 🪙 — sizning yutuqlaringiz", matn: "🔥 olov — necha kun ketma-ket vazifa qilganingiz. ⭐ XP — har to'g'ri javob uchun ball, reytingga chiqaradi. 🪙 dinor — do'kondan sovg'a olasiz." },
+    { el: "#s-bugun .row2", sar: "📚 Kutubxona va 🎮 o'yinlar", matn: "Vazifadan keyin dam oling: 😄 Juha latifalarini tinglang, qoidalarni takrorlang, so'z o'yinlarida XP yig'ing." },
+    { el: '.tab[data-t="duel"]', sar: "⚔️ Duel — do'st bilan bellashing", matn: "Do'stingizni chaqiring yoki tasodifiy raqib bilan 10 savollik bellashuv o'ynang. Omad! 🍀" }
+  ], QLi = 0, QLq = [];
+  function qlKor(e){ return e && e.offsetParent !== null && e.getBoundingClientRect().width > 0; }
+  function qollanma(){
+    ochish("bugun");
+    QLq = QL.filter(function(q){ return !q.el || qlKor(document.querySelector(q.el)); }); QLi = 0;
+    if (!$("ql-tuyn")){
+      var d = document.createElement("div"); d.innerHTML = '<div id="ql-tuyn"><div id="ql-teshik"></div></div><div id="ql-pufak"><h3 id="ql-sar"></h3><p id="ql-matn"></p><div class="pas"><div class="ql-nuq" id="ql-nuq"></div><button type="button" id="ql-otkaz">O\'tkazib yuborish</button><button type="button" id="ql-keyin">Keyingi →</button></div></div>';
+      while (d.firstChild) document.body.appendChild(d.firstChild);
+      $("ql-keyin").addEventListener("click", function(){ if (QLi < QLq.length - 1){ QLi++; qlChiz(); } else qlYop(); });
+      $("ql-otkaz").addEventListener("click", qlYop);
+      addEventListener("resize", function(){ if ($("ql-tuyn") && !$("ql-tuyn").hidden) qlChiz(); });
+    }
+    $("ql-tuyn").hidden = false; $("ql-pufak").hidden = false; qlChiz();
+  }
+  function qlChiz(){
+    var q = QLq[QLi], t = $("ql-teshik"), p = $("ql-pufak"), e = q.el && document.querySelector(q.el), H = innerHeight;
+    if (e){
+      var r0 = e.getBoundingClientRect(); if (r0.top < 0 || r0.bottom > H){ e.scrollIntoView({ block: "center" }); }
+      var r = e.getBoundingClientRect(), pad = 6;
+      t.style.left = (r.left - pad) + "px"; t.style.top = (r.top - pad) + "px"; t.style.width = (r.width + pad * 2) + "px"; t.style.height = (r.height + pad * 2) + "px";
+      p.style.top = (r.top > H / 2 ? Math.max(12, r.top - p.offsetHeight - 22) : Math.min(H - p.offsetHeight - 12, r.bottom + 18)) + "px";
+    } else { t.style.left = "50%"; t.style.top = "40%"; t.style.width = "0px"; t.style.height = "0px"; p.style.top = Math.round(H * 0.3) + "px"; }
+    $("ql-sar").textContent = q.sar; $("ql-matn").textContent = q.matn;
+    $("ql-nuq").innerHTML = QLq.map(function(_, k){ return '<i class="' + (k === QLi ? "on" : "") + '"></i>'; }).join("");
+    $("ql-keyin").textContent = QLi === QLq.length - 1 ? "Boshladik! 🚀" : "Keyingi →";
+    $("ql-otkaz").style.visibility = QLi === QLq.length - 1 ? "hidden" : "visible";
+    if (e) setTimeout(function(){ var r = e.getBoundingClientRect(); p.style.top = (r.top > H / 2 ? Math.max(12, r.top - p.offsetHeight - 22) : Math.min(H - p.offsetHeight - 12, r.bottom + 18)) + "px"; }, 30);
+  }
+  function qlYop(){ $("ql-tuyn").hidden = true; $("ql-pufak").hidden = true; set("tb_qollanma", null); window.scrollTo(0, 0); }
+  $("p-qollanma").addEventListener("click", qollanma);
 
   // ---------- profil: tahrirlash ----------
   $("emojis").innerHTML = EMOJI.map(function(e){ return '<button type="button" data-e="' + e + '">' + e + '</button>'; }).join("");
