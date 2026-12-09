@@ -59,6 +59,7 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
 .olay .x{margin-left:auto;border:0;background:#2A3164;color:var(--ink);border-radius:50%;width:40px;height:40px;font-size:18px;cursor:pointer}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:#000;color:#fff;padding:11px 18px;border-radius:14px;font-weight:800;z-index:40;max-width:calc(100% - 32px)}
 @media (max-width:600px){.stats{grid-template-columns:1fr}}
+.stats.s4{grid-template-columns:repeat(4,1fr)}@media (max-width:600px){.stats.s4{grid-template-columns:1fr 1fr}}
 
 /* ===== 👁 Kuzatish (Meetda ekran ulash uchun) ===== */
 #o-kuzat{padding:0;overflow:auto;background:radial-gradient(1200px 600px at 50% -10%,#232A63 0,#0E1230 60%)}
@@ -193,6 +194,7 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
     </div>
     <nav class="tablar" id="tablar">
       <a href="#foydalanuvchilar" data-b="foydalanuvchilar">👥 O'quvchilar</a>
+      <a href="#diqqat" data-b="diqqat">⚠️ Diqqat <span id="dq-son" class="chip" style="background:#FF4B4B;color:#fff;padding:1px 7px" hidden></span></a>
       <a href="#otzivlar" data-b="otzivlar">💬 Otzivlar <span id="oz-yangi" class="chip" style="background:#FF4B4B;color:#fff;padding:1px 7px" hidden></span></a>
       <a href="#takliflar" data-b="takliflar">🎁 Takliflar</a>
       <a href="#karvon" data-b="karvon">🐪 Karvon</a>
@@ -232,6 +234,11 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
         <div id="otzivlar"><p class="bosh">Yuklanmoqda…</p></div></div>
     </section>
     <!-- TAKLIFLAR -->
+    <section data-s="diqqat" hidden>
+      <div class="top" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div><h1 id="dq-sar">⚠️ Diqqat</h1><p id="dq-izoh">Barcha guruhlar bo'yicha shu hafta e'tibor kerak bo'lgan o'quvchilar.</p></div>
+        <div style="margin-left:auto;display:flex;gap:6px"><button class="btn sm alt" type="button" id="dq-old">◀ Oldingi hafta</button><button class="btn sm alt" type="button" id="dq-keyin">Keyingi ▶</button><button class="btn sm alt" type="button" id="dq-yangila">↻</button></div></div>
+      <div id="dq"><p class="bosh">Yuklanmoqda…</p></div>
+    </section>
     <section data-s="takliflar" hidden>
       <div class="top"><div><h1>🎁 Takliflar</h1><p>Kim kimni olib keldi. Do'st birinchi pullik oyni to'lasa — «✅ To'ladi» bosing: taklif qilganga +50 000 so'm chegirma yoziladi.
         Oylik to'lovni olayotganda «💸 Chegirmani ishlatish» bosing (oyiga 1 marta, ko'pi bilan 500 000 so'm; qolgani keyingi oyga o'tadi).</p></div></div>
@@ -359,7 +366,7 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
 (function(){
   "use strict";
   var SUPA = "https://qubrgtzfjmpyojaltfnf.supabase.co", KEY = "sb_publishable_32_AlXAqmxrZ0pr9UjFZJQ_XiNjsCy_", KALIT = "tb_platforma_panel";
-  var BOLIMLAR = { direktor: ["foydalanuvchilar", "otzivlar", "takliflar", "guruhlar", "karvon", "ovozlar", "arizalar", "dars", "imtihon"], administrator: ["foydalanuvchilar", "otzivlar", "takliflar", "guruhlar", "karvon", "arizalar", "dars", "imtihon"], ustoz: ["guruhlar", "karvon", "ovozlar", "dars", "imtihon"] };
+  var BOLIMLAR = { direktor: ["foydalanuvchilar", "diqqat", "otzivlar", "takliflar", "guruhlar", "karvon", "ovozlar", "arizalar", "dars", "imtihon"], administrator: ["foydalanuvchilar", "diqqat", "otzivlar", "takliflar", "guruhlar", "karvon", "arizalar", "dars", "imtihon"], ustoz: ["guruhlar", "diqqat", "karvon", "ovozlar", "dars", "imtihon"] };
   var token = null, men = null, ruxsat = [];
   try { token = localStorage.getItem(KALIT); } catch(e){}
   function $(id){ return document.getElementById(id); }
@@ -982,6 +989,67 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
   $("hs-keyin").addEventListener("click", function(){ hsSur(1); });
   $("hs-yop").addEventListener("click", function(){ $("hs").hidden = true; HS = null; });
 
+  // ---- ⚠️ Diqqat: barcha guruhlar, e'tibor kerak bo'lganlar ----
+  var DQ = { hafta: null }, DQ_QISM = { mufradat: "📖 Lug'at", qavaid: "🧩 Grammatika", qiroa: "📄 O'qish", istima: "🎧 Tinglash" };
+  function dqTg(x, matn){
+    var tg = String(x.telegram || "").trim().replace(/^https?:\/\/t\.me\//i, "").replace(/^@/, "");
+    var ok = /^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(tg);
+    return '<button class="btn sm" type="button" data-dq-tg="' + esc(ok ? tg : "") + '" data-dq-tel="' + esc(x.tel || "") + '" data-dq-matn="' + esc(matn) + '" style="background:#2AABEE;color:#fff">' + (ok ? "✉️ Telegram" : "📋 Xabar") + '</button>';
+  }
+  function dqQator(x, s, tugma){
+    return '<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);flex-wrap:wrap"><b style="min-width:160px">' + esc(x.ism) + '</b><span class="chip">' + esc(x.guruh) + '</span>' +
+      '<span class="bosh" style="flex:1;min-width:180px">' + s + '</span>' + (tugma || "") + '<button class="btn sm alt" type="button" data-dq-oq="' + x.id + '">👁 Batafsil</button></div>';
+  }
+  function dqKarta(sar, izoh, l, yashil){
+    return '<div class="card"><h3 style="margin:0 0 4px">' + sar + ' <span class="chip" style="background:' + (yashil ? "#E8F7EF;color:#2BA36B" : l.length ? "#FDECEC;color:#D9534F" : "#F0F0F0;color:#999") + '">' + l.length + '</span></h3>' +
+      '<p class="bosh" style="margin:0 0 4px;font-size:13px">' + izoh + '</p>' + (l.join("") || '<p class="bosh" style="margin:6px 0 0">✅ Hech kim yo\'q</p>') + '</div>';
+  }
+  function yuklaDiqqat(){
+    if (ruxsat.indexOf("diqqat") < 0) return Promise.resolve();
+    return rpc("p_ustoz_diqqat", { p_hafta: DQ.hafta }).then(function(d){
+      DQ.hafta = d.dushanba; var bu = !DQ.joriy || DQ.joriy === d.dushanba; if (!DQ.joriy) DQ.joriy = d.dushanba;
+      $("dq-sar").textContent = "⚠️ Diqqat — " + sanaUz(d.dushanba) + " – " + sanaUz(d.yakshanba);
+      $("dq-izoh").textContent = d.jami ? "Barcha guruhlar: " + d.guruhlar.join(" · ") + " — jami " + d.jami + " o'quvchi" : "Guruhlarda o'quvchi yo'q — guruhlar ochilgach shu yerda ko'rinadi.";
+      $("dq-keyin").disabled = bu;
+      var n = d.toxtagan.length + d.tushgan.length + d.kelmagan.length, e = $("dq-son");
+      if (bu){ e.textContent = n; e.hidden = !n; }
+      var h = '<div class="stats s4">' +
+        '<div class="card stat"><i>✅</i><div><b>' + d.besh_kun + '</b><span>Vazifani 5+ kun qilgan</span></div></div>' +
+        '<div class="card stat"><i>❌</i><div><b' + (d.toxtagan.length ? ' style="color:#FF4B4B"' : "") + '>' + d.toxtagan.length + '</b><span>3+ kun qilmagan</span></div></div>' +
+        '<div class="card stat"><i>📉</i><div><b' + (d.tushgan.length ? ' style="color:#E0A100"' : "") + '>' + d.tushgan.length + '</b><span>Natijasi tushgan</span></div></div>' +
+        '<div class="card stat"><i>🎯</i><div><b>' + (d.ortacha == null ? "—" : d.ortacha + "%") + '</b><span>O\'rtacha to\'g\'ri javob</span></div></div></div>';
+      h += dqKarta("❌ Vazifani to'xtatganlar", "Oxirgi faollikdan keyin 3 va undan ko'p dars kunida uy vazifasini qilmagan (bugun hisobga olinmaydi)",
+        d.toxtagan.map(function(x){ return dqQator(x, x.qoldi + " dars kuni qoldirgan · oxirgi: " + (x.oxirgi ? sanaUz(x.oxirgi) : "hali bironta ham qilmagan"),
+          dqTg(x, "Assalomu alaykum, " + x.ism + "! Bir necha kundan beri uy vazifangizni ko'rmadim — hammasi joyidami? 🙂")); }));
+      h += dqKarta("📉 Natijasi tushganlar", "O'tgan haftaga nisbatan to'g'ri javoblar 15 va undan ko'p foizga kamaygan — eng zaif qismi ko'rsatilgan",
+        d.tushgan.map(function(x){ return dqQator(x, x.oldin + "% → <b style=\"color:#FF4B4B\">" + x.foiz + "%</b>" + (x.zaif ? " · eng zaif: " + (DQ_QISM[x.zaif.qism] || esc(x.zaif.qism)) + " " + x.zaif.foiz + "%" : "")); }));
+      h += dqKarta("🚪 Darsga kelmaganlar", "Shu hafta 2 va undan ko'p jonli darsni qoldirgan (davomat bo'yicha)",
+        d.kelmagan.map(function(x){ return dqQator(x, x.dav.jami + " ta belgilangan darsdan " + x.dav.kelmadi + " tasiga kelmagan" + (x.dav.kech ? " · " + x.dav.kech + " marta kech qolgan" : ""),
+          dqTg(x, "Assalomu alaykum, " + x.ism + "! Shu hafta darslarda sizni ko'rmadik — hammasi joyidami? Keyingi darsda kutamiz 🙂")); }));
+      var m = d.maqtov, ml = [];
+      if (m.seriya) ml.push(dqQator(m.seriya, "🔥 " + m.seriya.seriya + " kunlik seriya · shu hafta " + m.seriya.kun + " kun" + (m.seriya.foiz != null ? " · " + m.seriya.foiz + "%" : "")));
+      if (m.osish) ml.push(dqQator(m.osish, "📈 " + m.osish.oldin + "% → " + m.osish.foiz + "% (eng ko'p o'sgan)"));
+      if (m.xp) ml.push(dqQator(m.xp, "🏆 haftaning eng ko'p XP si (uy vazifasidan) — " + m.xp.xp));
+      h += dqKarta("⭐ Maqtovga loyiq", "Darsda maqtab qo'yish uchun: eng uzun seriya, eng ko'p o'sgan va eng ko'p XP to'plagan", ml, true);
+      $("dq").innerHTML = h;
+    });
+  }
+  function dqSur(n){ var t = new Date(DQ.hafta + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() + 7 * n); DQ.hafta = t.toISOString().slice(0, 10); $("dq").innerHTML = '<p class="bosh">Yuklanmoqda…</p>'; yuklaDiqqat().catch(xato); }
+  $("dq-old").addEventListener("click", function(){ dqSur(-1); });
+  $("dq-keyin").addEventListener("click", function(){ dqSur(1); });
+  $("dq-yangila").addEventListener("click", function(){ yuklaDiqqat().catch(xato); });
+  $("dq").addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.hasAttribute("data-dq-oq")){ oqOch(+b.getAttribute("data-dq-oq")); return; }
+    if (b.hasAttribute("data-dq-tg")){
+      var tg = b.getAttribute("data-dq-tg"), tel = b.getAttribute("data-dq-tel"), matn = b.getAttribute("data-dq-matn");
+      var nus = navigator.clipboard ? navigator.clipboard.writeText(matn) : Promise.reject();
+      nus.then(function(){ toast(tg ? "📋 Xabar nusxalandi — Telegramda joylashtirib yuboring" : "📋 Xabar nusxalandi" + (tel ? " · tel: +" + tel.replace(/^\+/, "") : "")); },
+               function(){ prompt("Xabarni nusxalang:", matn); });
+      if (tg) window.open("https://t.me/" + tg, "_blank", "noopener");
+    }
+  });
+
   function grTahr(id){
     var g = id ? GR.filter(function(x){ return x.id === id; })[0] : null; grId = id || null;
     $("gr-sar").textContent = g ? "Guruhni tahrirlash" : "Yangi guruh";
@@ -1197,7 +1265,7 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
       document.querySelectorAll("#tablar a").forEach(function(a){ a.hidden = ruxsat.indexOf(a.getAttribute("data-b")) < 0; });
       bolim();
       doChiz();
-      return Promise.all([yuklaFoyd(), yuklaOtziv(), yuklaTaklif(), yuklaDinorCheg().catch(function(){}), yuklaKarvon(), yuklaOvoz(), yuklaArizalar(), yuklaGuruh()]);
+      return Promise.all([yuklaFoyd(), yuklaOtziv(), yuklaTaklif(), yuklaDinorCheg().catch(function(){}), yuklaKarvon(), yuklaOvoz(), yuklaArizalar(), yuklaGuruh(), yuklaDiqqat().catch(function(){})]);
     }).catch(xato);
   }
   boshla();
