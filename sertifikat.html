@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tabassum — daraja sertifikati</title>
+<title>Nahl — daraja sertifikati</title>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<link rel="icon" href="ikonka/ikonka-192.png">
+<link rel="icon" href="ikonka/nahl-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@600;700&family=Nunito:wght@700;800;900&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <!-- 🎓 Tabassum daraja testi sertifikati: sertifikat.html#TA-2026-0001-XXXX (Mundil.uz sertifikati asosida)
@@ -82,7 +82,7 @@
 </defs></svg>
 
 <div class="wrap">
-  <div class="bar"><b>Tabassum</b><a href="./" style="color:var(--coffee);font-size:14px">Ilovaga o'tish →</a></div>
+  <div class="bar"><b>Nahl</b><a href="./" style="color:var(--coffee);font-size:14px">Ilovaga o'tish →</a></div>
   <div id="status" class="ok"><span class="big">⏳</span><div><h3 style="color:var(--mu)">Tekshirilmoqda…</h3></div></div>
   <div id="actions" hidden style="display:grid;gap:6px">
     <button class="btn" id="pdf">📥 PDF qilib saqlash / chop etish</button>
@@ -125,7 +125,7 @@
     const [paper, acc] = PAPER[c.level] || PAPER["A0"];
     document.documentElement.style.setProperty("--paper", paper); document.documentElement.style.setProperty("--acc", acc);
     $("#status").className = "ok";
-    $("#status").innerHTML = `<span class="big">✅</span><div style="flex:1;min-width:200px"><h3>Haqiqiy sertifikat</h3><p>Bu sertifikat «Tabassum» arab tili markazi tomonidan daraja testi natijasiga ko'ra berilgan</p></div>
+    $("#status").innerHTML = `<span class="big">✅</span><div style="flex:1;min-width:200px"><h3>Haqiqiy sertifikat</h3><p>Bu sertifikat «Nahl» arab tili markazi tomonidan daraja testi natijasiga ko'ra berilgan</p></div>
       <div class="rows">
         <div class="row"><span>Raqam</span>${esc(c.code)}</div><div class="row"><span>Ism</span>${esc(c.name)}</div>
         <div class="row"><span>Daraja</span>CEFR ${esc(c.level)}</div><div class="row"><span>Natija</span>${c.score}%</div>
@@ -148,7 +148,7 @@
       <div class="in">
         <svg class="seal" viewBox="0 0 260 260"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9C877"/><stop offset="1" stop-color="#B8862E"/></linearGradient></defs>
           <circle cx="130" cy="130" r="122" fill="#FFF8EC" stroke="url(#g)" stroke-width="6"/><circle cx="130" cy="130" r="110" fill="none" stroke="url(#g)" stroke-width="2"/>
-          <text x="130" y="142" text-anchor="middle" font-family="Lora, Georgia, serif" font-weight="700" font-size="38" fill="url(#g)">Tabassum</text><text x="130" y="186" text-anchor="middle" font-family="Amiri, serif" font-weight="700" font-size="38" fill="url(#g)">تَبَسُّم</text></svg>
+          <text x="130" y="142" text-anchor="middle" font-family="Lora, Georgia, serif" font-weight="700" font-size="38" fill="url(#g)">Nahl</text><text x="130" y="186" text-anchor="middle" font-family="Amiri, serif" font-weight="700" font-size="38" fill="url(#g)">تَبَسُّم</text></svg>
         <h1>شَهَادَةُ تَحْدِيدِ الْمُسْتَوَى</h1>
         <div class="sub">مَرْكَزُ «تَبَسُّم» لِتَعْلِيمِ اللُّغَةِ الْعَرَبِيَّةِ</div>
         <div class="given">تُمْنَحُ هَذِهِ الشَّهَادَةُ ${f ? "لِلطَّالِبَةِ" : "لِلطَّالِبِ"}</div>
@@ -196,7 +196,7 @@
     $("#status").className = "ok bad";
     $("#status").innerHTML = c && c.error === "NET"
       ? `<span class="big">📶</span><div><h3 style="color:var(--mu)">Internet yo'q</h3><p>Ulanib, sahifani yangilang.</p></div>`
-      : `<span class="big">❌</span><div><h3>Bunday sertifikat topilmadi</h3><p>Raqam: ${esc(code)}. Bu sertifikat «Tabassum» markazi tomonidan berilmagan yoki bekor qilingan.</p></div>`;
+      : `<span class="big">❌</span><div><h3>Bunday sertifikat topilmadi</h3><p>Raqam: ${esc(code)}. Bu sertifikat «Nahl» markazi tomonidan berilmagan yoki bekor qilingan.</p></div>`;
   })();
 })();
 </script>

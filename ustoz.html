@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Direktor paneli — Tabassum</title>
+<title>Direktor paneli — Nahl</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0E1230">
-<link rel="icon" href="ikonka/favicon-64.png" type="image/png">
+<meta name="theme-color" content="#0F3D3E">
+<link rel="icon" href="ikonka/nahl-favicon-64.png" type="image/png">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Noto+Naskh+Arabic:wght@600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-:root{--bg:#0E1230;--card:#1A1F45;--ink:#F3EEDC;--soft:#A9A6C9;--line:#2E3566;--brand:#F2B84B;--brand-ink:#1B1640;--red:#F87171;--green:#4ADE80}
+:root{--bg:#0B2E2F;--card:#123F40;--ink:#F3EEDC;--soft:#9FC2BC;--line:#1F5A5A;--brand:#F2B84B;--brand-ink:#1F1400;--red:#F87171;--green:#4ADE80}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-weight:700}
 button,input,select{font:inherit}
 .tepa{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -30,11 +30,11 @@ main{max-width:1000px;margin:0 auto;padding:16px 16px 60px}
 .bosh{color:var(--soft);font-size:14px}
 .btn{border:0;border-radius:14px;padding:12px 18px;background:var(--brand);color:var(--brand-ink);font-weight:900;cursor:pointer;text-decoration:none;display:inline-block}
 .btn.sm{padding:8px 14px;font-size:14px;border-radius:12px}
-.btn.alt{background:#2A3164;color:var(--ink)}
+.btn.alt{background:#1B4A4A;color:var(--ink)}
 .btn:disabled{opacity:.5}
 .row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
 .row:first-child{border-top:0}
-.ava{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;background:#2A3164;font-size:20px;overflow:hidden}
+.ava{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;background:#1B4A4A;font-size:20px;overflow:hidden}
 .ava img{width:100%;height:100%;object-fit:cover}
 .g{flex:1;min-width:150px}.g b{display:block}.g span{display:block;color:var(--soft);font-size:13px}
 .del{border:0;background:none;color:var(--red);font-weight:800;cursor:pointer;padding:6px}
@@ -42,27 +42,27 @@ main{max-width:1000px;margin:0 auto;padding:16px 16px 60px}
 .chip.toxt{background:#203A2E;color:var(--green)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
 .stat{display:flex;align-items:center;gap:12px;margin:0}.stat i{font-style:normal;font-size:26px}.stat b{font-size:24px;display:block}.stat span{color:var(--soft);font-size:13px}
-input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#121640;color:var(--ink)}
+input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#0D3536;color:var(--ink)}
 .ov-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
 .ov-row:first-child{border-top:0}
-.ov-row.joriy{background:#232A5C;border-radius:14px;padding:10px;margin:0 -10px}
+.ov-row.joriy{background:#174343;border-radius:14px;padding:10px;margin:0 -10px}
 .ov-ar{font-family:"Noto Naskh Arabic","Traditional Arabic",serif;font-size:30px;direction:rtl;min-width:130px;text-align:center;line-height:1.5;word-spacing:18px}
 .ov-row .g{flex:1;min-width:120px}
 .ov-rec{background:#B3261E !important;color:#fff !important;animation:ovp 1s infinite}
 @keyframes ovp{50%{opacity:.6}}
 .kirish{max-width:380px;margin:12vh auto;padding:0 16px;text-align:center}
-.kirish input{width:100%;margin:6px 0 12px;padding:14px;border-radius:14px;border:1px solid var(--line);background:#121640;color:var(--ink);font-size:17px}
+.kirish input{width:100%;margin:6px 0 12px;padding:14px;border-radius:14px;border:1px solid var(--line);background:#0D3536;color:var(--ink);font-size:17px}
 .kirish label{display:block;text-align:left;color:var(--soft);font-size:14px}
 .xato{color:var(--red);min-height:22px}
 .olay{position:fixed;inset:0;z-index:30;background:var(--bg);padding:10px}
 .olay .top-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.olay .x{margin-left:auto;border:0;background:#2A3164;color:var(--ink);border-radius:50%;width:40px;height:40px;font-size:18px;cursor:pointer}
+.olay .x{margin-left:auto;border:0;background:#1B4A4A;color:var(--ink);border-radius:50%;width:40px;height:40px;font-size:18px;cursor:pointer}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:#000;color:#fff;padding:11px 18px;border-radius:14px;font-weight:800;z-index:40;max-width:calc(100% - 32px)}
 @media (max-width:600px){.stats{grid-template-columns:1fr}}
 .stats.s4{grid-template-columns:repeat(4,1fr)}@media (max-width:600px){.stats.s4{grid-template-columns:1fr 1fr}}
 
 /* ===== 👁 Kuzatish (Meetda ekran ulash uchun) ===== */
-#o-kuzat{padding:0;overflow:auto;background:radial-gradient(1200px 600px at 50% -10%,#232A63 0,#0E1230 60%)}
+#o-kuzat{padding:0;overflow:auto;background:radial-gradient(1200px 600px at 50% -10%,#232A63 0,#0B2E2F 60%)}
 .kz{max-width:1200px;margin:0 auto;padding:16px 20px 30px}
 .kz-tepa{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .kz-tepa .nom{font-size:22px;font-weight:900}
@@ -75,18 +75,18 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
 .kz-asos{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
 @media (max-width:860px){.kz-asos{grid-template-columns:1fr}}
 .kz-savol{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}
-.kz-savol .lv{display:inline-block;padding:4px 12px;border-radius:99px;background:#2A3164;font-weight:900;margin-bottom:8px}
+.kz-savol .lv{display:inline-block;padding:4px 12px;border-radius:99px;background:#1B4A4A;font-weight:900;margin-bottom:8px}
 .kz-savol .mt{font-size:24px;font-weight:900;text-align:center;margin:4px 0 10px}
 .kz-savol .ar{font-family:"Noto Naskh Arabic","Traditional Arabic",serif;font-size:44px;direction:rtl;text-align:center;line-height:1.6}
 .kz-savol .uz{text-align:center;color:var(--soft);font-size:18px;margin-bottom:6px}
 .kz-var{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.kz-var div{background:#232A5C;border:2px solid var(--line);border-radius:18px;padding:16px;font-size:22px;font-weight:900;text-align:center;position:relative}
+.kz-var div{background:#174343;border:2px solid var(--line);border-radius:18px;padding:16px;font-size:22px;font-weight:900;text-align:center;position:relative}
 .kz-var div.arv{font-family:"Noto Naskh Arabic","Traditional Arabic",serif;font-size:32px;direction:rtl;font-weight:600}
 .kz-var div.ok{background:#1E4D33;border-color:var(--green)}
 .kz-var div .jm{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin-top:6px;direction:ltr}
 .kz-var div .jm span,.kz-bolak .jm span{font-family:Nunito,system-ui,sans-serif;font-size:12px;font-weight:900;padding:2px 8px;border-radius:99px;color:#fff}
 .kz-bolak{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;direction:rtl;margin-top:14px}
-.kz-bolak b{font-family:"Noto Naskh Arabic","Traditional Arabic",serif;font-weight:600;font-size:30px;background:#232A5C;border:2px solid var(--line);border-radius:14px;padding:4px 16px}
+.kz-bolak b{font-family:"Noto Naskh Arabic","Traditional Arabic",serif;font-weight:600;font-size:30px;background:#174343;border:2px solid var(--line);border-radius:14px;padding:4px 16px}
 .kz-togri{margin-top:14px;padding:12px;border-radius:16px;background:#1E4D33;border:2px solid var(--green);text-align:center;font-weight:900;font-size:18px}
 .kz-togri .ar{font-size:34px}
 .kz-yon .kz-j{background:var(--card);border:1px solid var(--line);border-left:8px solid var(--jr);border-radius:20px;padding:14px;margin-bottom:12px}
@@ -112,7 +112,7 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
 #o-oq{overflow:auto}
 #o-oq .ich2{max-width:900px;margin:0 auto}
 .oq-chip{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
-.oq-chip span{background:#2A3164;border-radius:12px;padding:8px 12px;font-weight:900}
+.oq-chip span{background:#1B4A4A;border-radius:12px;padding:8px 12px;font-weight:900}
 .oq-chip span small{display:block;color:var(--soft);font-size:11px;font-weight:800}
 .oq-graf{display:flex;align-items:flex-end;gap:5px;height:120px;margin:10px 0 2px}
 .oq-graf div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:10px;color:var(--soft)}
@@ -126,7 +126,7 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
 
 /* ===== dars o'yini (ball jadvali) ===== */
 .do-boshq{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.do-boshq select{background:#2A3164;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:900;min-width:180px}
+.do-boshq select{background:#1B4A4A;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:900;min-width:180px}
 .do-jam{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
 .do-j{border-radius:22px;padding:14px;text-align:center;color:#fff}
 .do-j.j0{background:#17795E}.do-j.j1{background:#C0563B}
@@ -139,18 +139,18 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
 .do-j.j0 .do-tug button{color:#17795E}.do-j.j1 .do-tug button{color:#C0563B}
 .do-az{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
 .do-az span{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border-radius:99px;padding:4px 4px 4px 12px;font-size:15px;cursor:pointer;user-select:none}
-.do-az span b{background:#fff;color:#1B1640;border-radius:99px;min-width:26px;padding:1px 7px;font-size:14px;font-variant-numeric:tabular-nums}
+.do-az span b{background:#fff;color:#1F1400;border-radius:99px;min-width:26px;padding:1px 7px;font-size:14px;font-variant-numeric:tabular-nums}
 .do-az span i{font-style:normal;background:rgba(0,0,0,.25);border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:14px}
-.do-az span.tan{background:#fff;color:#1B1640}.do-az span.tan b{background:var(--brand)}
+.do-az span.tan{background:#fff;color:#1F1400}.do-az span.tan b{background:var(--brand)}
 .do-past{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .do-nav{font-size:44px;font-weight:900;text-align:center;min-height:60px;margin:6px 0}
 .do-vaqt{font-size:64px;font-weight:900;text-align:center;font-variant-numeric:tabular-nums;margin:2px 0}
 .do-vaqt.oz{color:var(--red)}
 .do-tg{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .do-tahr{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px;max-height:300px;overflow:auto;margin:8px 0}
-.do-tahr label{display:flex;gap:8px;align-items:center;background:#2A3164;border-radius:10px;padding:7px 10px;cursor:pointer}
+.do-tahr label{display:flex;gap:8px;align-items:center;background:#1B4A4A;border-radius:10px;padding:7px 10px;cursor:pointer}
 .do-tahr input{width:18px;height:18px;accent-color:var(--brand)}
-#d-tahr input[type=text],#d-tahr textarea{width:100%;background:#2A3164;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+#d-tahr input[type=text],#d-tahr textarea{width:100%;background:#1B4A4A;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
 #d-tahr textarea{height:80px}
 .do-yak{text-align:center;padding:30px 10px;position:relative;z-index:1}
 .do-yak h2{font-size:42px;margin:6px 0}.do-yak .em{font-size:80px}
@@ -161,23 +161,23 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
 
 /* ===== guruhlar (kunlik vazifa kalendari) ===== */
 .gr-k{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:16px}
-.gr-k h3{margin:0;font-size:20px}.gr-k .kurs{display:inline-block;background:#2A3164;border-radius:99px;padding:2px 10px;font-size:13px;margin-left:6px}
+.gr-k h3{margin:0;font-size:20px}.gr-k .kurs{display:inline-block;background:#1B4A4A;border-radius:99px;padding:2px 10px;font-size:13px;margin-left:6px}
 .gr-bugun{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.gr-bugun>div{background:#2A3164;border-radius:14px;padding:10px 12px}.gr-bugun small{display:block;color:var(--soft);font-size:12px}
+.gr-bugun>div{background:#1B4A4A;border-radius:14px;padding:10px 12px}.gr-bugun small{display:block;color:var(--soft);font-size:12px}
 .gr-bugun b{font-size:16px}.gr-pauza{color:var(--red);font-weight:900}
 .gr-tug{display:flex;gap:8px;flex-wrap:wrap}
 .gr-az{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.gr-az span{background:#2A3164;border-radius:99px;padding:3px 10px;font-size:13px}.gr-az span.ok{background:#1F5A3A}
-#gr-tahr input,#gr-tahr select{width:100%;background:#2A3164;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-top:4px}
+.gr-az span{background:#1B4A4A;border-radius:99px;padding:3px 10px;font-size:13px}.gr-az span.ok{background:#1F5A3A}
+#gr-tahr input,#gr-tahr select{width:100%;background:#1B4A4A;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-top:4px}
 #gr-tahr .do-tahr{max-height:320px}
 @media(max-width:700px){.gr-bugun{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="kirish" id="kirish" hidden>
-  <img src="ikonka/ikonka-192.png" alt="" width="72" height="72" style="border-radius:18px">
+  <img src="ikonka/nahl-192.png" alt="" width="72" height="72" style="border-radius:18px">
   <h1 style="margin:10px 0 2px">Direktor paneli</h1>
-  <p class="bosh">Tabassum: o'quvchilar, Karvon, ovozlar, arizalar</p>
+  <p class="bosh">Nahl: o'quvchilar, ovozlar, arizalar</p>
   <form id="f-kirish" onsubmit="return false" novalidate>
     <label for="k-login">Ism familiyangiz</label><input id="k-login" autocomplete="username" placeholder="Ism familiya">
     <label for="k-pin">Parol (4 ta raqam)</label><input id="k-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password" style="letter-spacing:.4em;text-align:center">
@@ -189,7 +189,7 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
 <div id="ilova" hidden>
   <header class="tepa">
     <div class="ich">
-      <a class="logo" href="#"><img src="ikonka/ikonka-192.png" alt=""><span>Tabassum<small>Direktor paneli</small></span></a>
+      <a class="logo" href="#"><img src="ikonka/nahl-192.png" alt=""><span>Nahl<small>Direktor paneli</small></span></a>
       <span class="men"><span id="men-ism"></span> · <a href="#" id="chiq">Chiqish</a></span>
     </div>
     <nav class="tablar" id="tablar">
