@@ -80,6 +80,23 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;b
       h += '<div class="card"><h2>📝 Haftalik imtihon (15 savol)</h2>' + (im.length ? im.map(function(x){
           return '<div class="qator"><span>' + sana(x.hafta) + ' haftasi</span><b>' + x.togri + ' / 15 ' + (x.togri >= 12 ? "🏆" : x.togri >= 8 ? "👍" : "📚") + '</b></div>'; }).join("")
         : '<p class="soft">Hali imtihon topshirilmagan.</p>') + '</div>';
+      var t = d.tolov;
+      if (t && t.joriy){
+        var j = t.joriy, pul = function(n){ return String(n || 0).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm"; };
+        var HL = { tolangan: "✅ To'langan", qisman: "🟡 Qisman to'langan", kutilmoqda: "⏳ Kutilmoqda", qarzdor: "❗ Muddati o'tgan", yoq: "—" };
+        h += '<div class="card"><h2>💳 To\'lov</h2>';
+        if (j.hisob != null){
+          h += '<div class="qator"><span>Shu oy</span><b>' + pul(j.hisob) + '</b></div>' +
+               '<div class="qator"><span>Holati</span><b>' + (HL[j.holat] || j.holat) + '</b></div>';
+          if (j.qoldiq > 0) h += '<div class="qator"><span>Qolgan</span><b>' + pul(j.qoldiq) + ' · ' + j.muddat + ' gacha</b></div>';
+        }
+        var eski = (j.qarz || 0) - (j.holat === "qarzdor" ? (j.qoldiq || 0) : 0);
+        if (eski > 0) h += '<div class="qator"><span>Oldingi oylardan qarz</span><b style="color:#C0392B">' + pul(eski) + '</b></div>';
+        if (t.oxirgi && t.oxirgi.length) h += '<p class="soft" style="margin-top:8px">So\'nggi to\'lovlar:</p>' + t.oxirgi.map(function(x){
+            return '<div class="qator"><span>' + x.sana + '</span><b>' + pul(x.summa) + '</b></div>'; }).join("");
+        else if (j.hisob == null) h += '<p class="soft">Hali to\'lov hisoblanmagan.</p>';
+        h += '</div>';
+      }
       h += '<p class="soft" style="text-align:center">Savollar bo\'lsa — markaz administratoriga murojaat qiling.</p>';
       $m.innerHTML = h;
     })

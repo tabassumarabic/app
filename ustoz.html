@@ -366,7 +366,7 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
 (function(){
   "use strict";
   var SUPA = "https://qubrgtzfjmpyojaltfnf.supabase.co", KEY = "sb_publishable_32_AlXAqmxrZ0pr9UjFZJQ_XiNjsCy_", KALIT = "tb_platforma_panel";
-  var BOLIMLAR = { direktor: ["foydalanuvchilar", "diqqat", "otzivlar", "takliflar", "guruhlar", "karvon", "ovozlar", "arizalar", "dars", "imtihon"], administrator: ["foydalanuvchilar", "diqqat", "otzivlar", "takliflar", "guruhlar", "karvon", "arizalar", "dars", "imtihon"], ustoz: ["guruhlar", "diqqat", "karvon", "ovozlar", "dars", "imtihon"] };
+  var BOLIMLAR = { direktor: ["foydalanuvchilar", "diqqat", "otzivlar", "takliflar", "guruhlar", "ovozlar", "arizalar", "dars", "imtihon"], administrator: ["foydalanuvchilar", "diqqat", "otzivlar", "takliflar", "guruhlar", "arizalar", "dars", "imtihon"], ustoz: ["guruhlar", "diqqat", "ovozlar", "dars", "imtihon"] };
   var token = null, men = null, ruxsat = [];
   try { token = localStorage.getItem(KALIT); } catch(e){}
   function $(id){ return document.getElementById(id); }
@@ -989,15 +989,15 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
       HS.hafta = d.dushanba;
       $("hs-sar").textContent = "📊 " + d.guruh + " · " + sanaUz(d.dushanba) + " – " + sanaUz(d.yakshanba);
       var o = d.oquvchilar, chipta = o.filter(function(x){ return x.kun >= d.chipta_kun; }).length, nol = o.filter(function(x){ return !x.kun; }).length;
-      var h = '<div class="gr-bugun"><div><small>Ochilgan kunlar</small><b>' + d.ochiq_kun + '</b></div><div><small>Karvon chiptasi (' + d.chipta_kun + '+ kun)</small><b>' + chipta + ' / ' + o.length + '</b></div>' +
+      var h = '<div class="gr-bugun"><div><small>Ochilgan kunlar</small><b>' + d.ochiq_kun + '</b></div><div><small>Faol o\'quvchilar (' + d.chipta_kun + '+ kun)</small><b>' + chipta + ' / ' + o.length + '</b></div>' +
         '<div><small>Umuman qilmaganlar</small><b' + (nol ? ' style="color:#FF4B4B"' : "") + '>' + nol + '</b></div></div>' +
         '<p class="bosh" style="margin:12px 0 4px">Guruh bo\'yicha to\'g\'ri javoblar: ' + HS_QISM.map(function(q){ return q[1] + " " + hsFoiz(d.qismlar[q[0]]); }).join(" · ") + '</p>';
       h += o.length ? '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px;margin-top:8px"><tr style="text-align:left"><th>O\'quvchi</th><th>Darsda</th><th>Kun</th><th>To\'liq</th><th>Natija</th>' +
         HS_QISM.map(function(q){ return '<th>' + q[1] + '</th>'; }).join("") + '<th>XP</th><th>Oxirgi faollik</th></tr>' +
-        o.map(function(x){ return '<tr style="border-top:1px solid var(--line)"><td>' + (x.kun >= d.chipta_kun ? "🎟 " : !x.kun ? "⚠️ " : "") + esc(x.ism) + '</td><td>' + (d.dars_soni ? (x.davomat.keldi + x.davomat.kech) + ' / ' + d.dars_soni + (x.davomat.kech ? ' <span class="bosh">(⏰' + x.davomat.kech + ')</span>' : "") : '<span class="bosh">—</span>') + '</td><td>' + x.kun + ' / 7</td><td>' + x.toliq + '</td><td>' + hsFoiz(x.foiz) + '</td>' +
+        o.map(function(x){ return '<tr style="border-top:1px solid var(--line)"><td>' + (x.kun >= d.chipta_kun ? "🐝 " : !x.kun ? "⚠️ " : "") + esc(x.ism) + '</td><td>' + (d.dars_soni ? (x.davomat.keldi + x.davomat.kech) + ' / ' + d.dars_soni + (x.davomat.kech ? ' <span class="bosh">(⏰' + x.davomat.kech + ')</span>' : "") : '<span class="bosh">—</span>') + '</td><td>' + x.kun + ' / 7</td><td>' + x.toliq + '</td><td>' + hsFoiz(x.foiz) + '</td>' +
           HS_QISM.map(function(q){ return '<td>' + hsFoiz(x.qism[q[0]]) + '</td>'; }).join("") + '<td>' + x.xp + '</td><td>' + (x.oxirgi ? sanaUz(x.oxirgi.slice(0, 10)) : "—") + '</td></tr>'; }).join("") + '</table></div>'
         : '<p class="bosh">Guruhda o\'quvchi yo\'q.</p>';
-      h += '<p class="bosh" style="margin:10px 0 0;font-size:13px">«Darsda» — jonli darsga kelgan (kech qolgan ham) / shu hafta belgilangan darslar. «Kun» — shu hafta nechta kunda uy vazifasi qilgan. «To\'liq» — barcha qismi bajarilgan dars kunlari. Ro\'yxat eng kam qilganlardan boshlanadi. ⚠️ — umuman qilmagan, 🎟 — Karvon chiptasi bor.</p>';
+      h += '<p class="bosh" style="margin:10px 0 0;font-size:13px">«Darsda» — jonli darsga kelgan (kech qolgan ham) / shu hafta belgilangan darslar. «Kun» — shu hafta nechta kunda uy vazifasi qilgan. «To\'liq» — barcha qismi bajarilgan dars kunlari. Ro\'yxat eng kam qilganlardan boshlanadi. ⚠️ — umuman qilmagan, 🐝 — shu hafta faol.</p>';
       $("hs-ich").innerHTML = h;
     }).catch(xato);
   }
