@@ -569,7 +569,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   <!-- ===== BUGUN ===== -->
   <section id="s-bugun" hidden>
     <div class="hello"><span class="ar">أَهْلًا</span><b style="font-size:18px" id="b-ism"></b>
-      <span class="chips"><span class="chip" title="Ketma-ket kunlar">🔥 <span id="b-olov">0</span></span><span class="chip" title="XP">⭐ <span id="b-xp">0</span></span><button class="chip" type="button" id="b-dinor-c" title="Dinor — do'kon" style="border:0;cursor:pointer;font:inherit">🪙 <span id="b-dinor">0</span></button></span></div>
+      <span class="chips"><span class="chip" title="Ketma-ket kunlar">🔥 <span id="b-olov">0</span></span><span class="chip" title="XP"><span class="xp-i">⭐</span> <span id="b-xp">0</span></span><button class="chip" type="button" id="b-dinor-c" title="Dinor — do'kon" style="border:0;cursor:pointer;font:inherit">🪙 <span id="b-dinor">0</span></button></span></div>
     <div class="card" id="b-ornat" hidden>
       <div style="display:flex;align-items:center;gap:12px">
         <img src="ikonka/ikonka-192.png" alt="" width="48" height="48" style="border-radius:12px;flex:none">
@@ -637,7 +637,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     </div>
     <div class="stats">
       <div class="stat"><b id="p-olov">🔥 0</b><span>kun ketma-ket</span></div>
-      <div class="stat"><b id="p-xp">0</b><span>jami XP</span></div>
+      <div class="stat"><b id="p-xp">0</b><span id="p-xp-t">jami XP</span></div>
       <div class="stat"><b id="p-kubok">🏆 0</b><span>kubok</span></div>
       <div class="stat"><b id="p-orin">—</b><span>haftalik o'rin</span></div>
     </div>
@@ -813,6 +813,12 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   <div class="row2" style="margin-top:10px"><button class="btn alt" type="button" id="ota-nusxa">📋 Nusxa</button><a class="btn" id="ota-tg" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">✈️ Telegram</a></div>
   <p class="soft" style="font-size:12px;margin:10px 0 0">Havola begona odamga tushib qolsa — <a href="#" id="ota-yangi" style="color:var(--accent2)">yangi havola oling</a>, eskisi ishlamay qoladi.</p>
   <button class="btn alt wide" type="button" data-yop style="margin-top:10px">Yopish</button>
+</dialog>
+<dialog id="d-dam" style="text-align:center">
+  <div style="font-size:64px">🐝</div>
+  <b style="font-size:21px;font-weight:900">Barakalla! Bugun yaxshi ishlading</b>
+  <p class="soft" style="font-size:15px">Asalarilar ham dam oladi. Endi ko'zlaringga dam ber — ertaga yana davom etamiz! 🍯</p>
+  <button class="btn wide" type="button" data-yop>Xo'p</button>
 </dialog>
 <div class="toast" id="toast" hidden></div>
 
@@ -1130,12 +1136,26 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   // ---------- 🧒 Bolalar rejimi: 6–12 yosh avtomatik; profildan yoqib/o'chirsa bo'ladi (tb_bola: "1" / "0" / yo'q = avtomatik) ----------
   function bolaAvto(){ var y = men && +men.yil, yosh = y ? new Date().getFullYear() - y : 99; return yosh >= 5 && yosh <= 12; }
   function bolaRejim(){
-    var o = get("tb_bola"), on = o === "1" || (o !== "0" && bolaAvto());
+    var u = men && men.bola, o = get("tb_bola");
+    var on = u === true || (u !== false && (o === "1" || (o !== "0" && bolaAvto())));
     document.body.classList.toggle("bola", on);
-    $("p-bola-h").textContent = (on ? "Yoqilgan" : "O'chiq") + (o == null ? " (yoshga qarab)" : "") + " ›";
+    $("p-bola-h").textContent = (on ? "Yoqilgan" : "O'chiq") + (u != null ? " (ustoz)" : o == null ? " (yoshga qarab)" : "") + " ›";
+    // 🍯 bolalarda XP — «asal tomchisi»
+    document.querySelectorAll(".xp-i").forEach(function(e){ e.textContent = on ? "🍯" : "⭐"; });
+    $("p-xp-t").textContent = on ? "asal tomchisi" : "jami XP";
     return on;
   }
+  // ⏰ bolalar: kuniga 30 daqiqadan keyin «dam ol» (keyin har 10 daqiqada); ilova ochiq va ko'rinib turgan vaqt hisoblanadi
+  setInterval(function(){
+    if (!document.body.classList.contains("bola") || document.hidden || !token) return;
+    var b = ktBugun(), v; try { v = JSON.parse(get("tb_bola_vaqt") || "{}"); } catch(e){ v = {}; }
+    if (v.s !== b) v = { s: b, ms: 0, kel: 30 * 60e3 };
+    v.ms += 15e3;
+    if (v.ms >= v.kel && !$("d-dam").open){ v.kel = v.ms + 10 * 60e3; try { $("d-dam").showModal(); } catch(e){} }
+    set("tb_bola_vaqt", JSON.stringify(v));
+  }, 15e3);
   $("p-bola").addEventListener("click", function(){
+    if (men && men.bola != null){ toast("Bu rejimni ustozingiz belgilagan"); return; }
     var on = !document.body.classList.contains("bola");
     set("tb_bola", on === bolaAvto() ? null : (on ? "1" : "0"));
     bolaRejim(); toast(on ? "🧒 Bolalar rejimi yoqildi" : "Bolalar rejimi o'chirildi");

@@ -583,9 +583,26 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
       });
       if (d.imtihonlar.length) h += '<div class="card"><h3 style="margin:0">🏆 Dars imtihonlari</h3><table class="oq-t">' + d.imtihonlar.map(function(r){
         return '<tr><td>' + esc(r.sana) + '</td><td>' + esc(r.kurs) + ' · ' + r.tartib + '-kun</td><td>' + r.togri + '/' + r.jami + ' · ' + (r.otdi ? "✅ o'tdi" : "❌ o'tolmadi") + '</td></tr>'; }).join("") + '</table></div>';
+      h += '<div class="card" id="oq-bola" data-id="' + id + '"><h3 style="margin:0">🧒 Bolalar rejimi</h3><p class="bosh">Yuklanmoqda…</p></div>';
       $("oq").innerHTML = h;
+      bolaKor(id);
     }).catch(xato);
   }
+  // 🧒 bolalar rejimi (2026-12-18): avto — 5–12 yosh o'zi yoqiladi; «yoqilgan»/«o'chiq» — ustoz qarori, o'quvchi o'zgartira olmaydi
+  var BOLA_N = { avto: "🔄 Yoshga qarab", ha: "✅ Yoqilgan", yoq: "⛔ O'chiq" };
+  function bolaKor(id, q){
+    rpc("p_bola_rejim", { p_id: id, p_qiymat: q || "?" }).then(function(r){
+      var e = $("oq-bola"); if (!e || r.xato) return;
+      e.innerHTML = '<h3 style="margin:0">🧒 Bolalar rejimi</h3><p class="bosh" style="margin:4px 0 8px">Sodda ekran, katta tugmalar, begona bilan duel va ulashish yo\'q, kuniga 30 daqiqadan keyin «dam ol».</p>' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap">' + ["avto", "ha", "yoq"].map(function(k){
+          return '<button type="button" class="chip" data-bola="' + k + '" style="cursor:pointer;font:inherit;' + (r.bola === k ? "background:var(--brand);color:var(--brand-ink);border-color:var(--brand)" : "") + '">' + BOLA_N[k] + '</button>'; }).join("") + '</div>';
+      if (q) toast("🧒 Bolalar rejimi: " + BOLA_N[r.bola]);
+    }).catch(xato);
+  }
+  $("oq").addEventListener("click", function(e){
+    var b = e.target.closest("[data-bola]"); if (!b) return;
+    bolaKor(+$("oq-bola").getAttribute("data-id"), b.getAttribute("data-bola"));
+  });
   $("oq-yop").addEventListener("click", function(){ $("o-oq").hidden = true; });
 
   // ---------- 📨 arizalar (qabul yopiq, ro'yxat turibdi) ----------
