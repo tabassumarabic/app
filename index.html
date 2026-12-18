@@ -13,6 +13,22 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tabassum">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>
+/* 🐝 Nahl markazi: ?m=nahl havolasi bilan ochilsa — Nahl nomi, ikonkasi va manifesti (2026-12-18) */
+(function(){
+  try {
+    var m = location.search.match(/[?&]m=([a-z]+)/); if (m) localStorage.setItem("tb_markaz", m[1] === "nahl" ? "nahl" : "");
+    if (localStorage.getItem("tb_markaz") !== "nahl") return;
+  } catch(e){ return; }
+  window.NAHL = true;
+  var q = function(s){ return document.querySelector(s); };
+  q('link[rel=manifest]').href = "manifest-nahl.json";
+  q('link[rel=icon]').href = "ikonka/nahl-favicon-64.png";
+  q('link[rel=apple-touch-icon]').href = "ikonka/nahl-apple-180.png";
+  q('meta[name=apple-mobile-web-app-title]').content = "Nahl";
+  document.title = "Nahl — arab tili asaldek shirin";
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Nunito:wght@600;700;800;900&family=Noto+Naskh+Arabic:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -800,11 +816,23 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   var token = get("tb_p_token"), men = null;
   var EMOJI = ["🙂","😊","🧕","👩","👨","🧑","👦","👧","🧔","👳","🐪","🦁","🦅","🐎","🐱","🦊","🌙","⭐","☀️","🌴","🌹","📚","🎯","🏆"];
 
+  // ---------- 🐝 Nahl brendi ----------
+  var BREND = window.NAHL ? "Nahl" : "Tabassum";
+  if (window.NAHL){
+    var br = document.querySelector("#s-auth .brand");
+    if (br) br.innerHTML = '<img src="ikonka/nahl-192.png" alt="" width="44" height="44" style="border-radius:12px"><b>Nahl</b>';
+    var tg = document.querySelector("#s-auth .tag"); if (tg) tg.textContent = "Arab tili — asaldek shirin 🍯";
+    document.querySelectorAll('img[src="ikonka/ikonka-192.png"]').forEach(function(i){ i.src = "ikonka/nahl-192.png"; });
+    var ot = document.querySelector("#b-ornat .soft"); if (ot) ot.textContent = "Bosh ekranda Nahl ikonkasi bo'ladi";
+    if (!get("tb_dizayn_nahl")){ set("tb_dizayn", "A"); set("tb_dizayn_c", "1"); set("tb_dizayn_nahl", "1"); }
+  }
+
   // ---------- dizayn ----------
   function dizayn(d){
     if (["C","N","A"].indexOf(d) < 0) d = "C";
     document.body.className = "d" + d; set("tb_dizayn", d);
     document.querySelector('meta[name=theme-color]').content = { C: "#FBF7EF", N: "#13110D", A: "#F7F1E1" }[d];
+    if (window.NAHL) document.querySelectorAll('img[src="ikonka/ikonka-192.png"]').forEach(function(i){ i.src = "ikonka/nahl-192.png"; });
     document.querySelectorAll("#dizayn button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-d") === d); });
   }
   if (!get("tb_dizayn_c")){ set("tb_dizayn", "C"); set("tb_dizayn_c", "1"); }
@@ -1117,7 +1145,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 
   // ---------- 📖 yangi talaba uchun qo'llanma (ustoz 2026-12-09) ----------
   var QL = [
-    { el: null, sar: "👋 Tabassumga xush kelibsiz!", matn: "Bu yerda arab tilini har kuni ozgina, o'ynab o'rganasiz. Bir necha qisqa ko'rsatma — 20 soniya." },
+    { el: null, sar: "👋 " + BREND + "ga xush kelibsiz!", matn: "Bu yerda arab tilini har kuni ozgina, o'ynab o'rganasiz. Bir necha qisqa ko'rsatma — 20 soniya." },
     { el: '.tab[data-t="mashq"]', sar: "📚 Kunlik dars — eng asosiysi", matn: "Har kuni shu tugmani bosing: uy vazifasi shu yerda — lug'at, grammatika, o'qish va tinglash. Kuniga 10–15 daqiqa yetadi." },
     { el: "#s-bugun .hello .chips", sar: "🔥 ⭐ 🪙 — sizning yutuqlaringiz", matn: "🔥 olov — necha kun ketma-ket vazifa qilganingiz. ⭐ XP — har to'g'ri javob uchun ball, reytingga chiqaradi. 🪙 dinor — do'kondan sovg'a olasiz." },
     { el: "#s-bugun .row2", sar: "📚 Kutubxona va 🎮 o'yinlar", matn: "Vazifadan keyin dam oling: 😄 Juha latifalarini tinglang, qoidalarni takrorlang, so'z o'yinlarida XP yig'ing." },
@@ -2608,7 +2636,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       var rq = O && O.d && O.d.raqib;
       ulash("duel", { ism: men.ism, men: r.ball, u: r.raqib_ball, izoh: r.togri + "/10 to'g'ri javob", raqib: rq ? rq.ism : "Raqib",
         avatar: avatarRasm(men.rasm, men.avatar), ravatar: rq ? avatarRasm(rq.rasm, rq.avatar) : null, stiker: "rasm/1f3c6.png" },
-        "Tabassum'da arabcha duelda g'alaba qozondim! 🏆 Sen ham sinab ko'r:", this);
+        BREND + "'da arabcha duelda g'alaba qozondim! 🏆 Sen ham sinab ko'r:", this);
     });
     $("yana").addEventListener("click", function(){ $("o-natija").hidden = true; duelBoshla(); });
     $("xaritaga").addEventListener("click", function(){ $("o-natija").hidden = true; ochish("duel"); });
@@ -2705,7 +2733,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       var g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, och(RANG, .15)); g.addColorStop(.55, RANG); g.addColorStop(1, och(RANG, -.45)); x.fillStyle = g; x.fillRect(0, 0, W, H);
       [[900, 180, 320, .18], [120, 620, 260, .12], [980, 820, 200, .1]].forEach(function(b){ var rg = x.createRadialGradient(b[0], b[1], 0, b[0], b[1], b[2]);
         rg.addColorStop(0, "rgba(255,220,140," + b[3] * 2 + ")"); rg.addColorStop(1, "rgba(255,220,140,0)"); x.fillStyle = rg; x.fillRect(b[0] - b[2], b[1] - b[2], b[2] * 2, b[2] * 2); });
-      logo(104, 104, 34, "#fff", RANG); T("Tabassum", 154, 118, "800 40px Manrope", "#fff"); T(ism1, W - 80, 117, "800 36px Manrope", "#fff", "right");
+      logo(104, 104, 34, "#fff", RANG); T(BREND, 154, 118, "800 40px Manrope", "#fff"); T(ism1, W - 80, 117, "800 36px Manrope", "#fff", "right");
       if (tur === "daraja"){ T(o.k, 60, 640, "800 470px Manrope", "#fff"); if (st){ x.save(); x.rotate(.12); x.drawImage(st, 700, 170, 300, 300); x.restore(); } }
       else { T(o.men + ":" + o.u, 60, 600, "800 " + (String(o.men).length + String(o.u).length > 4 ? 250 : 340) + "px Manrope", "#fff"); if (st){ x.save(); x.rotate(.1); x.drawImage(st, 740, 70, 280, 280); x.restore(); } }
       x.save(); x.shadowColor = "rgba(0,0,0,.25)"; x.shadowBlur = 50; x.shadowOffsetY = 20; x.fillStyle = "#fff"; rr(60, 720, W - 120, 560, 56); x.fill(); x.restore();
@@ -2728,7 +2756,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   function ulash(tur, o, matn, btn){
     if (btn) btn.disabled = true; toast("Rasm tayyorlanmoqda…");
     Promise.all([ukChiz(tur, o), rpc("p_taklif", { p_token: token }).catch(function(){ return null; })]).then(function(r){
-      var link = location.origin + location.pathname + (r[1] && r[1].kod ? "?t=" + r[1].kod : ""), txt = matn + "\n" + link;
+      var link = location.origin + location.pathname + (r[1] && r[1].kod ? "?t=" + r[1].kod + (window.NAHL ? "&m=nahl" : "") : (window.NAHL ? "?m=nahl" : "")), txt = matn + "\n" + link;
       r[0].toBlob(function(b){
         if (btn) btn.disabled = false;
         var f = new File([b], "tabassum.png", { type: "image/png" });
@@ -2795,8 +2823,8 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   $("p-taklif").addEventListener("click", function(){
     $("o-taklif").hidden = false; $("taklif").innerHTML = '<p class="soft">Yuklanmoqda…</p>';
     rpc("p_taklif", { p_token: token }).then(function(r){
-      var link = location.origin + location.pathname + "?t=" + r.kod, tolagan = r.dostlar.filter(function(d){ return d.tolagan; }).length;
-      var matn = "Men Tabassum markazida arab tilini o'rganyapman 🌙 Sen ham qo'shil — birinchi oy tekin!";
+      var link = location.origin + location.pathname + "?t=" + r.kod + (window.NAHL ? "&m=nahl" : ""), tolagan = r.dostlar.filter(function(d){ return d.tolagan; }).length;
+      var matn = "Men " + BREND + " markazida arab tilini o'rganyapman " + (window.NAHL ? "🐝" : "🌙") + " Sen ham qo'shil — birinchi oy tekin!";
       var h = '<div class="card" style="text-align:center"><div style="font-size:44px">🎁</div>' +
         '<b style="font-size:17px;font-weight:900">Har bir do\'stingiz uchun 50 000 so\'m chegirma</b>' +
         '<p class="soft" style="margin:8px 0 0">Havolangizni do\'stingizga yuboring. U shu havola orqali ro\'yxatdan o\'tib, birinchi <b>pullik</b> oyni to\'lagach, sizning oylik to\'lovingizdan 50 000 so\'m chegiriladi.</p></div>' +
