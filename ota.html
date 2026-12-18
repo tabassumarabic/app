@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nahl — ota-ona sahifasi</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F3D3E">
+<link rel="icon" href="ikonka/nahl-favicon-64.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Naskh+Arabic:wght@700&display=swap" rel="stylesheet">
+<!-- 👨‍👩‍👧 Ota-ona sahifasi (2026-12-18): ota.html#KOD → p_ota_korish. Faqat o'qiydi, parol kerak emas. -->
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F7F1E1;color:#123332;font-family:Manrope,system-ui,sans-serif;font-weight:700;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 1 54 16v32L28 63 2 48V16zM28 63v34' fill='none' stroke='%23E3A324' stroke-opacity='.22' stroke-width='1.5'/%3E%3C/svg%3E");background-size:56px 97px}
+.wrap{position:relative;max-width:520px;margin:0 auto;padding:18px 16px 40px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.top img{width:42px;height:42px;border-radius:12px}
+.top b{font-size:22px;font-weight:800}
+.top small{display:block;color:#6B7B76;font-size:12px}
+.hero{background:#0F3D3E;color:#FFF3D6;border-radius:24px;padding:20px;margin-bottom:12px}
+.hero h1{margin:0 0 4px;font-size:24px}
+.hero p{margin:0;color:#9FC2BC;font-size:14px}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.stat div{background:rgba(255,255,255,.08);border-radius:16px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-size:22px;color:#F7C952}
+.stat span{font-size:11px;color:#9FC2BC}
+.card{background:#FFFDF7;border:1px solid #EBDDB9;border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 14px 30px -18px rgba(15,61,62,.35)}
+.card h2{margin:0 0 4px;font-size:16px}
+.soft{color:#6B7B76;font-size:13px;font-weight:600}
+.kun{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.kun div{text-align:center;font-size:11px;color:#6B7B76}
+.kun i{display:block;margin:0 auto 3px;width:34px;height:38px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#EBDDB9}
+.kun i.ha{background:linear-gradient(160deg,#F7C952,#E3A324)}
+.kun i.oz{background:#FFF1CC}
+.qator{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #EBDDB9;font-size:14px}
+.qator:last-child{border:0}
+.chip{display:inline-block;background:#F7F1E1;border:1px solid #EBDDB9;border-radius:99px;padding:3px 9px;font-size:12px;margin:3px 3px 0 0}
+.xato{text-align:center;padding:40px 10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><img src="ikonka/nahl-192.png" alt=""><span><b>Nahl</b><small>Ota-ona sahifasi</small></span></div>
+  <div id="m"><p class="soft">Yuklanmoqda…</p></div>
+</div>
+<script>
+(function(){
+  var SUPA = "https://qubrgtzfjmpyojaltfnf.supabase.co", KEY = "sb_publishable_32_AlXAqmxrZ0pr9UjFZJQ_XiNjsCy_";
+  var OY = ["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"];
+  var HAFTA = ["Ya","Du","Se","Ch","Pa","Ju","Sh"];
+  var $m = document.getElementById("m");
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return "&#" + c.charCodeAt(0) + ";"; }); }
+  function sana(s){ var d = new Date(s + "T00:00:00"); return d.getDate() + "-" + OY[d.getMonth()]; }
+  function xato(t){ $m.innerHTML = '<div class="card xato"><div style="font-size:44px">🐝</div><h2>' + t + '</h2><p class="soft">Farzandingizdan ilovadagi «Profil → Ota-ona uchun havola» ni qayta yuborishini so\'rang.</p></div>'; }
+  var kod = location.hash.slice(1).trim().toLowerCase();
+  if (!/^[0-9a-f]{16}$/.test(kod)){ xato("Havola noto'g'ri"); return; }
+  fetch(SUPA + "/rest/v1/rpc/p_ota_korish", { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p_kod: kod }) })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if (!d || d.xato){ xato("Havola eskirgan yoki noto'g'ri"); return; }
+      var k = d.kunlar || [], faol = k.filter(function(x){ return x.qism > 0; }).length, h = "";
+      h += '<div class="hero"><h1>' + esc(d.ism) + '</h1><p>Arab tili · ' + (d.yil ? (new Date().getFullYear() - d.yil) + " yosh · " : "") + 'so\'nggi 14 kunda ' + faol + ' kun shug\'ullandi</p>' +
+        '<div class="stat"><div><b>🔥 ' + d.olov + '</b><span>kun ketma-ket</span></div><div><b>' + d.hafta_xp + '</b><span>bu hafta ball</span></div><div><b>' + d.xp + '</b><span>jami ball</span></div></div></div>';
+      h += '<div class="card"><h2>📚 Uy vazifalari — so\'nggi 14 kun</h2><p class="soft">To\'la katak — vazifa bajarilgan, och katak — oz qilingan.</p>';
+      [k.slice(0, 7), k.slice(7)].forEach(function(q){
+        h += '<div class="kun">' + q.map(function(x){ var dd = new Date(x.sana + "T00:00:00");
+          return '<div><i class="' + (x.qism >= 3 ? "ha" : x.qism > 0 ? "oz" : "") + '" title="' + x.qism + ' qism, ' + x.xp + ' ball"></i>' + HAFTA[dd.getDay()] + ' ' + dd.getDate() + '</div>'; }).join("") + '</div>';
+      });
+      h += '</div>';
+      var dv = d.davomat || {}, jami = (dv.keldi || 0) + (dv.kech || 0) + (dv.kelmadi || 0);
+      h += '<div class="card"><h2>🏫 Darsga qatnashish</h2>';
+      if (jami){
+        var B = { keldi: "✅", kech: "⏰", kelmadi: "❌" };
+        h += '<p class="soft">✅ Keldi ' + dv.keldi + ' · ⏰ Kech qoldi ' + dv.kech + ' · ❌ Kelmadi ' + dv.kelmadi + '</p><div>' +
+          dv.oxirgi.map(function(x){ return '<span class="chip">' + B[x.holat] + ' ' + sana(x.sana) + '</span>'; }).join("") + '</div>';
+      } else h += '<p class="soft">Ustoz hali davomat belgilamagan.</p>';
+      h += '</div>';
+      var im = d.imtihonlar || [];
+      h += '<div class="card"><h2>📝 Haftalik imtihon (15 savol)</h2>' + (im.length ? im.map(function(x){
+          return '<div class="qator"><span>' + sana(x.hafta) + ' haftasi</span><b>' + x.togri + ' / 15 ' + (x.togri >= 12 ? "🏆" : x.togri >= 8 ? "👍" : "📚") + '</b></div>'; }).join("")
+        : '<p class="soft">Hali imtihon topshirilmagan.</p>') + '</div>';
+      h += '<p class="soft" style="text-align:center">Savollar bo\'lsa — markaz administratoriga murojaat qiling.</p>';
+      $m.innerHTML = h;
+    })
+    .catch(function(){ xato("Internet bilan bog'lanib bo'lmadi"); });
+})();
+</script>
+</body>
+</html>

@@ -651,6 +651,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       </div>
     </div>
     <div class="card">
+      <button class="setrow" id="p-ota" type="button">👨‍👩‍👧 Ota-ona uchun havola<span>›</span></button>
       <button class="setrow" id="p-bola" type="button">🧒 Bolalar rejimi<span id="p-bola-h">›</span></button>
       <button class="setrow" id="p-qollanma" type="button">📖 Ilova bo'yicha qo'llanma<span>›</span></button>
       <button class="setrow" id="p-taklif" type="button" style="color:var(--accent)">🎁 Do'stingni taklif qil<span id="p-taklif-h">›</span></button>
@@ -804,6 +805,14 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     <div class="err" id="pw-err"></div>
     <div class="row2"><button class="btn alt" type="button" data-yop>Bekor</button><button class="btn" type="submit">Saqlash</button></div>
   </form>
+</dialog>
+<dialog id="d-ota">
+  <b style="font-size:18px;font-weight:900">👨‍👩‍👧 Ota-ona uchun havola</b>
+  <p class="soft" style="font-size:14px">Shu havolani ota-onangizga yuboring. Ular sizning vazifalaringiz, davomatingiz va imtihon natijalaringizni ko'rib turadi. Parol kerak emas.</p>
+  <input id="ota-link" readonly style="font-size:13px">
+  <div class="row2" style="margin-top:10px"><button class="btn alt" type="button" id="ota-nusxa">📋 Nusxa</button><a class="btn" id="ota-tg" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">✈️ Telegram</a></div>
+  <p class="soft" style="font-size:12px;margin:10px 0 0">Havola begona odamga tushib qolsa — <a href="#" id="ota-yangi" style="color:var(--accent2)">yangi havola oling</a>, eskisi ishlamay qoladi.</p>
+  <button class="btn alt wide" type="button" data-yop style="margin-top:10px">Yopish</button>
 </dialog>
 <div class="toast" id="toast" hidden></div>
 
@@ -1133,6 +1142,20 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   });
   $("bm-dars").addEventListener("click", function(){ ochish("mashq"); });
   $("bm-oyin").addEventListener("click", function(){ $("b-oyinlar").click(); });
+
+  // ---------- 👨‍👩‍👧 Ota-ona havolasi (ota.html#KOD) ----------
+  function otaOch(yangi){
+    rpc("p_ota_kod", { p_token: token, p_yangi: !!yangi }).then(function(r){
+      var link = location.origin + location.pathname.replace(/[^\/]*$/, "") + "ota.html#" + r.kod;
+      $("ota-link").value = link;
+      $("ota-tg").href = "https://t.me/share/url?url=" + encodeURIComponent(link) + "&text=" + encodeURIComponent("Nahl: arab tilidagi natijalarimni shu yerda ko'rasiz 🐝");
+      if (!$("d-ota").open) $("d-ota").showModal();
+      if (yangi) toast("Yangi havola tayyor — eskisi endi ishlamaydi");
+    }).catch(function(){ toast("Internet bilan bog'lanib bo'lmadi"); });
+  }
+  $("p-ota").addEventListener("click", function(){ otaOch(false); });
+  $("ota-yangi").addEventListener("click", function(e){ e.preventDefault(); otaOch(true); });
+  $("ota-nusxa").addEventListener("click", function(){ var i = $("ota-link"); i.select(); (navigator.clipboard ? navigator.clipboard.writeText(i.value) : Promise.resolve(document.execCommand("copy"))).then(function(){ toast("Nusxa olindi"); }); });
 
   // ---------- 🐝 Mening uyam: har o'tilgan dars — to'lgan katakcha (Nahl, 2026-12-18) ----------
   function uyaYukla(){ if (!token) return; rpc("p_kunlik_xarita", { p_token: token }).then(uyaChiz).catch(function(){ $("b-uyam").hidden = true; }); }
