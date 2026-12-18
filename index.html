@@ -35,7 +35,24 @@ body.dN{--font:Manrope,Nunito,system-ui,sans-serif;--bg:#13110D;--ink:#F4EBD8;--
 /* fon bezagi: och katta arab harflari va oltin halqa */
 body.dC::before,body.dN::before{content:"ع        ق\A\A\A    ب             و\A\A\A  ش        ن";white-space:pre;position:fixed;inset:60px 0 0;padding-left:12px;font-family:"Noto Naskh Arabic",serif;font-size:130px;line-height:.85;color:var(--harf);pointer-events:none;z-index:0;overflow:hidden}
 body.dC::after,body.dN::after{content:"";position:fixed;left:-60px;right:-60px;top:260px;height:170px;border:1.5px solid var(--ring);border-radius:50%;transform:rotate(-8deg);pointer-events:none;z-index:0}
-body.dC .wrap,body.dN .wrap{z-index:1}
+body.dC .wrap,body.dN .wrap,body.dA .wrap{z-index:1}
+/* ===== dizayn: ASAL (Nahl markazi — asalari uyasi, 2026-12-18): to'q firuza + asal ===== */
+body.dA{--font:Manrope,Nunito,system-ui,sans-serif;--bg:#F7F1E1;--ink:#123332;--soft:#6B7B76;--card:#FFFDF7;--hero:#0F3D3E;--heroInk:#FFF3D6;
+  --accent:#E3A324;--accent2:#0F6B66;--chip:#FFFDF7;--chipInk:#0F3D3E;--track:#EBDDB9;--btn:linear-gradient(160deg,#F7C952,#E3A324);--btnInk:#2A1B00;--btnShadow:0 8px 18px -8px rgba(227,163,36,.85);--btnR:14px;
+  --r:20px;--shadow:0 14px 30px -18px rgba(15,61,62,.35);--line:#EBDDB9;--border:1px solid var(--line);--tabs:rgba(15,61,62,.95);--tabInk:#9FC2BC;--tabOn:linear-gradient(160deg,#F7C952,#E3A324);--tabOnInk:#2A1B00;--tabShadow:0 10px 30px -14px rgba(0,0,0,.4);
+  --input:#FFFFFF;--inputBorder:#E3D3A8;--err:#C62828;--okBg:#E1F3EC;--okInk:#0F6B4E;--noBg:#FDE3E1;--noInk:#C62828;--okBg2:#FFF1CC;--seg:#EFE5CC;--segOn:#FFFDF7;--harf:rgba(227,163,36,.10);--ring:rgba(15,107,102,.18)}
+body.dA::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 1 54 16v32L28 63 2 48V16zM28 63v34M0 97' fill='none' stroke='%23E3A324' stroke-opacity='.22' stroke-width='1.5'/%3E%3C/svg%3E");background-size:56px 97px}
+/* 🐝 Mening uyam — o'tilgan darslar asalari katakchalarida */
+.uyam{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;border:var(--border)}
+.uyam .uh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.uyam .uh .chip{margin-left:auto;font-size:12px}
+.uyam svg{width:100%;height:auto;display:block}
+.uyam .k-ot{fill:#E3A324;stroke:#B9801A}
+.uyam .k-joriy{fill:#FFF1CC;stroke:#E3A324;stroke-width:2.2;animation:uyaPuls 1.6s ease-in-out infinite}
+.uyam .k-yop{fill:transparent;stroke:var(--line);stroke-width:1.6}
+.uyam .k-imt{fill:#0F6B66;stroke:#0F3D3E}
+@keyframes uyaPuls{50%{fill:#F7C952}}
 .hero .kicker{color:var(--accent2);opacity:1}
 .btn.alt{border:1px solid var(--line)}
 .chip{border:1px solid var(--line)}
@@ -536,6 +553,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     </div>
     <div id="b-kecha" class="card ks-q" hidden></div>
     <div id="b-kunsoz" class="ks" hidden></div>
+    <button class="card uyam" type="button" id="b-uyam" hidden></button>
     <button class="card" type="button" id="b-imtihon" hidden style="cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid #E9733A;font:inherit;color:inherit">
       <span style="font-size:34px">📝</span><span style="flex:1"><b style="font-weight:900;display:block"><span class="art">الِامْتِحَانُ الْأُسْبُوعِيُّ</span> <span class="soft" style="font-size:13px">· Yakshanba imtihoni</span></b><span class="soft" style="font-size:13px" id="b-imtihon-s">15 savol · har to'g'ri javob +10 XP</span></span><span class="chip" id="b-imtihon-c">›</span></button>
     <div class="card" id="b-daraja" style="cursor:pointer;display:block;width:100%;text-align:left">
@@ -601,6 +619,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       <div class="dizayn" id="dizayn">
         <button type="button" data-d="C" style="background:#FBF7EF;color:#A9822F">☀️ Kunduz</button>
         <button type="button" data-d="N" style="background:#13110D;color:#E7C978">🌙 Tun</button>
+        <button type="button" data-d="A" style="background:#0F3D3E;color:#F7C952">🐝 Asal</button>
       </div>
     </div>
     <div class="card">
@@ -783,9 +802,9 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 
   // ---------- dizayn ----------
   function dizayn(d){
-    if (["C","N"].indexOf(d) < 0) d = "C";
+    if (["C","N","A"].indexOf(d) < 0) d = "C";
     document.body.className = "d" + d; set("tb_dizayn", d);
-    document.querySelector('meta[name=theme-color]').content = { C: "#FBF7EF", N: "#13110D" }[d];
+    document.querySelector('meta[name=theme-color]').content = { C: "#FBF7EF", N: "#13110D", A: "#F7F1E1" }[d];
     document.querySelectorAll("#dizayn button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-d") === d); });
   }
   if (!get("tb_dizayn_c")){ set("tb_dizayn", "C"); set("tb_dizayn_c", "1"); }
@@ -1056,13 +1075,45 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 
   var boshla = function(){
     if (!token){ authKor(); return; }
-    yangila().then(function(){ ochish((location.hash || "#bugun").slice(1)); yuklaDaraja().catch(function(){}); yuklaKunSoz(); seriyaTabrik(); yuklaImtihon();
+    yangila().then(function(){ ochish((location.hash || "#bugun").slice(1)); yuklaDaraja().catch(function(){}); yuklaKunSoz(); uyaYukla(); seriyaTabrik(); yuklaImtihon();
       if (get("tb_qollanma") === "1") setTimeout(qollanma, 1200); return yuklaReyting(); })
       .catch(function(ex){
         if (/kirish_kerak/.test(ex && ex.message)){ set("tb_p_token", null); token = null; authKor(); }
         else { authKor(); $("k-err").textContent = "Internet bilan bog'lanib bo'lmadi"; }
       });
   };
+
+  // ---------- 🐝 Mening uyam: har o'tilgan dars — to'lgan katakcha (Nahl, 2026-12-18) ----------
+  function uyaYukla(){ if (!token) return; rpc("p_kunlik_xarita", { p_token: token }).then(uyaChiz).catch(function(){ $("b-uyam").hidden = true; }); }
+  function uyaChiz(d){
+    var e = $("b-uyam"); if (!d || !d.kunlar || !d.kunlar.length){ e.hidden = true; return; }
+    var dl = [], bt = d.bugun_tartib;
+    d.kunlar.forEach(function(k){
+      if (k.tur === "imtihon"){ dl.push({ imt: true, kunlar: [k] }); return; }
+      if (k.tur === "takror" || k.dars == null) return;                       // takror kunlari katak emas
+      var x = dl.filter(function(z){ return z.dars === k.dars; })[0];
+      if (!x){ x = { dars: k.dars, kunlar: [] }; dl.push(x); }
+      x.kunlar.push(k);
+    });
+    var ot = 0, jami = 0;
+    dl.forEach(function(x){
+      var bajar = x.kunlar.every(function(k){ return x.imt ? k.otdi : k.bajarildi >= k.qism; });
+      x.h = bajar ? (x.imt ? "imt" : "ot") : x.kunlar.some(function(k){ return k.tartib === bt; }) ? "joriy" : "yop";
+      if (!x.imt){ jami++; if (bajar) ot++; }
+    });
+    var Q = 8, r = 15, w = Math.sqrt(3) * r, dy = 1.5 * r, qator = Math.ceil(dl.length / Q);
+    var W = Q * w + w / 2 + 4, H = (qator - 1) * dy + 2 * r + 4, sh = "";
+    dl.forEach(function(x, i){
+      var q = Math.floor(i / Q), c = i % Q, cx = 2 + w / 2 + c * w + (q % 2 ? w / 2 : 0), cy = 2 + r + q * dy, pt = [];
+      for (var a = 0; a < 6; a++){ var t = Math.PI / 3 * a - Math.PI / 2; pt.push((cx + (r - 1) * Math.cos(t)).toFixed(1) + "," + (cy + (r - 1) * Math.sin(t)).toFixed(1)); }
+      sh += '<polygon class="k-' + x.h + '" points="' + pt.join(" ") + '"/>' + (x.imt && x.h === "imt" ? '<text x="' + cx.toFixed(1) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="middle" font-size="11">🏆</text>' : "");
+    });
+    e.innerHTML = '<div class="uh"><span style="font-size:26px">🐝</span><span><b style="font-weight:900;display:block">Mening uyam <span class="art" style="font-family:\'Noto Naskh Arabic\',serif">بَيْتِي</span></b>' +
+      '<span class="soft" style="font-size:13px">Har o\'tilgan dars — bitta to\'lgan katakcha</span></span><span class="chip">🍯 ' + ot + ' / ' + jami + '</span></div>' +
+      '<svg viewBox="0 0 ' + W.toFixed(0) + ' ' + H.toFixed(0) + '" aria-label="' + ot + ' ta dars o\'tildi">' + sh + '</svg>';
+    e.hidden = false;
+  }
+  $("b-uyam").addEventListener("click", function(){ ochish("mashq"); });
 
   // ---------- 📖 yangi talaba uchun qo'llanma (ustoz 2026-12-09) ----------
   var QL = [
