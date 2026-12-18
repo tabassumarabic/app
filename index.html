@@ -3,26 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tabassum — arab tilini o'yin bilan o'rganing</title>
-<meta name="description" content="Tabassum — arab tilini har kuni oz-ozdan, o'yin va bellashuvlar bilan o'rganish platformasi.">
+<title>Nahl — arab tili asaldek shirin</title>
+<meta name="description" content="Nahl — arab tilini har kuni oz-ozdan, o'yin va bellashuvlar bilan o'rganish platformasi.">
 <meta name="theme-color" content="#F7F1E1">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="ikonka/favicon-64.png" type="image/png">
-<link rel="apple-touch-icon" href="ikonka/apple-180.png">
+<link rel="icon" href="ikonka/nahl-favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="ikonka/nahl-apple-180.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Tabassum">
+<meta name="apple-mobile-web-app-title" content="Nahl">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>
 /* 🐝 Nahl markazi: ?m=nahl havolasi bilan ochilsa — Nahl nomi, ikonkasi va manifesti (2026-12-18) */
 (function(){
   try {
-    var m = location.search.match(/[?&]m=([a-z]+)/); if (m) localStorage.setItem("tb_markaz", m[1] === "nahl" ? "nahl" : "");
-    if (localStorage.getItem("tb_markaz") !== "nahl") return;
+    localStorage.setItem("tb_markaz", "nahl");   // ustoz qarori (2026-12-18): ilova hamma uchun «Nahl»
   } catch(e){ return; }
   window.NAHL = true;
   var q = function(s){ return document.querySelector(s); };
-  q('link[rel=manifest]').href = "manifest-nahl.json";
   q('link[rel=icon]').href = "ikonka/nahl-favicon-64.png";
   q('link[rel=apple-touch-icon]').href = "ikonka/nahl-apple-180.png";
   q('meta[name=apple-mobile-web-app-title]').content = "Nahl";
@@ -769,7 +767,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   <button class="tab" data-t="bugun" type="button" aria-label="Bosh sahifa"><i>🏠</i>الرَّئِيسِيَّةُ</button>
   <button class="tab" data-t="duel" type="button" aria-label="Duel"><i>⚔️</i>مُبَارَزَةٌ</button>
   <button class="tab markaz" data-t="mashq" type="button" aria-label="Kunlik dars"><i>📚</i>دَرْسُ الْيَوْمِ</button>
-  <button class="tab" data-t="karvon" type="button" aria-label="Karvon poygasi"><i>🐪</i>الْقَافِلَةُ</button>
+  <button class="tab" id="tab-tezorada" type="button" aria-label="Tez orada"><i>🐝</i>قَرِيبًا</button>
   <button class="tab" data-t="profil" type="button" aria-label="Profil"><i>👤</i>حِسَابِي</button>
 </nav>
 
@@ -840,7 +838,8 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   $("dizayn").addEventListener("click", function(e){ var b = e.target.closest("[data-d]"); if (b) dizayn(b.getAttribute("data-d")); });
 
   // ---------- ekranlar ----------
-  var BOLIM = ["bugun", "mashq", "duel", "karvon", "profil"];
+  var BOLIM = ["bugun", "mashq", "duel", "profil"];   // 🐪 karvon olib tashlangan (2026-12-18); bo'lim kodi qoldi, #karvon → bosh sahifa
+  $("tab-tezorada").addEventListener("click", function(){ toast("🐝 Tez orada — yangi asalari o'yini!"); });
   var ochish = function(b){
     if (BOLIM.indexOf(b) < 0) b = "bugun";
     $("s-auth").hidden = true; $("tabs").hidden = false;
@@ -1049,13 +1048,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     var d = IM.d, k = d.kunlar || [];
     var h = '<div class="card" style="text-align:center"><div style="font-size:50px">📝</div><b style="font-size:18px;font-weight:900">Haftalik imtihon</b>' +
       '<p class="soft">Shu haftada o\'tilgan uy vazifalaridan 15 ta savol. Faqat yakshanba, <b>1 marta</b> topshiriladi. Savollar takrorlanmaydi.</p><p style="font-weight:900">+10 XP har to\'g\'ri javob</p></div>' +
-      '<div class="card"><b style="font-weight:900">🐪 Karvon chiptasi</b><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-weight:900;font-size:12px;margin:10px 0">' +
-      k.map(function(x){ return '<div style="background:var(--bg);border-radius:10px;padding:6px 0"><span style="display:block;font-size:20px">' + (x.bor ? "✅" : "❌") + '</span>' + x.kun + '</div>'; }).join("") +
-      '<div style="background:var(--bg);border-radius:10px;padding:6px 0"><span style="display:block;font-size:20px">📝</span>Ya</div></div>' +
-      '<p style="margin:0;font-weight:800;font-size:14px">' + (d.eng >= d.kerak ? "Chiptangiz bor — " + d.eng + " kun ketma-ket ✅" :
-        d.qoplaydi ? (d.qoldi_13 > 0 ? "1 kun o'tkazib yuborilgan. Imtihonni <b>13:00 gacha</b> kamida 8/15 bilan topshirsangiz, o'sha kun qoplanadi → 🎟 chipta!" : "Bugungi karvon ro'yxati yopildi (13:00).") :
-        "Bu hafta chipta uchun kunlar yetmaydi. Imtihon baribir XP beradi!") + '</p>' +
-      (d.qoplaydi && d.qoldi_13 > 0 ? '<p class="soft" style="margin:6px 0 0">⏰ Qoldi: ' + Math.floor(d.qoldi_13 / 3600) + ' soat ' + Math.floor(d.qoldi_13 % 3600 / 60) + ' daqiqa</p>' : "") + '</div>';
+      '';   // 🐪 karvon chiptasi olib tashlandi (2026-12-18)
     if (d.holat === "tugadi") h += '<div class="card" style="text-align:center"><b style="font-size:20px">✅ ' + d.imtihon.togri + '/15 · +' + d.imtihon.xp + ' XP</b><p class="soft">Bu hafta topshirdingiz. Keyingi imtihon — kelasi yakshanba.</p></div>';
     else h += '<button class="btn wide" type="button" id="imt-bosh">' + (d.holat === "boshlangan" ? "▶️ Davom ettirish" : "▶️ Imtihonni boshlash") + '</button>';
     $("imt").innerHTML = h;
@@ -1070,8 +1063,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   function imtNatija(r){
     var f = Math.round(r.jami / 15 * 100);
     $("imt").innerHTML = '<div class="card" style="text-align:center"><div style="font-size:54px">' + (f >= 80 ? "🏆" : f >= 50 ? "👍" : "📚") + '</div><b style="font-size:24px;font-weight:900">' + r.jami + '/15 · ' + f + '%</b>' +
-      '<p style="font-weight:900">+' + r.xp + ' XP</p>' + (IM.d.qoplaydi && IM.d.qoldi_13 > 0 ? (r.qoplandi && r.kunlar >= r.kerak ? '<div class="card" style="background:#3A2A1E;color:#fff">🎟 O\'tkazilgan kun qoplandi — karvon chiptasi tayyor!<br><small>Ro\'yxatdan o\'tish: 13:00 gacha</small></div>' :
-        '<p class="soft">Kunni qoplash uchun kamida 8 ta to\'g\'ri javob kerak edi.</p>') : "") +
+      '<p style="font-weight:900">+' + r.xp + ' XP</p>' + 
       '<button class="btn wide" type="button" data-yopol>Yopish</button></div>';
     yuklaImtihon(); yangila().catch(function(){});
   }
@@ -2622,7 +2614,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     if (r.natija === "kutilmoqda" && r.kod){
       var link = location.origin + location.pathname + "#duel=" + r.kod;
       h += '<p class="soft">Endi do\'stingizga havolani yuboring — u o\'ynagach, natija chiqadi.</p><div class="card" style="word-break:break-all;font-weight:900">' + esc(link) + '</div>' +
-        '<div class="row2"><button class="btn alt" type="button" id="nusxa">📋 Nusxa</button><a class="btn" target="_blank" rel="noopener" href="https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent("Tabassum'da arabcha duelga chaqiraman! ⚔️") + '">✈️ Telegram</a></div>';
+        '<div class="row2"><button class="btn alt" type="button" id="nusxa">📋 Nusxa</button><a class="btn" target="_blank" rel="noopener" href="https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(BREND + "'da arabcha duelga chaqiraman! ⚔️") + '">✈️ Telegram</a></div>';
     } else if (r.natija === "kutilmoqda") h += '<p class="soft">Raqib o\'ynagach, natija «Oxirgi duellar» da chiqadi.</p>';
     var xato = (r.javoblar || []).map(function(t, k){ var q = O.d.savollar[k], my = O.javob[k] && O.javob[k].j; return my === t.togri ? null : { q: q, my: my, t: t.togri }; }).filter(Boolean);
     if (xato.length) h += '<div class="card xatolar" style="text-align:left"><b style="font-weight:900">📝 Xatolar ustida ishlash</b>' + xato.map(function(x){
@@ -2866,7 +2858,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     }
   };
   var eskiOchish = ochish;
-  ochish = function(b){ eskiOchish(b); if (b === "mashq" && token){ KD.sana = null; KD.rejim = KD.rejim || "bugun"; kdYukla().catch(function(){}); } if (b === "karvon" && token){ kvYukla().catch(function(){}); kvKuzat(); } if (b === "duel" && token){ yuklaTarix().catch(function(){}); yuklaJahon().catch(function(){}); yuklaXarita().catch(function(){}); } };
+  ochish = function(b){ eskiOchish(b); if (b === "mashq" && token){ KD.sana = null; KD.rejim = KD.rejim || "bugun"; kdYukla().catch(function(){}); } if (false && b === "karvon" && token){ kvYukla().catch(function(){}); kvKuzat(); } if (b === "duel" && token){ yuklaTarix().catch(function(){}); yuklaJahon().catch(function(){}); yuklaXarita().catch(function(){}); } };
 
   boshla();
 })();

@@ -6,8 +6,8 @@ self.addEventListener("activate", function(e){ e.waitUntil(self.clients.claim())
 self.addEventListener("push", function(e){
   var d = {};
   try { d = e.data.json(); } catch (x) { d = { body: e.data ? e.data.text() : "" }; }
-  e.waitUntil(self.registration.showNotification(d.title || "Tabassum", {
-    body: d.body || "", icon: "ikonka/ikonka-192.png", badge: "ikonka/ikonka-192.png",
+  e.waitUntil(self.registration.showNotification(d.title || "Nahl", {
+    body: d.body || "", icon: "ikonka/nahl-192.png", badge: "ikonka/nahl-192.png",
     tag: d.tag || "tabassum", data: { url: d.url || "./" }
   }));
 });
