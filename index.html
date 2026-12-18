@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tabassum — arab tilini o'yin bilan o'rganing</title>
 <meta name="description" content="Tabassum — arab tilini har kuni oz-ozdan, o'yin va bellashuvlar bilan o'rganish platformasi.">
-<meta name="theme-color" content="#FBF7EF">
+<meta name="theme-color" content="#F7F1E1">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="ikonka/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="ikonka/apple-180.png">
@@ -518,7 +518,7 @@ dialog{border:0;border-radius:22px;padding:20px;background:var(--card);color:var
 dialog::backdrop{background:rgba(0,0,0,.55)}
 </style>
 </head>
-<body class="dC">
+<body class="dA">
 <div class="wrap">
 
   <!-- ===== KIRISH / RO'YXAT ===== -->
@@ -630,7 +630,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       <div class="stat"><b id="p-orin">—</b><span>haftalik o'rin</span></div>
     </div>
     <div class="card" id="p-davomat" hidden></div>
-    <div class="card">
+    <div class="card" hidden>
       <b style="font-weight:900">🎨 Dizayn</b>
       <div class="dizayn" id="dizayn">
         <button type="button" data-d="C" style="background:#FBF7EF;color:#A9822F">☀️ Kunduz</button>
@@ -829,7 +829,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 
   // ---------- dizayn ----------
   function dizayn(d){
-    if (["C","N","A"].indexOf(d) < 0) d = "C";
+    d = "A";   // 🐝 ustoz qarori (2026-12-18): butun ilova faqat asalari dizaynida; tanlov yo'q
     document.body.className = "d" + d; set("tb_dizayn", d);
     document.querySelector('meta[name=theme-color]').content = { C: "#FBF7EF", N: "#13110D", A: "#F7F1E1" }[d];
     if (window.NAHL) document.querySelectorAll('img[src="ikonka/ikonka-192.png"]').forEach(function(i){ i.src = "ikonka/nahl-192.png"; });
