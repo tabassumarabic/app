@@ -1103,7 +1103,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 
   var boshla = function(){
     if (!token){ authKor(); return; }
-    yangila().then(function(){ ochish((location.hash || "#bugun").slice(1)); yuklaDaraja().catch(function(){}); yuklaKunSoz(); uyaYukla(); seriyaTabrik(); yuklaImtihon();
+    yangila().then(function(){ ochish((location.hash || "#bugun").slice(1)); yuklaDaraja().catch(function(){}); /* yuklaKunSoz(); — kun so'zi vaqtincha o'chirilgan (ustoz, 2026-12-18) */ uyaYukla(); seriyaTabrik(); yuklaImtihon();
       if (get("tb_qollanma") === "1") setTimeout(qollanma, 1200); return yuklaReyting(); })
       .catch(function(ex){
         if (/kirish_kerak/.test(ex && ex.message)){ set("tb_p_token", null); token = null; authKor(); }
