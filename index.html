@@ -67,6 +67,19 @@ body.dA::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 .uyam .k-yop{fill:transparent;stroke:var(--line);stroke-width:1.6}
 .uyam .k-imt{fill:#0F6B66;stroke:#0F3D3E}
 @keyframes uyaPuls{50%{fill:#F7C952}}
+/* 🧒 Bolalar rejimi (6–12 yosh, 2026-12-18): sodda bosh sahifa, katta tugmalar, begonalar bilan aloqa yo'q */
+.bola-menyu{display:none}
+body.bola .bola-menyu{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.bola-menyu button{border:0;border-radius:24px;padding:22px 10px;font:inherit;font-weight:900;font-size:19px;cursor:pointer;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;gap:6px}
+.bola-menyu button i{font-style:normal;font-size:46px;line-height:1}
+.bola-menyu .bm1{background:var(--btn);color:var(--btnInk)}
+.bola-menyu .bm2{background:#0F3D3E;color:#FFF3D6}
+body.bola{font-size:17px}
+body.bola .btn{min-height:56px;font-size:18px}
+body.bola .tab i{font-size:24px}
+body.bola .hello .ar{font-size:32px}
+body.bola #b-daraja,body.bola #s-bugun>.row2,body.bola #b-dokon,body.bola #b-dinor-c,body.bola #s-bugun .card:has(#reyting),
+body.bola #dl-boshla,body.bola .card.tarix,body.bola #p-taklif,body.bola #o-rasm,body.bola [id$="-ulash"]{display:none!important}
 .hero .kicker{color:var(--accent2);opacity:1}
 .btn.alt{border:1px solid var(--line)}
 .chip{border:1px solid var(--line)}
@@ -567,6 +580,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     </div>
     <div id="b-kecha" class="card ks-q" hidden></div>
     <div id="b-kunsoz" class="ks" hidden></div>
+    <div class="bola-menyu" id="b-bola"><button type="button" class="bm1" id="bm-dars"><i>📚</i>Bugungi dars</button><button type="button" class="bm2" id="bm-oyin"><i>🎮</i>O'yinlar</button></div>
     <button class="card uyam" type="button" id="b-uyam" hidden></button>
     <button class="card" type="button" id="b-imtihon" hidden style="cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid #E9733A;font:inherit;color:inherit">
       <span style="font-size:34px">📝</span><span style="flex:1"><b style="font-weight:900;display:block"><span class="art">الِامْتِحَانُ الْأُسْبُوعِيُّ</span> <span class="soft" style="font-size:13px">· Yakshanba imtihoni</span></b><span class="soft" style="font-size:13px" id="b-imtihon-s">15 savol · har to'g'ri javob +10 XP</span></span><span class="chip" id="b-imtihon-c">›</span></button>
@@ -637,6 +651,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       </div>
     </div>
     <div class="card">
+      <button class="setrow" id="p-bola" type="button">🧒 Bolalar rejimi<span id="p-bola-h">›</span></button>
       <button class="setrow" id="p-qollanma" type="button">📖 Ilova bo'yicha qo'llanma<span>›</span></button>
       <button class="setrow" id="p-taklif" type="button" style="color:var(--accent)">🎁 Do'stingni taklif qil<span id="p-taklif-h">›</span></button>
       <button class="setrow" id="p-otziv" type="button">💬 Fikr bildirish (otziv)<span>›</span></button>
@@ -923,7 +938,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     $("o-parol").hidden = !!m.markaz;
     $("p-kubok").textContent = "🏆 " + m.kubok;
     $("p-kartalar").textContent = m.kartalar + " / " + m.sozlar_jami + " ›";
-    xaritaChiz();
+    xaritaChiz(); bolaRejim();
   }
   var RDAVR = "hafta", MED = ["🥇", "🥈", "🥉"];
   function rmk(r){ return r ? " rm-" + r : ""; }
@@ -1102,6 +1117,22 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
         else { authKor(); $("k-err").textContent = "Internet bilan bog'lanib bo'lmadi"; }
       });
   };
+
+  // ---------- 🧒 Bolalar rejimi: 6–12 yosh avtomatik; profildan yoqib/o'chirsa bo'ladi (tb_bola: "1" / "0" / yo'q = avtomatik) ----------
+  function bolaAvto(){ var y = men && +men.yil, yosh = y ? new Date().getFullYear() - y : 99; return yosh >= 5 && yosh <= 12; }
+  function bolaRejim(){
+    var o = get("tb_bola"), on = o === "1" || (o !== "0" && bolaAvto());
+    document.body.classList.toggle("bola", on);
+    $("p-bola-h").textContent = (on ? "Yoqilgan" : "O'chiq") + (o == null ? " (yoshga qarab)" : "") + " ›";
+    return on;
+  }
+  $("p-bola").addEventListener("click", function(){
+    var on = !document.body.classList.contains("bola");
+    set("tb_bola", on === bolaAvto() ? null : (on ? "1" : "0"));
+    bolaRejim(); toast(on ? "🧒 Bolalar rejimi yoqildi" : "Bolalar rejimi o'chirildi");
+  });
+  $("bm-dars").addEventListener("click", function(){ ochish("mashq"); });
+  $("bm-oyin").addEventListener("click", function(){ $("b-oyinlar").click(); });
 
   // ---------- 🐝 Mening uyam: har o'tilgan dars — to'lgan katakcha (Nahl, 2026-12-18) ----------
   function uyaYukla(){ if (!token) return; rpc("p_kunlik_xarita", { p_token: token }).then(uyaChiz).catch(function(){ $("b-uyam").hidden = true; }); }
