@@ -564,7 +564,7 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
           (d.telefon ? '📞 <a href="tel:' + esc(d.telefon) + '">' + esc(d.telefon) + '</a>' : "") + (d.telegram ? ' · <a href="https://t.me/' + encodeURIComponent(d.telegram) + '" target="_blank" rel="noopener">✈️ @' + esc(d.telegram) + '</a>' : "") + '</span>' : "") + '</div></div>' +
         '<div class="oq-chip"><span>⭐ ' + d.xp + '<small>jami XP</small></span><span>🔥 ' + d.olov + '<small>olov (kun)</small></span>' +
         '<span>🎯 ' + esc(d.daraja || "—") + '<small>daraja testi</small></span><span>✍️ ' + d.mashq.soni + '<small>mashq</small></span>' +
-        '<span>⚔️ ' + d.duel + '<small>duel</small></span><span>🎮 ' + d.oyin + '<small>o\'yin</small></span><span>🐪 ' + d.karvon + '<small>karvon</small></span>' +
+        '<span>⚔️ ' + d.duel + '<small>duel</small></span><span>🎮 ' + d.oyin + '<small>o\'yin</small></span>' +
         '<span>❗ ' + d.mashq.xato + '<small>xatolarim</small></span></div></div>';
       var eng = Math.max.apply(null, d.kunlar.map(function(k){ return k.xp; }).concat([1]));
       h += '<div class="card"><h3 style="margin:0">📈 Oxirgi 14 kun (XP)</h3><div class="oq-graf">' + d.kunlar.map(function(k){
@@ -584,8 +584,10 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
       if (d.imtihonlar.length) h += '<div class="card"><h3 style="margin:0">🏆 Dars imtihonlari</h3><table class="oq-t">' + d.imtihonlar.map(function(r){
         return '<tr><td>' + esc(r.sana) + '</td><td>' + esc(r.kurs) + ' · ' + r.tartib + '-kun</td><td>' + r.togri + '/' + r.jami + ' · ' + (r.otdi ? "✅ o'tdi" : "❌ o'tolmadi") + '</td></tr>'; }).join("") + '</table></div>';
       h += '<div class="card" id="oq-bola" data-id="' + id + '"><h3 style="margin:0">🧒 Bolalar rejimi</h3><p class="bosh">Yuklanmoqda…</p></div>';
+      if (men && (men.rol === "direktor" || men.rol === "administrator")) h += '<div class="card" id="oq-tolov" data-id="' + id + '"><h3 style="margin:0">💳 To\'lov</h3><p class="bosh">Yuklanmoqda…</p></div>';
       $("oq").innerHTML = h;
       bolaKor(id);
+      if ($("oq-tolov")) tolovKor(id);
     }).catch(xato);
   }
   // 🧒 bolalar rejimi (2026-12-18): avto — 5–12 yosh o'zi yoqiladi; «yoqilgan»/«o'chiq» — ustoz qarori, o'quvchi o'zgartira olmaydi
@@ -593,7 +595,7 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
   function bolaKor(id, q){
     rpc("p_bola_rejim", { p_id: id, p_qiymat: q || "?" }).then(function(r){
       var e = $("oq-bola"); if (!e || r.xato) return;
-      e.innerHTML = '<h3 style="margin:0">🧒 Bolalar rejimi</h3><p class="bosh" style="margin:4px 0 8px">Sodda ekran, katta tugmalar, begona bilan duel va ulashish yo\'q, kuniga 30 daqiqadan keyin «dam ol».</p>' +
+      e.innerHTML = '<h3 style="margin:0">🧒 Bolalar rejimi</h3><p class="bosh" style="margin:4px 0 8px">Sodda ekran, katta tugmalar, duel faqat o\'z guruhi bilan, ulashish yo\'q, kuniga 30 daqiqadan keyin «dam ol».</p>' +
         '<div style="display:flex;gap:6px;flex-wrap:wrap">' + ["avto", "ha", "yoq"].map(function(k){
           return '<button type="button" class="chip" data-bola="' + k + '" style="cursor:pointer;font:inherit;' + (r.bola === k ? "background:var(--brand);color:var(--brand-ink);border-color:var(--brand)" : "") + '">' + BOLA_N[k] + '</button>'; }).join("") + '</div>';
       if (q) toast("🧒 Bolalar rejimi: " + BOLA_N[r.bola]);
@@ -602,6 +604,66 @@ input.qidir,select{padding:10px 14px;border-radius:12px;border:1px solid var(--l
   $("oq").addEventListener("click", function(e){
     var b = e.target.closest("[data-bola]"); if (!b) return;
     bolaKor(+$("oq-bola").getAttribute("data-id"), b.getAttribute("data-bola"));
+  });
+  // 💳 to'lov (2026-12-18): o'quvchini hisobga bog'lash, tarif, to'lov yozish; ota-ona sahifasida ham ko'rinadi
+  var TARIF = { g3: ["Guruh · haftada 3 kun", 750000], g2: ["Guruh · haftada 2 kun", 500000], i3: ["Individual · haftada 3 kun", 3000000], i2: ["Individual · haftada 2 kun", 2200000] };
+  var TL_HOLAT = { tolangan: "✅ To'langan", qisman: "🟡 Qisman", kutilmoqda: "⏳ Kutilmoqda", qarzdor: "❗ Muddati o'tgan", yoq: "—" };
+  function somF(n){ return String(n || 0).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm"; }
+  function tolovKor(id){
+    rpc("p_tolov_kor", { p_id: id }).then(function(r){ tolovChiz(id, r); }).catch(xato);
+  }
+  function tolovForma(r){
+    var bugun = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10);
+    return '<div style="display:grid;gap:8px;margin-top:8px"><label class="bosh">Tarif<select id="tl-tarif" style="width:100%;margin-top:4px">' +
+      Object.keys(TARIF).map(function(k){ return '<option value="' + k + '"' + (r.tarif === k ? " selected" : "") + '>' + TARIF[k][0] + ' — ' + somF(TARIF[k][1]) + '</option>'; }).join("") +
+      '</select></label><div style="display:flex;gap:8px;flex-wrap:wrap"><label class="bosh">Boshlagan sana<input type="date" id="tl-bosh" value="' + (r.boshlagan || bugun) + '" style="display:block;margin-top:4px"></label>' +
+      '<label class="bosh">Chegirma, %<input type="number" id="tl-cheg" min="0" max="100" value="' + (r.chegirma || 0) + '" style="display:block;width:90px;margin-top:4px"></label></div>' +
+      '<button type="button" class="btn sm" data-tl="bogla">' + (r.bogli ? "💾 Saqlash" : "🔗 Hisobga bog'lash") + '</button></div>';
+  }
+  function tolovChiz(id, r){
+    var e = $("oq-tolov"); if (!e) return;
+    var h = '<h3 style="margin:0">💳 To\'lov</h3>';
+    if (r.xato){ e.innerHTML = h + '<p class="bosh">Xatolik: ' + esc(r.xato) + '</p>'; return; }
+    if (!r.bogli){
+      e.innerHTML = h + '<p class="bosh" style="margin:4px 0 0">Hali to\'lov hisobiga bog\'lanmagan. Tarif va boshlagan sanani tanlang — har oy hisob o\'zi yoziladi, ota-ona sahifasida ham ko\'rinadi.</p>' + tolovForma(r);
+      return;
+    }
+    var t = r.tarix || {}, j = t.joriy || {}, eski = (j.qarz || 0) - (j.holat === "qarzdor" ? (j.qoldiq || 0) : 0);
+    h += '<p class="bosh" style="margin:4px 0 8px">' + esc((TARIF[r.tarif] || [r.tarif || "—"])[0]) + (r.chegirma ? ' · chegirma ' + r.chegirma + '%' : "") + '</p>';
+    if (j.hisob != null) h += '<table class="oq-t"><tr><td>Shu oy</td><td><b>' + somF(j.hisob) + '</b></td></tr><tr><td>Holati</td><td>' + (TL_HOLAT[j.holat] || esc(j.holat)) + '</td></tr>' +
+      (j.qoldiq > 0 ? '<tr><td>Qolgan</td><td>' + somF(j.qoldiq) + ' · ' + esc(j.muddat) + ' gacha</td></tr>' : "") +
+      (eski > 0 ? '<tr><td>Oldingi oylardan qarz</td><td style="color:#FF4B4B"><b>' + somF(eski) + '</b></td></tr>' : "") +
+      (j.balans > 0 ? '<tr><td>Oldindan to\'langan</td><td>' + somF(j.balans) + '</td></tr>' : "") + '</table>';
+    var bugun = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10);
+    h += '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-top:10px"><label class="bosh">Summa<input type="number" id="tl-summa" min="1000" step="1000" placeholder="so\'m" style="display:block;width:140px;margin-top:4px"></label>' +
+      '<label class="bosh">Sana<input type="date" id="tl-sana" value="' + bugun + '" style="display:block;margin-top:4px"></label>' +
+      '<label class="bosh">Izoh<input type="text" id="tl-izoh" maxlength="120" placeholder="naqd / karta" style="display:block;width:140px;margin-top:4px"></label>' +
+      '<button type="button" class="btn sm" data-tl="qosh">➕ To\'lov qo\'shish</button></div>';
+    var tl = t.tolovlar || [];
+    if (tl.length) h += '<p class="bosh" style="margin:12px 0 4px">To\'lovlar:</p><table class="oq-t">' + tl.slice(0, 12).map(function(x){
+      return '<tr><td>' + esc(x.sana) + '</td><td><b>' + somF(x.summa) + '</b></td><td>' + esc(x.izoh || "") + (x.yozgan ? ' <span class="bosh">· ' + esc(x.yozgan) + '</span>' : "") + '</td>' +
+        (men.rol === "direktor" ? '<td><button type="button" class="chip" data-tl-ochir="' + x.id + '" style="cursor:pointer;font:inherit">🗑</button></td>' : "") + '</tr>'; }).join("") + '</table>';
+    h += '<details style="margin-top:10px"><summary class="bosh" style="cursor:pointer">Tarif va chegirmani o\'zgartirish</summary>' + tolovForma(r) + '</details>';
+    e.innerHTML = h;
+    e.setAttribute("data-markaz", r.markaz_id);
+  }
+  $("oq").addEventListener("click", function(e){
+    var b = e.target.closest("[data-tl],[data-tl-ochir]"), k = $("oq-tolov"); if (!b || !k) return;
+    var id = +k.getAttribute("data-id"), ish;
+    if (b.getAttribute("data-tl") === "bogla"){
+      ish = rpc("p_tolov_bogla", { p_id: id, p_tarif: $("tl-tarif").value, p_boshlagan: $("tl-bosh").value, p_chegirma: +$("tl-cheg").value || 0 })
+        .then(function(r){ if (r.xato) toast({ tarif: "Tarifni tanlang", sana: "Sana noto'g'ri", chegirma: "Chegirma 0–100%" }[r.xato] || "Xatolik"); else { toast("💳 Saqlandi"); tolovChiz(id, r); } });
+    } else if (b.getAttribute("data-tl") === "qosh"){
+      var sm = parseInt($("tl-summa").value, 10);
+      if (!(sm >= 1000)){ toast("Summani kiriting (kamida 1 000 so'm)"); return; }
+      if (!confirm(somF(sm) + " to'lov yozilsinmi?")) return;
+      ish = rpc("tolov_qosh", { p_user: +k.getAttribute("data-markaz"), p_summa: sm, p_sana: $("tl-sana").value, p_izoh: $("tl-izoh").value || null })
+        .then(function(r){ if (r && r.xato) toast({ summa: "Summa noto'g'ri", sana: "Sana noto'g'ri" }[r.xato] || "Xatolik"); else { toast("✅ To'lov yozildi"); tolovKor(id); } });
+    } else {
+      if (!confirm("Bu to'lov o'chirilsinmi?")) return;
+      ish = rpc("tolov_ochir", { p_id: +b.getAttribute("data-tl-ochir") }).then(function(){ toast("🗑 O'chirildi"); tolovKor(id); });
+    }
+    b.disabled = true; ish.catch(xato).then(function(){ b.disabled = false; });
   });
   $("oq-yop").addEventListener("click", function(){ $("o-oq").hidden = true; });
 

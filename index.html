@@ -2621,7 +2621,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     var b = $("dl-boshla"); b.disabled = true;
     return rpc("p_duel_boshla", Object.assign({ p_token: token }, args || {})).then(function(d){
       b.disabled = false;
-      if (d.xato){ toast({ kod: "Havola eskirgan yoki noto'g'ri", ozingiz: "Bu sizning chaqiruvingiz — do'stingiz ochishi kerak", band: "Bu duelda allaqachon raqib bor", oynagan: "Siz bu duelni o'ynab bo'lgansiz", uy: "Avval xaritadan uyingizni tanlang 🏠" }[d.xato] || "Xatolik");
+      if (d.xato){ toast({ kod: "Havola eskirgan yoki noto'g'ri", ozingiz: "Bu sizning chaqiruvingiz — do'stingiz ochishi kerak", band: "Bu duelda allaqachon raqib bor", oynagan: "Siz bu duelni o'ynab bo'lgansiz", uy: "Avval xaritadan uyingizni tanlang 🏠", guruh: "Bu duel faqat o'z guruhing bilan 🐝" }[d.xato] || "Xatolik");
         if (d.xato === "uy"){ if (args && args.p_kod) kutKod = args.p_kod; if ($("s-duel").hidden) ochish("duel"); }
         return; }
       O = { d: d, i: 0, javob: [], belgi: [] };
